@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-08
 
 - `prepare()` on every API: build requests without sending them (`PendingRequest`), send them with your own
   client (concurrently, from a queue...) and `parse()` the response into the typed result or exception.
