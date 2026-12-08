@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicEmailTestingDetails.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isAbVariation.
  */
 final class PublicEmailTestingDetails implements Model
 {
@@ -21,13 +23,13 @@ final class PublicEmailTestingDetails implements Model
      * @param 'CLICKS_BY_DELIVERED'|'CLICKS_BY_OPENS'|'OPENS_BY_DELIVERED'|null $abSuccessMetric
      */
     public function __construct(
-        public readonly bool $isAbVariation,
         public readonly ?string $abSampleSizeDefault = null,
         public readonly ?string $abSamplingDefault = null,
         public readonly ?string $abStatus = null,
         public readonly ?string $abSuccessMetric = null,
         public readonly ?int $abTestPercentage = null,
         public readonly ?int $hoursToWait = null,
+        public readonly ?bool $isAbVariation = null,
         public readonly ?string $testId = null,
     ) {
     }
@@ -36,13 +38,13 @@ final class PublicEmailTestingDetails implements Model
     {
         try {
             return new self(
-                isAbVariation: $data['isAbVariation'] ?? null,
                 abSampleSizeDefault: $data['abSampleSizeDefault'] ?? null,
                 abSamplingDefault: $data['abSamplingDefault'] ?? null,
                 abStatus: $data['abStatus'] ?? null,
                 abSuccessMetric: $data['abSuccessMetric'] ?? null,
                 abTestPercentage: $data['abTestPercentage'] ?? null,
                 hoursToWait: $data['hoursToWait'] ?? null,
+                isAbVariation: $data['isAbVariation'] ?? null,
                 testId: $data['testId'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -53,13 +55,13 @@ final class PublicEmailTestingDetails implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'isAbVariation' => $this->isAbVariation,
             'abSampleSizeDefault' => $this->abSampleSizeDefault,
             'abSamplingDefault' => $this->abSamplingDefault,
             'abStatus' => $this->abStatus,
             'abSuccessMetric' => $this->abSuccessMetric,
             'abTestPercentage' => $this->abTestPercentage,
             'hoursToWait' => $this->hoursToWait,
+            'isAbVariation' => $this->isAbVariation,
             'testId' => $this->testId,
         ]);
     }

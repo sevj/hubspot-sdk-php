@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Option.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, label, name, order, type, updatedAt.
  */
 final class Option implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly int $order,
-        public readonly string $type,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $createdBy = null,
         public readonly ?int $createdByUserId = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?int $order = null,
+        public readonly ?string $type = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $updatedBy = null,
         public readonly ?int $updatedByUserId = null,
     ) {
@@ -33,15 +35,15 @@ final class Option implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
+                createdByUserId: $data['createdByUserId'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
                 order: $data['order'] ?? null,
                 type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
-                createdByUserId: $data['createdByUserId'] ?? null,
                 updatedBy: Hydrator::model($data['updatedBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
                 updatedByUserId: $data['updatedByUserId'] ?? null,
             );
@@ -53,15 +55,15 @@ final class Option implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
+            'createdBy' => $this->createdBy,
+            'createdByUserId' => $this->createdByUserId,
             'label' => $this->label,
             'name' => $this->name,
             'order' => $this->order,
             'type' => $this->type,
             'updatedAt' => $this->updatedAt,
-            'createdBy' => $this->createdBy,
-            'createdByUserId' => $this->createdByUserId,
             'updatedBy' => $this->updatedBy,
             'updatedByUserId' => $this->updatedByUserId,
         ]);

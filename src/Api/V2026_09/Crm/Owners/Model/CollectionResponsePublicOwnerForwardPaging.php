@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponsePublicOwnerForwardPaging.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
 final class CollectionResponsePublicOwnerForwardPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner>|null $results
      */
     public function __construct(
-        public readonly array $results,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\ForwardPaging $paging = null,
+        public readonly ?array $results = null,
     ) {
     }
 
@@ -27,8 +29,8 @@ final class CollectionResponsePublicOwnerForwardPaging implements Model
     {
         try {
             return new self(
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner::class)),
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ForwardPaging::class),
+                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner::class)),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class CollectionResponsePublicOwnerForwardPaging implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'results' => $this->results,
             'paging' => $this->paging,
+            'results' => $this->results,
         ]);
     }
 

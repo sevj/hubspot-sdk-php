@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicStatusBulkResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: statuses, subscriberIdString.
  */
 final class PublicStatusBulkResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus> $statuses
+     * @param list<\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus>|null $statuses
      */
     public function __construct(
-        public readonly array $statuses,
-        public readonly string $subscriberIdString,
+        public readonly ?array $statuses = null,
+        public readonly ?string $subscriberIdString = null,
     ) {
     }
 

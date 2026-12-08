@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicPipelineStagePermissions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, objectTypeId, pipelineId, stages, updatedAt.
  */
 final class PublicPipelineStagePermissions implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermission> $stages
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermission>|null $stages
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $objectTypeId,
-        public readonly string $pipelineId,
-        public readonly array $stages,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $pipelineId = null,
+        public readonly ?array $stages = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -31,8 +33,8 @@ final class PublicPipelineStagePermissions implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 objectTypeId: $data['objectTypeId'] ?? null,
                 pipelineId: $data['pipelineId'] ?? null,
                 stages: Hydrator::list($data['stages'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermission::class)),
@@ -46,8 +48,8 @@ final class PublicPipelineStagePermissions implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
             'objectTypeId' => $this->objectTypeId,
             'pipelineId' => $this->pipelineId,
             'stages' => $this->stages,

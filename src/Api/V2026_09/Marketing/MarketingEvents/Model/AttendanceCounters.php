@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AttendanceCounters.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: attended, cancelled, noShows, registered.
  */
 final class AttendanceCounters implements Model
 {
     public function __construct(
-        public readonly int $attended,
-        public readonly int $cancelled,
-        public readonly int $noShows,
-        public readonly int $registered,
+        public readonly ?int $attended = null,
+        public readonly ?int $cancelled = null,
+        public readonly ?int $noShows = null,
+        public readonly ?int $registered = null,
     ) {
     }
 

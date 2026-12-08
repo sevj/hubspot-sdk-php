@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicPermissionSet.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, requiresBillingWrite.
  */
 final class PublicPermissionSet implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
-        public readonly bool $requiresBillingWrite,
+        public readonly ?string $name = null,
+        public readonly ?bool $requiresBillingWrite = null,
     ) {
     }
 

@@ -11,29 +11,31 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ContentLanguageVariation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archivedInDashboard, authorName, campaign, campaignName, created, name, password, publicAccessRules, publicAccessRulesEnabled, publishDate, slug, state, updated.
  */
 final class ContentLanguageVariation implements Model
 {
     /**
-     * @param list<array<string, mixed>> $publicAccessRules
+     * @param list<array<string, mixed>>|null $publicAccessRules
      * @param list<int>|null $tagIds
      */
     public function __construct(
-        public readonly bool $archivedInDashboard,
-        public readonly string $authorName,
-        public readonly string $campaign,
-        public readonly string $campaignName,
-        public readonly \DateTimeImmutable $created,
         public readonly int $id,
-        public readonly string $name,
-        public readonly string $password,
-        public readonly array $publicAccessRules,
-        public readonly bool $publicAccessRulesEnabled,
-        public readonly \DateTimeImmutable $publishDate,
-        public readonly string $slug,
-        public readonly string $state,
-        public readonly \DateTimeImmutable $updated,
+        public readonly ?bool $archivedInDashboard = null,
+        public readonly ?string $authorName = null,
+        public readonly ?string $campaign = null,
+        public readonly ?string $campaignName = null,
+        public readonly ?\DateTimeImmutable $created = null,
+        public readonly ?string $name = null,
+        public readonly ?string $password = null,
+        public readonly ?array $publicAccessRules = null,
+        public readonly ?bool $publicAccessRulesEnabled = null,
+        public readonly ?\DateTimeImmutable $publishDate = null,
+        public readonly ?string $slug = null,
+        public readonly ?string $state = null,
         public readonly ?array $tagIds = null,
+        public readonly ?\DateTimeImmutable $updated = null,
     ) {
     }
 
@@ -41,12 +43,12 @@ final class ContentLanguageVariation implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 archivedInDashboard: $data['archivedInDashboard'] ?? null,
                 authorName: $data['authorName'] ?? null,
                 campaign: $data['campaign'] ?? null,
                 campaignName: $data['campaignName'] ?? null,
                 created: Hydrator::dateTime($data['created'] ?? null),
-                id: $data['id'] ?? null,
                 name: $data['name'] ?? null,
                 password: $data['password'] ?? null,
                 publicAccessRules: $data['publicAccessRules'] ?? null,
@@ -54,8 +56,8 @@ final class ContentLanguageVariation implements Model
                 publishDate: Hydrator::dateTime($data['publishDate'] ?? null),
                 slug: $data['slug'] ?? null,
                 state: $data['state'] ?? null,
-                updated: Hydrator::dateTime($data['updated'] ?? null),
                 tagIds: $data['tagIds'] ?? null,
+                updated: Hydrator::dateTime($data['updated'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -65,12 +67,12 @@ final class ContentLanguageVariation implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'archivedInDashboard' => $this->archivedInDashboard,
             'authorName' => $this->authorName,
             'campaign' => $this->campaign,
             'campaignName' => $this->campaignName,
             'created' => $this->created,
-            'id' => $this->id,
             'name' => $this->name,
             'password' => $this->password,
             'publicAccessRules' => $this->publicAccessRules,
@@ -78,8 +80,8 @@ final class ContentLanguageVariation implements Model
             'publishDate' => $this->publishDate,
             'slug' => $this->slug,
             'state' => $this->state,
-            'updated' => $this->updated,
             'tagIds' => $this->tagIds,
+            'updated' => $this->updated,
         ]);
     }
 

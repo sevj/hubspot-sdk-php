@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema StandardError.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, context, errors, links, message, status.
  */
 final class StandardError implements Model
 {
     /**
-     * @param array<string, list<string>|null> $context
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail> $errors
-     * @param array<string, string|null> $links
+     * @param array<string, list<string>|null>|null $context
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail>|null $errors
+     * @param array<string, string|null>|null $links
      * @param array<string, mixed>|null $subCategory
      */
     public function __construct(
-        public readonly string $category,
-        public readonly array $context,
-        public readonly array $errors,
-        public readonly array $links,
-        public readonly string $message,
-        public readonly string $status,
+        public readonly ?string $category = null,
+        public readonly ?array $context = null,
+        public readonly ?array $errors = null,
         public readonly ?string $id = null,
+        public readonly ?array $links = null,
+        public readonly ?string $message = null,
+        public readonly ?string $status = null,
         public readonly ?array $subCategory = null,
     ) {
     }
@@ -39,10 +41,10 @@ final class StandardError implements Model
                 category: $data['category'] ?? null,
                 context: $data['context'] ?? null,
                 errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail::class)),
+                id: $data['id'] ?? null,
                 links: $data['links'] ?? null,
                 message: $data['message'] ?? null,
                 status: $data['status'] ?? null,
-                id: $data['id'] ?? null,
                 subCategory: $data['subCategory'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -56,10 +58,10 @@ final class StandardError implements Model
             'category' => $this->category,
             'context' => $this->context,
             'errors' => $this->errors,
+            'id' => $this->id,
             'links' => $this->links,
             'message' => $this->message,
             'status' => $this->status,
-            'id' => $this->id,
             'subCategory' => $this->subCategory,
         ]);
     }

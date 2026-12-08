@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IntegratorOEmbedDomainModel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, createdAt, deletedAt, endpoints, portalId, updatedAt.
  */
 final class IntegratorOembedDomainModel implements Model
 {
     public function __construct(
-        public readonly int $appId,
-        public readonly int $createdAt,
-        public readonly int $deletedAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Endpoints $endpoints,
         public readonly int $id,
-        public readonly int $portalId,
-        public readonly int $updatedAt,
+        public readonly ?int $appId = null,
+        public readonly ?int $createdAt = null,
+        public readonly ?int $deletedAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Endpoints $endpoints = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 
@@ -29,11 +31,11 @@ final class IntegratorOembedDomainModel implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 appId: $data['appId'] ?? null,
                 createdAt: $data['createdAt'] ?? null,
                 deletedAt: $data['deletedAt'] ?? null,
                 endpoints: Hydrator::model($data['endpoints'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Endpoints::class),
-                id: $data['id'] ?? null,
                 portalId: $data['portalId'] ?? null,
                 updatedAt: $data['updatedAt'] ?? null,
             );
@@ -45,11 +47,11 @@ final class IntegratorOembedDomainModel implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'appId' => $this->appId,
             'createdAt' => $this->createdAt,
             'deletedAt' => $this->deletedAt,
             'endpoints' => $this->endpoints,
-            'id' => $this->id,
             'portalId' => $this->portalId,
             'updatedAt' => $this->updatedAt,
         ]);

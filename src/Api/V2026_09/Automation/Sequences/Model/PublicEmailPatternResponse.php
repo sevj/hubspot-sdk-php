@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicEmailPatternResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, templateId, updatedAt.
  */
 final class PublicEmailPatternResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $templateId,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $templateId = null,
         public readonly ?int $threadEmailToStepOrder = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -27,11 +29,11 @@ final class PublicEmailPatternResponse implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 templateId: $data['templateId'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 threadEmailToStepOrder: $data['threadEmailToStepOrder'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,11 +43,11 @@ final class PublicEmailPatternResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
             'templateId' => $this->templateId,
-            'updatedAt' => $this->updatedAt,
             'threadEmailToStepOrder' => $this->threadEmailToStepOrder,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

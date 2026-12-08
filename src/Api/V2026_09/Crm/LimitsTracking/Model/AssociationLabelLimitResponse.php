@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationLabelLimitResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allLabels, fromObjectType, limit, percentage, toObjectType, usage.
  */
 final class AssociationLabelLimitResponse implements Model
 {
     /**
-     * @param list<string> $allLabels
+     * @param list<string>|null $allLabels
      */
     public function __construct(
-        public readonly array $allLabels,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition $fromObjectType,
-        public readonly int $limit,
-        public readonly float $percentage,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition $toObjectType,
-        public readonly int $usage,
+        public readonly ?array $allLabels = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition $fromObjectType = null,
+        public readonly ?int $limit = null,
+        public readonly ?float $percentage = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition $toObjectType = null,
+        public readonly ?int $usage = null,
     ) {
     }
 

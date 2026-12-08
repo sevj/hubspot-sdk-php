@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IntegratorCardPayloadResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: responseVersion, sections, totalCount.
  */
 final class IntegratorCardPayloadResponse implements Model
 {
     /**
-     * @param 'v1'|'v3' $responseVersion
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult> $sections
+     * @param 'v1'|'v3'|null $responseVersion
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult>|null $sections
      */
     public function __construct(
-        public readonly string $responseVersion,
-        public readonly array $sections,
-        public readonly int $totalCount,
         public readonly ?string $allItemsLinkUrl = null,
         public readonly ?string $cardLabel = null,
+        public readonly ?string $responseVersion = null,
+        public readonly ?array $sections = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\TopLevelActions $topLevelActions = null,
+        public readonly ?int $totalCount = null,
     ) {
     }
 
@@ -32,12 +34,12 @@ final class IntegratorCardPayloadResponse implements Model
     {
         try {
             return new self(
-                responseVersion: $data['responseVersion'] ?? null,
-                sections: Hydrator::list($data['sections'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult::class)),
-                totalCount: $data['totalCount'] ?? null,
                 allItemsLinkUrl: $data['allItemsLinkUrl'] ?? null,
                 cardLabel: $data['cardLabel'] ?? null,
+                responseVersion: $data['responseVersion'] ?? null,
+                sections: Hydrator::list($data['sections'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult::class)),
                 topLevelActions: Hydrator::model($data['topLevelActions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\TopLevelActions::class),
+                totalCount: $data['totalCount'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -47,12 +49,12 @@ final class IntegratorCardPayloadResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'responseVersion' => $this->responseVersion,
-            'sections' => $this->sections,
-            'totalCount' => $this->totalCount,
             'allItemsLinkUrl' => $this->allItemsLinkUrl,
             'cardLabel' => $this->cardLabel,
+            'responseVersion' => $this->responseVersion,
+            'sections' => $this->sections,
             'topLevelActions' => $this->topLevelActions,
+            'totalCount' => $this->totalCount,
         ]);
     }
 

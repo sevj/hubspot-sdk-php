@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ImportResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: duplicateRows, errors, rowLimitExceeded, rowsImported.
  */
 final class ImportResult implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Error> $errors
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Error>|null $errors
      */
     public function __construct(
-        public readonly int $duplicateRows,
-        public readonly array $errors,
-        public readonly bool $rowLimitExceeded,
-        public readonly int $rowsImported,
+        public readonly ?int $duplicateRows = null,
+        public readonly ?array $errors = null,
+        public readonly ?bool $rowLimitExceeded = null,
+        public readonly ?int $rowsImported = null,
     ) {
     }
 

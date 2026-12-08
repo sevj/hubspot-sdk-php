@@ -11,27 +11,29 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MarketingEventPublicDefaultResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, customProperties, eventName, eventOrganizer, updatedAt.
  */
 final class MarketingEventPublicDefaultResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PropertyValue> $customProperties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PropertyValue>|null $customProperties
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly array $customProperties,
-        public readonly string $eventName,
-        public readonly string $eventOrganizer,
         public readonly string $id,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $customProperties = null,
         public readonly ?\DateTimeImmutable $endDateTime = null,
         public readonly ?bool $eventCancelled = null,
         public readonly ?bool $eventCompleted = null,
         public readonly ?string $eventDescription = null,
+        public readonly ?string $eventName = null,
+        public readonly ?string $eventOrganizer = null,
         public readonly ?string $eventType = null,
         public readonly ?string $eventUrl = null,
         public readonly ?string $objectId = null,
         public readonly ?\DateTimeImmutable $startDateTime = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -39,20 +41,20 @@ final class MarketingEventPublicDefaultResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class)),
-                eventName: $data['eventName'] ?? null,
-                eventOrganizer: $data['eventOrganizer'] ?? null,
-                id: $data['id'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 endDateTime: Hydrator::dateTime($data['endDateTime'] ?? null),
                 eventCancelled: $data['eventCancelled'] ?? null,
                 eventCompleted: $data['eventCompleted'] ?? null,
                 eventDescription: $data['eventDescription'] ?? null,
+                eventName: $data['eventName'] ?? null,
+                eventOrganizer: $data['eventOrganizer'] ?? null,
                 eventType: $data['eventType'] ?? null,
                 eventUrl: $data['eventUrl'] ?? null,
                 objectId: $data['objectId'] ?? null,
                 startDateTime: Hydrator::dateTime($data['startDateTime'] ?? null),
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -62,20 +64,20 @@ final class MarketingEventPublicDefaultResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'customProperties' => $this->customProperties,
-            'eventName' => $this->eventName,
-            'eventOrganizer' => $this->eventOrganizer,
-            'id' => $this->id,
-            'updatedAt' => $this->updatedAt,
             'endDateTime' => $this->endDateTime,
             'eventCancelled' => $this->eventCancelled,
             'eventCompleted' => $this->eventCompleted,
             'eventDescription' => $this->eventDescription,
+            'eventName' => $this->eventName,
+            'eventOrganizer' => $this->eventOrganizer,
             'eventType' => $this->eventType,
             'eventUrl' => $this->eventUrl,
             'objectId' => $this->objectId,
             'startDateTime' => $this->startDateTime,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicDeliveryIdentifier.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: type, value.
  */
 final class PublicDeliveryIdentifier implements Model
 {
     /**
-     * @param 'CHANNEL_SPECIFIC_OPAQUE_ID'|'HS_EMAIL_ADDRESS'|'HS_PHONE_NUMBER'|'HS_SHORT_CODE' $type
+     * @param 'CHANNEL_SPECIFIC_OPAQUE_ID'|'HS_EMAIL_ADDRESS'|'HS_PHONE_NUMBER'|'HS_SHORT_CODE'|null $type
      */
     public function __construct(
-        public readonly string $type,
-        public readonly string $value,
+        public readonly ?string $type = null,
+        public readonly ?string $value = null,
     ) {
     }
 

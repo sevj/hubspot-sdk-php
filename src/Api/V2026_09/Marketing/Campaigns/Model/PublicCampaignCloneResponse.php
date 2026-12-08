@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCampaignCloneResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: campaignGuid, status.
  */
 final class PublicCampaignCloneResponse implements Model
 {
     /**
-     * @param 'COMPLETE'|'FAILED'|'PARTIAL_FAILURE'|'PENDING' $status
+     * @param 'COMPLETE'|'FAILED'|'PARTIAL_FAILURE'|'PENDING'|null $status
      */
     public function __construct(
-        public readonly string $campaignGuid,
-        public readonly string $status,
+        public readonly ?string $campaignGuid = null,
+        public readonly ?string $status = null,
     ) {
     }
 

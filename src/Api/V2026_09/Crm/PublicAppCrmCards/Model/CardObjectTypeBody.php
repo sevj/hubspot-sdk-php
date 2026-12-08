@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardObjectTypeBody.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, propertiesToSend.
  */
 final class CardObjectTypeBody implements Model
 {
     /**
-     * @param 'companies'|'contacts'|'deals'|'marketing_events'|'tickets' $name
-     * @param list<string> $propertiesToSend
+     * @param 'companies'|'contacts'|'deals'|'marketing_events'|'tickets'|null $name
+     * @param list<string>|null $propertiesToSend
      */
     public function __construct(
-        public readonly string $name,
-        public readonly array $propertiesToSend,
+        public readonly ?string $name = null,
+        public readonly ?array $propertiesToSend = null,
     ) {
     }
 

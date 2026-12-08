@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceValidationRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enabledForAllStages, pipelineStageIds.
  */
 final class PublicSequenceValidationRule implements Model
 {
     /**
-     * @param list<string> $pipelineStageIds
+     * @param list<string>|null $pipelineStageIds
      */
     public function __construct(
-        public readonly bool $enabledForAllStages,
-        public readonly array $pipelineStageIds,
+        public readonly ?bool $enabledForAllStages = null,
+        public readonly ?array $pipelineStageIds = null,
     ) {
     }
 

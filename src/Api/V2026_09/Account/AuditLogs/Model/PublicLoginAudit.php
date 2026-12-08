@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicLoginAudit.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: loginAt, loginSucceeded.
  */
 final class PublicLoginAudit implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly \DateTimeImmutable $loginAt,
-        public readonly bool $loginSucceeded,
         public readonly ?string $countryCode = null,
         public readonly ?string $email = null,
         public readonly ?string $ipAddress = null,
         public readonly ?string $location = null,
+        public readonly ?\DateTimeImmutable $loginAt = null,
+        public readonly ?bool $loginSucceeded = null,
         public readonly ?string $regionCode = null,
         public readonly ?string $userAgent = null,
         public readonly ?int $userId = null,
@@ -33,12 +35,12 @@ final class PublicLoginAudit implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                loginAt: Hydrator::dateTime($data['loginAt'] ?? null),
-                loginSucceeded: $data['loginSucceeded'] ?? null,
                 countryCode: $data['countryCode'] ?? null,
                 email: $data['email'] ?? null,
                 ipAddress: $data['ipAddress'] ?? null,
                 location: $data['location'] ?? null,
+                loginAt: Hydrator::dateTime($data['loginAt'] ?? null),
+                loginSucceeded: $data['loginSucceeded'] ?? null,
                 regionCode: $data['regionCode'] ?? null,
                 userAgent: $data['userAgent'] ?? null,
                 userId: $data['userId'] ?? null,
@@ -52,12 +54,12 @@ final class PublicLoginAudit implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'loginAt' => $this->loginAt,
-            'loginSucceeded' => $this->loginSucceeded,
             'countryCode' => $this->countryCode,
             'email' => $this->email,
             'ipAddress' => $this->ipAddress,
             'location' => $this->location,
+            'loginAt' => $this->loginAt,
+            'loginSucceeded' => $this->loginSucceeded,
             'regionCode' => $this->regionCode,
             'userAgent' => $this->userAgent,
             'userId' => $this->userId,

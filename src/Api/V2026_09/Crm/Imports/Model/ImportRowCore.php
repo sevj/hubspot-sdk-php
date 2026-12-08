@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ImportRowCore.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: additionalRowData, containsEncryptedProperties, fileId, lineNumber, rowData.
  */
 final class ImportRowCore implements Model
 {
     /**
-     * @param list<string> $additionalRowData
-     * @param list<string> $rowData
+     * @param list<string>|null $additionalRowData
+     * @param list<string>|null $rowData
      */
     public function __construct(
-        public readonly array $additionalRowData,
-        public readonly bool $containsEncryptedProperties,
-        public readonly int $fileId,
-        public readonly int $lineNumber,
-        public readonly array $rowData,
+        public readonly ?array $additionalRowData = null,
+        public readonly ?bool $containsEncryptedProperties = null,
+        public readonly ?int $fileId = null,
+        public readonly ?int $lineNumber = null,
         public readonly ?string $pageName = null,
+        public readonly ?array $rowData = null,
     ) {
     }
 
@@ -36,8 +38,8 @@ final class ImportRowCore implements Model
                 containsEncryptedProperties: $data['containsEncryptedProperties'] ?? null,
                 fileId: $data['fileId'] ?? null,
                 lineNumber: $data['lineNumber'] ?? null,
-                rowData: $data['rowData'] ?? null,
                 pageName: $data['pageName'] ?? null,
+                rowData: $data['rowData'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -51,8 +53,8 @@ final class ImportRowCore implements Model
             'containsEncryptedProperties' => $this->containsEncryptedProperties,
             'fileId' => $this->fileId,
             'lineNumber' => $this->lineNumber,
-            'rowData' => $this->rowData,
             'pageName' => $this->pageName,
+            'rowData' => $this->rowData,
         ]);
     }
 

@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BreakpointStyles.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hidden, margin, padding.
  */
 final class BreakpointStyles implements Model
 {
     public function __construct(
-        public readonly bool $hidden,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Margin $margin,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Padding $padding,
+        public readonly ?bool $hidden = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Margin $margin = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Padding $padding = null,
     ) {
     }
 

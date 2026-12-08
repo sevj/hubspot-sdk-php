@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema OptionDecorations.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: color.
  */
 final class OptionDecorations implements Model
 {
     /**
-     * @param 'BLACK'|'BLUE'|'BLUE_LIGHT'|'GRAY'|'GREEN'|'GREEN_LIGHT'|'ORANGE'|'ORANGE_LIGHT'|'PINK'|'PINK_LIGHT'|'PURPLE'|'PURPLE_LIGHT'|'RED'|'RED_LIGHT'|'TEAL'|'TEAL_LIGHT'|'YELLOW'|'YELLOW_LIGHT' $color
+     * @param 'BLACK'|'BLUE'|'BLUE_LIGHT'|'GRAY'|'GREEN'|'GREEN_LIGHT'|'ORANGE'|'ORANGE_LIGHT'|'PINK'|'PINK_LIGHT'|'PURPLE'|'PURPLE_LIGHT'|'RED'|'RED_LIGHT'|'TEAL'|'TEAL_LIGHT'|'YELLOW'|'YELLOW_LIGHT'|null $color
      */
     public function __construct(
-        public readonly string $color,
+        public readonly ?string $color = null,
     ) {
     }
 

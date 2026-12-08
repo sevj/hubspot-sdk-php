@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CrmObjectSnapshotBatchResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: snapshotResponses.
  */
 final class CrmObjectSnapshotBatchResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotResponse> $snapshotResponses
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotResponse>|null $snapshotResponses
      */
     public function __construct(
-        public readonly array $snapshotResponses,
+        public readonly ?array $snapshotResponses = null,
     ) {
     }
 

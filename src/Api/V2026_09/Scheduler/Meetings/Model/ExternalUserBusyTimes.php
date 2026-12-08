@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalUserBusyTimes.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: busyTimes, isOffline, meetingsUser.
  */
 final class ExternalUserBusyTimes implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalTimeRange> $busyTimes
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalTimeRange>|null $busyTimes
      */
     public function __construct(
-        public readonly array $busyTimes,
-        public readonly bool $isOffline,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsUser $meetingsUser,
+        public readonly ?array $busyTimes = null,
+        public readonly ?bool $isOffline = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsUser $meetingsUser = null,
     ) {
     }
 

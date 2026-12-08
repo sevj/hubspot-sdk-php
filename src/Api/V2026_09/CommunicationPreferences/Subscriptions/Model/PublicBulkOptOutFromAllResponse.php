@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicBulkOptOutFromAllResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: subscriberIdString.
  */
 final class PublicBulkOptOutFromAllResponse implements Model
 {
@@ -18,8 +20,8 @@ final class PublicBulkOptOutFromAllResponse implements Model
      * @param list<\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus>|null $statuses
      */
     public function __construct(
-        public readonly string $subscriberIdString,
         public readonly ?array $statuses = null,
+        public readonly ?string $subscriberIdString = null,
     ) {
     }
 
@@ -27,8 +29,8 @@ final class PublicBulkOptOutFromAllResponse implements Model
     {
         try {
             return new self(
-                subscriberIdString: $data['subscriberIdString'] ?? null,
                 statuses: Hydrator::list($data['statuses'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus::class)),
+                subscriberIdString: $data['subscriberIdString'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class PublicBulkOptOutFromAllResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'subscriberIdString' => $this->subscriberIdString,
             'statuses' => $this->statuses,
+            'subscriberIdString' => $this->subscriberIdString,
         ]);
     }
 

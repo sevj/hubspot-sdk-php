@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema OutputFieldDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: typeDefinition.
  */
 final class OutputFieldDefinition implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\FieldTypeDefinition $typeDefinition,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\FieldTypeDefinition $typeDefinition = null,
     ) {
     }
 

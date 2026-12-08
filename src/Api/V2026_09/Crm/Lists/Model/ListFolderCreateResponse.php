@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListFolderCreateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: folder.
  */
 final class ListFolderCreateResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder $folder,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder $folder = null,
     ) {
     }
 

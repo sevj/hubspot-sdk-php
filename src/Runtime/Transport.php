@@ -63,7 +63,7 @@ final class Transport
     {
         $request = $this->requestFactory
             ->createRequest($method, rtrim($this->baseUri, '/') . $path . Query::build($query))
-            ->withHeader('Accept', 'application/json')
+            ->withHeader('Accept', 'application/json, */*;q=0.5')
             ->withHeader('User-Agent', $this->userAgent);
 
         if ($body !== null) {

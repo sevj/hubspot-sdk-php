@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponsePipelineNoPaging.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
 final class CollectionResponsePipelineNoPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline>|null $results
      */
     public function __construct(
-        public readonly array $results,
+        public readonly ?array $results = null,
     ) {
     }
 

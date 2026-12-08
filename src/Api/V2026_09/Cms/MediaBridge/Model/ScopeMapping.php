@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ScopeMapping.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: accessLevel, requestAction, scopeName.
  */
 final class ScopeMapping implements Model
 {
     /**
-     * @param 'ALL'|'OWNED'|'TEAM_OWNED'|'UNASSIGNED' $accessLevel
-     * @param 'COMMUNICATE'|'DELETE'|'DELETE_SCHEMA'|'EDIT'|'EDIT_ASSOCIATION'|'EDIT_SCHEMA'|'MERGE'|'VIEW'|'VIEW_SCHEMA' $requestAction
+     * @param 'ALL'|'OWNED'|'TEAM_OWNED'|'UNASSIGNED'|null $accessLevel
+     * @param 'COMMUNICATE'|'DELETE'|'DELETE_SCHEMA'|'EDIT'|'EDIT_ASSOCIATION'|'EDIT_SCHEMA'|'MERGE'|'VIEW'|'VIEW_SCHEMA'|null $requestAction
      */
     public function __construct(
-        public readonly string $accessLevel,
-        public readonly string $requestAction,
-        public readonly string $scopeName,
+        public readonly ?string $accessLevel = null,
+        public readonly ?string $requestAction = null,
+        public readonly ?string $scopeName = null,
     ) {
     }
 

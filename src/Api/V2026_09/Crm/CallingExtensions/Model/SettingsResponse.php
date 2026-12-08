@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SettingsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, height, isReady, name, supportsCustomObjects, supportsInboundCalling, updatedAt, url, usesCallingWindow, usesRemote, width.
  */
 final class SettingsResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $height,
-        public readonly bool $isReady,
-        public readonly string $name,
-        public readonly bool $supportsCustomObjects,
-        public readonly bool $supportsInboundCalling,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly string $url,
-        public readonly bool $usesCallingWindow,
-        public readonly bool $usesRemote,
-        public readonly int $width,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?int $height = null,
+        public readonly ?bool $isReady = null,
+        public readonly ?string $name = null,
+        public readonly ?bool $supportsCustomObjects = null,
+        public readonly ?bool $supportsInboundCalling = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?string $url = null,
+        public readonly ?bool $usesCallingWindow = null,
+        public readonly ?bool $usesRemote = null,
+        public readonly ?int $width = null,
     ) {
     }
 

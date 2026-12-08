@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IFrameActionBody.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: height, propertyNamesIncluded, type, url, width.
  */
 final class IframeActionBody implements Model
 {
     /**
-     * @param list<string> $propertyNamesIncluded
-     * @param 'IFRAME' $type
+     * @param list<string>|null $propertyNamesIncluded
+     * @param 'IFRAME'|null $type
      */
     public function __construct(
-        public readonly int $height,
-        public readonly array $propertyNamesIncluded,
-        public readonly string $type,
-        public readonly string $url,
-        public readonly int $width,
+        public readonly ?int $height = null,
         public readonly ?string $label = null,
+        public readonly ?array $propertyNamesIncluded = null,
+        public readonly ?string $type = null,
+        public readonly ?string $url = null,
+        public readonly ?int $width = null,
     ) {
     }
 
@@ -33,11 +35,11 @@ final class IframeActionBody implements Model
         try {
             return new self(
                 height: $data['height'] ?? null,
+                label: $data['label'] ?? null,
                 propertyNamesIncluded: $data['propertyNamesIncluded'] ?? null,
                 type: $data['type'] ?? null,
                 url: $data['url'] ?? null,
                 width: $data['width'] ?? null,
-                label: $data['label'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,11 +50,11 @@ final class IframeActionBody implements Model
     {
         return Hydrator::withoutNulls([
             'height' => $this->height,
+            'label' => $this->label,
             'propertyNamesIncluded' => $this->propertyNamesIncluded,
             'type' => $this->type,
             'url' => $this->url,
             'width' => $this->width,
-            'label' => $this->label,
         ]);
     }
 

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MaskedSubstrings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: substrings.
  */
 final class MaskedSubstrings implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstring> $substrings
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstring>|null $substrings
      */
     public function __construct(
-        public readonly array $substrings,
+        public readonly ?array $substrings = null,
     ) {
     }
 

@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PreviousPage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: before.
  */
 final class PreviousPage implements Model
 {
     public function __construct(
-        public readonly string $before,
+        public readonly ?string $before = null,
         public readonly ?string $link = null,
     ) {
     }

@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalUserProfile.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: email.
  */
 final class ExternalUserProfile implements Model
 {
     public function __construct(
-        public readonly string $email,
+        public readonly ?string $email = null,
         public readonly ?string $firstName = null,
         public readonly ?string $fullName = null,
         public readonly ?string $lastName = null,

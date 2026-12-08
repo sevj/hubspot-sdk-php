@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EventDetailSettings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, eventDetailsUrl.
  */
 final class EventDetailSettings implements Model
 {
     public function __construct(
-        public readonly int $appId,
-        public readonly string $eventDetailsUrl,
+        public readonly ?int $appId = null,
+        public readonly ?string $eventDetailsUrl = null,
     ) {
     }
 

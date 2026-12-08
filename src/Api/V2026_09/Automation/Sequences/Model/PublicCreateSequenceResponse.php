@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCreateSequenceResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: sequence.
  */
 final class PublicCreateSequenceResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2 $sequence,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2 $sequence = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicCreateSequenceUserViewResponse $userView = null,
     ) {
     }

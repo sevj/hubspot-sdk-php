@@ -11,32 +11,34 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicActionDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actionUrl, functions, inputFields, labels, objectTypes, published, revisionId.
  */
 final class PublicActionDefinition implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier> $functions
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition> $inputFields
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels|null> $labels
-     * @param list<string> $objectTypes
      * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicExecutionTranslationRule>|null $executionRules
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier>|null $functions
      * @param list<mixed>|null $inputFieldDependencies
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition>|null $inputFields
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels|null>|null $labels
+     * @param list<string>|null $objectTypes
      * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\OutputFieldDefinition>|null $outputFields
      */
     public function __construct(
-        public readonly string $actionUrl,
-        public readonly array $functions,
         public readonly string $id,
-        public readonly array $inputFields,
-        public readonly array $labels,
-        public readonly array $objectTypes,
-        public readonly bool $published,
-        public readonly string $revisionId,
+        public readonly ?string $actionUrl = null,
         public readonly ?int $archivedAt = null,
         public readonly ?array $executionRules = null,
+        public readonly ?array $functions = null,
         public readonly ?array $inputFieldDependencies = null,
+        public readonly ?array $inputFields = null,
+        public readonly ?array $labels = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicObjectRequestOptions $objectRequestOptions = null,
+        public readonly ?array $objectTypes = null,
         public readonly ?array $outputFields = null,
+        public readonly ?bool $published = null,
+        public readonly ?string $revisionId = null,
     ) {
     }
 
@@ -44,19 +46,19 @@ final class PublicActionDefinition implements Model
     {
         try {
             return new self(
-                actionUrl: $data['actionUrl'] ?? null,
-                functions: Hydrator::list($data['functions'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::class)),
                 id: $data['id'] ?? null,
-                inputFields: Hydrator::list($data['inputFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition::class)),
-                labels: Hydrator::map($data['labels'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels::class)),
-                objectTypes: $data['objectTypes'] ?? null,
-                published: $data['published'] ?? null,
-                revisionId: $data['revisionId'] ?? null,
+                actionUrl: $data['actionUrl'] ?? null,
                 archivedAt: $data['archivedAt'] ?? null,
                 executionRules: Hydrator::list($data['executionRules'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicExecutionTranslationRule::class)),
+                functions: Hydrator::list($data['functions'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::class)),
                 inputFieldDependencies: $data['inputFieldDependencies'] ?? null,
+                inputFields: Hydrator::list($data['inputFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition::class)),
+                labels: Hydrator::map($data['labels'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels::class)),
                 objectRequestOptions: Hydrator::model($data['objectRequestOptions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicObjectRequestOptions::class),
+                objectTypes: $data['objectTypes'] ?? null,
                 outputFields: Hydrator::list($data['outputFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\OutputFieldDefinition::class)),
+                published: $data['published'] ?? null,
+                revisionId: $data['revisionId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -66,19 +68,19 @@ final class PublicActionDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'actionUrl' => $this->actionUrl,
-            'functions' => $this->functions,
             'id' => $this->id,
-            'inputFields' => $this->inputFields,
-            'labels' => $this->labels,
-            'objectTypes' => $this->objectTypes,
-            'published' => $this->published,
-            'revisionId' => $this->revisionId,
+            'actionUrl' => $this->actionUrl,
             'archivedAt' => $this->archivedAt,
             'executionRules' => $this->executionRules,
+            'functions' => $this->functions,
             'inputFieldDependencies' => $this->inputFieldDependencies,
+            'inputFields' => $this->inputFields,
+            'labels' => $this->labels,
             'objectRequestOptions' => $this->objectRequestOptions,
+            'objectTypes' => $this->objectTypes,
             'outputFields' => $this->outputFields,
+            'published' => $this->published,
+            'revisionId' => $this->revisionId,
         ]);
     }
 

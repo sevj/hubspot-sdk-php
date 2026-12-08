@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectListRecord.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: listId, objectType.
  */
 final class PublicObjectListRecord implements Model
 {
     public function __construct(
-        public readonly string $listId,
-        public readonly string $objectType,
+        public readonly ?string $listId = null,
+        public readonly ?string $objectType = null,
     ) {
     }
 

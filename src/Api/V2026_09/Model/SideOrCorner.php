@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SideOrCorner.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: horizontalSide, verticalSide.
  */
 final class SideOrCorner implements Model
 {
     /**
-     * @param 'CENTER'|'LEFT'|'RIGHT' $horizontalSide
-     * @param 'BOTTOM'|'MIDDLE'|'TOP' $verticalSide
+     * @param 'CENTER'|'LEFT'|'RIGHT'|null $horizontalSide
+     * @param 'BOTTOM'|'MIDDLE'|'TOP'|null $verticalSide
      */
     public function __construct(
-        public readonly string $horizontalSide,
-        public readonly string $verticalSide,
+        public readonly ?string $horizontalSide = null,
+        public readonly ?string $verticalSide = null,
     ) {
     }
 

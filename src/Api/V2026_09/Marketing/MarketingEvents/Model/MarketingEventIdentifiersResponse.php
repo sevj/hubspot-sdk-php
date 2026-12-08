@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MarketingEventIdentifiersResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: externalEventId, marketingEventName, objectId.
  */
 final class MarketingEventIdentifiersResponse implements Model
 {
     public function __construct(
-        public readonly string $externalEventId,
-        public readonly string $marketingEventName,
-        public readonly string $objectId,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AppInfo $appInfo = null,
         public readonly ?string $externalAccountId = null,
+        public readonly ?string $externalEventId = null,
+        public readonly ?string $marketingEventName = null,
+        public readonly ?string $objectId = null,
     ) {
     }
 
@@ -27,11 +29,11 @@ final class MarketingEventIdentifiersResponse implements Model
     {
         try {
             return new self(
+                appInfo: Hydrator::model($data['appInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AppInfo::class),
+                externalAccountId: $data['externalAccountId'] ?? null,
                 externalEventId: $data['externalEventId'] ?? null,
                 marketingEventName: $data['marketingEventName'] ?? null,
                 objectId: $data['objectId'] ?? null,
-                appInfo: Hydrator::model($data['appInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AppInfo::class),
-                externalAccountId: $data['externalAccountId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,11 +43,11 @@ final class MarketingEventIdentifiersResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'appInfo' => $this->appInfo,
+            'externalAccountId' => $this->externalAccountId,
             'externalEventId' => $this->externalEventId,
             'marketingEventName' => $this->marketingEventName,
             'objectId' => $this->objectId,
-            'appInfo' => $this->appInfo,
-            'externalAccountId' => $this->externalAccountId,
         ]);
     }
 

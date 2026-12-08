@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceLiteResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, name, updatedAt, userId.
  */
 final class PublicSequenceLiteResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $name,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly string $userId,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $folderId = null,
+        public readonly ?string $name = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?string $userId = null,
     ) {
     }
 
@@ -28,12 +30,12 @@ final class PublicSequenceLiteResponse implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                folderId: $data['folderId'] ?? null,
                 name: $data['name'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 userId: $data['userId'] ?? null,
-                folderId: $data['folderId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -43,12 +45,12 @@ final class PublicSequenceLiteResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
+            'folderId' => $this->folderId,
             'name' => $this->name,
             'updatedAt' => $this->updatedAt,
             'userId' => $this->userId,
-            'folderId' => $this->folderId,
         ]);
     }
 

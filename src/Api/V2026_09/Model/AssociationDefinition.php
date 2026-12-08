@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: fromObjectTypeId, toObjectTypeId.
  */
 final class AssociationDefinition implements Model
 {
     public function __construct(
-        public readonly string $fromObjectTypeId,
         public readonly string $id,
-        public readonly string $toObjectTypeId,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $fromObjectTypeId = null,
         public readonly ?string $name = null,
+        public readonly ?string $toObjectTypeId = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -28,11 +30,11 @@ final class AssociationDefinition implements Model
     {
         try {
             return new self(
-                fromObjectTypeId: $data['fromObjectTypeId'] ?? null,
                 id: $data['id'] ?? null,
-                toObjectTypeId: $data['toObjectTypeId'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                fromObjectTypeId: $data['fromObjectTypeId'] ?? null,
                 name: $data['name'] ?? null,
+                toObjectTypeId: $data['toObjectTypeId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -43,11 +45,11 @@ final class AssociationDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'fromObjectTypeId' => $this->fromObjectTypeId,
             'id' => $this->id,
-            'toObjectTypeId' => $this->toObjectTypeId,
             'createdAt' => $this->createdAt,
+            'fromObjectTypeId' => $this->fromObjectTypeId,
             'name' => $this->name,
+            'toObjectTypeId' => $this->toObjectTypeId,
             'updatedAt' => $this->updatedAt,
         ]);
     }

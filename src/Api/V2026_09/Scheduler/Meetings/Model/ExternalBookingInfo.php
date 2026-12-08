@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalBookingInfo.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allUsersBusyTimes, customParams, isOffline, linkId, linkType.
  */
 final class ExternalBookingInfo implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserBusyTimes> $allUsersBusyTimes
-     * @param 'GROUP_CALENDAR'|'PERSONAL_LINK'|'ROUND_ROBIN_CALENDAR' $linkType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserBusyTimes>|null $allUsersBusyTimes
+     * @param 'GROUP_CALENDAR'|'PERSONAL_LINK'|'ROUND_ROBIN_CALENDAR'|null $linkType
      */
     public function __construct(
-        public readonly array $allUsersBusyTimes,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsLinkSettings $customParams,
-        public readonly bool $isOffline,
-        public readonly string $linkId,
-        public readonly string $linkType,
+        public readonly ?array $allUsersBusyTimes = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalBrandingMetadata $brandingMetadata = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsLinkSettings $customParams = null,
+        public readonly ?bool $isOffline = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailability $linkAvailability = null,
+        public readonly ?string $linkId = null,
+        public readonly ?string $linkType = null,
     ) {
     }
 
@@ -34,12 +36,12 @@ final class ExternalBookingInfo implements Model
         try {
             return new self(
                 allUsersBusyTimes: Hydrator::list($data['allUsersBusyTimes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserBusyTimes::class)),
+                brandingMetadata: Hydrator::model($data['brandingMetadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalBrandingMetadata::class),
                 customParams: Hydrator::model($data['customParams'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsLinkSettings::class),
                 isOffline: $data['isOffline'] ?? null,
+                linkAvailability: Hydrator::model($data['linkAvailability'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailability::class),
                 linkId: $data['linkId'] ?? null,
                 linkType: $data['linkType'] ?? null,
-                brandingMetadata: Hydrator::model($data['brandingMetadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalBrandingMetadata::class),
-                linkAvailability: Hydrator::model($data['linkAvailability'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailability::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -50,12 +52,12 @@ final class ExternalBookingInfo implements Model
     {
         return Hydrator::withoutNulls([
             'allUsersBusyTimes' => $this->allUsersBusyTimes,
+            'brandingMetadata' => $this->brandingMetadata,
             'customParams' => $this->customParams,
             'isOffline' => $this->isOffline,
+            'linkAvailability' => $this->linkAvailability,
             'linkId' => $this->linkId,
             'linkType' => $this->linkType,
-            'brandingMetadata' => $this->brandingMetadata,
-            'linkAvailability' => $this->linkAvailability,
         ]);
     }
 

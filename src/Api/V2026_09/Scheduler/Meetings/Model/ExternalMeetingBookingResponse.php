@@ -11,28 +11,30 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalMeetingBookingResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: bookingTimezone, calendarEventId, contactId, duration, end, formFields, guestEmails, isOffline, legalConsentResponses, start, subject.
  */
 final class ExternalMeetingBookingResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalValidatedFormField> $formFields
-     * @param list<string> $guestEmails
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLegalConsentResponse> $legalConsentResponses
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalValidatedFormField>|null $formFields
+     * @param list<string>|null $guestEmails
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLegalConsentResponse>|null $legalConsentResponses
      */
     public function __construct(
-        public readonly string $bookingTimezone,
-        public readonly string $calendarEventId,
-        public readonly string $contactId,
-        public readonly int $duration,
-        public readonly \DateTimeImmutable $end,
-        public readonly array $formFields,
-        public readonly array $guestEmails,
-        public readonly bool $isOffline,
-        public readonly array $legalConsentResponses,
-        public readonly \DateTimeImmutable $start,
-        public readonly string $subject,
+        public readonly ?string $bookingTimezone = null,
+        public readonly ?string $calendarEventId = null,
+        public readonly ?string $contactId = null,
+        public readonly ?int $duration = null,
+        public readonly ?\DateTimeImmutable $end = null,
+        public readonly ?array $formFields = null,
+        public readonly ?array $guestEmails = null,
+        public readonly ?bool $isOffline = null,
+        public readonly ?array $legalConsentResponses = null,
         public readonly ?string $locale = null,
         public readonly ?string $location = null,
+        public readonly ?\DateTimeImmutable $start = null,
+        public readonly ?string $subject = null,
         public readonly ?string $webConferenceMeetingId = null,
         public readonly ?string $webConferenceUrl = null,
     ) {
@@ -51,10 +53,10 @@ final class ExternalMeetingBookingResponse implements Model
                 guestEmails: $data['guestEmails'] ?? null,
                 isOffline: $data['isOffline'] ?? null,
                 legalConsentResponses: Hydrator::list($data['legalConsentResponses'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLegalConsentResponse::class)),
-                start: Hydrator::dateTime($data['start'] ?? null),
-                subject: $data['subject'] ?? null,
                 locale: $data['locale'] ?? null,
                 location: $data['location'] ?? null,
+                start: Hydrator::dateTime($data['start'] ?? null),
+                subject: $data['subject'] ?? null,
                 webConferenceMeetingId: $data['webConferenceMeetingId'] ?? null,
                 webConferenceUrl: $data['webConferenceUrl'] ?? null,
             );
@@ -75,10 +77,10 @@ final class ExternalMeetingBookingResponse implements Model
             'guestEmails' => $this->guestEmails,
             'isOffline' => $this->isOffline,
             'legalConsentResponses' => $this->legalConsentResponses,
-            'start' => $this->start,
-            'subject' => $this->subject,
             'locale' => $this->locale,
             'location' => $this->location,
+            'start' => $this->start,
+            'subject' => $this->subject,
             'webConferenceMeetingId' => $this->webConferenceMeetingId,
             'webConferenceUrl' => $this->webConferenceUrl,
         ]);

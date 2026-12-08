@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PaymentAccountView.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: canPayout, canTransact, eligibleProcessorTypes, enrollmentState, hasTransacted, processorType.
  */
 final class PaymentAccountView implements Model
 {
     /**
-     * @param list<'NOT_ENROLLED'|'HS_PAYMENTS'|'BYO_STRIPE'> $eligibleProcessorTypes
-     * @param 'ACTIVE'|'DISCONNECTED'|'IN_PROGRESS'|'IN_UNDERWRITING'|'NOT_STARTED'|'OPTED_OUT'|'REJECTED'|'SUSPENDED' $enrollmentState
-     * @param 'BYO_STRIPE'|'HS_PAYMENTS'|'NOT_ENROLLED' $processorType
+     * @param list<'NOT_ENROLLED'|'HS_PAYMENTS'|'BYO_STRIPE'>|null $eligibleProcessorTypes
+     * @param 'ACTIVE'|'DISCONNECTED'|'IN_PROGRESS'|'IN_UNDERWRITING'|'NOT_STARTED'|'OPTED_OUT'|'REJECTED'|'SUSPENDED'|null $enrollmentState
+     * @param 'BYO_STRIPE'|'HS_PAYMENTS'|'NOT_ENROLLED'|null $processorType
      */
     public function __construct(
-        public readonly bool $canPayout,
-        public readonly bool $canTransact,
-        public readonly array $eligibleProcessorTypes,
-        public readonly string $enrollmentState,
-        public readonly bool $hasTransacted,
         public readonly string $id,
-        public readonly string $processorType,
+        public readonly ?bool $canPayout = null,
+        public readonly ?bool $canTransact = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $eligibleProcessorTypes = null,
+        public readonly ?string $enrollmentState = null,
+        public readonly ?bool $hasTransacted = null,
         public readonly ?\DateTimeImmutable $lastTransactedAt = null,
+        public readonly ?string $processorType = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -37,15 +39,15 @@ final class PaymentAccountView implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 canPayout: $data['canPayout'] ?? null,
                 canTransact: $data['canTransact'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 eligibleProcessorTypes: $data['eligibleProcessorTypes'] ?? null,
                 enrollmentState: $data['enrollmentState'] ?? null,
                 hasTransacted: $data['hasTransacted'] ?? null,
-                id: $data['id'] ?? null,
-                processorType: $data['processorType'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 lastTransactedAt: Hydrator::dateTime($data['lastTransactedAt'] ?? null),
+                processorType: $data['processorType'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -56,15 +58,15 @@ final class PaymentAccountView implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'canPayout' => $this->canPayout,
             'canTransact' => $this->canTransact,
+            'createdAt' => $this->createdAt,
             'eligibleProcessorTypes' => $this->eligibleProcessorTypes,
             'enrollmentState' => $this->enrollmentState,
             'hasTransacted' => $this->hasTransacted,
-            'id' => $this->id,
-            'processorType' => $this->processorType,
-            'createdAt' => $this->createdAt,
             'lastTransactedAt' => $this->lastTransactedAt,
+            'processorType' => $this->processorType,
             'updatedAt' => $this->updatedAt,
         ]);
     }

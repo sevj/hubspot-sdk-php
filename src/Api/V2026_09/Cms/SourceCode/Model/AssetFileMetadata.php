@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssetFileMetadata.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, folder, name, updatedAt.
  */
 final class AssetFileMetadata implements Model
 {
@@ -18,14 +20,14 @@ final class AssetFileMetadata implements Model
      * @param list<string>|null $children
      */
     public function __construct(
-        public readonly int $createdAt,
-        public readonly bool $folder,
         public readonly string $id,
-        public readonly string $name,
-        public readonly int $updatedAt,
         public readonly ?int $archivedAt = null,
         public readonly ?array $children = null,
+        public readonly ?int $createdAt = null,
+        public readonly ?bool $folder = null,
         public readonly ?string $hash = null,
+        public readonly ?string $name = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 
@@ -33,14 +35,14 @@ final class AssetFileMetadata implements Model
     {
         try {
             return new self(
-                createdAt: $data['createdAt'] ?? null,
-                folder: $data['folder'] ?? null,
                 id: $data['id'] ?? null,
-                name: $data['name'] ?? null,
-                updatedAt: $data['updatedAt'] ?? null,
                 archivedAt: $data['archivedAt'] ?? null,
                 children: $data['children'] ?? null,
+                createdAt: $data['createdAt'] ?? null,
+                folder: $data['folder'] ?? null,
                 hash: $data['hash'] ?? null,
+                name: $data['name'] ?? null,
+                updatedAt: $data['updatedAt'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -50,14 +52,14 @@ final class AssetFileMetadata implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
-            'folder' => $this->folder,
             'id' => $this->id,
-            'name' => $this->name,
-            'updatedAt' => $this->updatedAt,
             'archivedAt' => $this->archivedAt,
             'children' => $this->children,
+            'createdAt' => $this->createdAt,
+            'folder' => $this->folder,
             'hash' => $this->hash,
+            'name' => $this->name,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

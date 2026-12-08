@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardMigrateViewsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: message.
  */
 final class CardMigrateViewsResponse implements Model
 {
     public function __construct(
-        public readonly string $message,
         public readonly ?int $endedAt = null,
+        public readonly ?string $message = null,
         public readonly ?int $remainingPortalCount = null,
         public readonly ?int $startedAt = null,
         public readonly ?int $totalPortalCount = null,
@@ -27,8 +29,8 @@ final class CardMigrateViewsResponse implements Model
     {
         try {
             return new self(
-                message: $data['message'] ?? null,
                 endedAt: $data['endedAt'] ?? null,
+                message: $data['message'] ?? null,
                 remainingPortalCount: $data['remainingPortalCount'] ?? null,
                 startedAt: $data['startedAt'] ?? null,
                 totalPortalCount: $data['totalPortalCount'] ?? null,
@@ -41,8 +43,8 @@ final class CardMigrateViewsResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'message' => $this->message,
             'endedAt' => $this->endedAt,
+            'message' => $this->message,
             'remainingPortalCount' => $this->remainingPortalCount,
             'startedAt' => $this->startedAt,
             'totalPortalCount' => $this->totalPortalCount,

@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ReportCreationResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enqueueTime, userEmail, userId.
  */
 final class ReportCreationResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\DateTime $enqueueTime,
-        public readonly string $userEmail,
-        public readonly int $userId,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\DateTime $enqueueTime = null,
+        public readonly ?string $userEmail = null,
+        public readonly ?int $userId = null,
     ) {
     }
 

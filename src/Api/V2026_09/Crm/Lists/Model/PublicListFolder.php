@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicListFolder.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: childLists, childNodes, parentFolderId.
  */
 final class PublicListFolder implements Model
 {
     /**
-     * @param list<int> $childLists
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder> $childNodes
+     * @param list<int>|null $childLists
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder>|null $childNodes
      */
     public function __construct(
-        public readonly array $childLists,
-        public readonly array $childNodes,
         public readonly string $id,
-        public readonly string $parentFolderId,
+        public readonly ?array $childLists = null,
+        public readonly ?array $childNodes = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $name = null,
+        public readonly ?string $parentFolderId = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?\DateTimeImmutable $updatedContentsAt = null,
         public readonly ?int $userId = null,
@@ -35,12 +37,12 @@ final class PublicListFolder implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 childLists: $data['childLists'] ?? null,
                 childNodes: Hydrator::list($data['childNodes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder::class)),
-                id: $data['id'] ?? null,
-                parentFolderId: $data['parentFolderId'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 name: $data['name'] ?? null,
+                parentFolderId: $data['parentFolderId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedContentsAt: Hydrator::dateTime($data['updatedContentsAt'] ?? null),
                 userId: $data['userId'] ?? null,
@@ -53,12 +55,12 @@ final class PublicListFolder implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'childLists' => $this->childLists,
             'childNodes' => $this->childNodes,
-            'id' => $this->id,
-            'parentFolderId' => $this->parentFolderId,
             'createdAt' => $this->createdAt,
             'name' => $this->name,
+            'parentFolderId' => $this->parentFolderId,
             'updatedAt' => $this->updatedAt,
             'updatedContentsAt' => $this->updatedContentsAt,
             'userId' => $this->userId,

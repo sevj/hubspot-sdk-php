@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PortalFlagStateBatchResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: portalFlagStates.
  */
 final class PortalFlagStateBatchResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse> $portalFlagStates
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse>|null $portalFlagStates
      */
     public function __construct(
-        public readonly array $portalFlagStates,
+        public readonly ?array $portalFlagStates = null,
     ) {
     }
 

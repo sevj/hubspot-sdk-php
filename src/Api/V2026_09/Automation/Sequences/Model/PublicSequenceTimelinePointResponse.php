@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceTimelinePointResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enrolledAt, enrollments, meetingsBooked.
  */
 final class PublicSequenceTimelinePointResponse implements Model
 {
     public function __construct(
-        public readonly int $enrolledAt,
-        public readonly int $enrollments,
-        public readonly int $meetingsBooked,
+        public readonly ?int $enrolledAt = null,
+        public readonly ?int $enrollments = null,
+        public readonly ?int $meetingsBooked = null,
     ) {
     }
 

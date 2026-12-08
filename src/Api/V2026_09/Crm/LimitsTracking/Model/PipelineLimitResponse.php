@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PipelineLimitResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: customObjectTypes, hubspotDefinedObjectTypes.
  */
 final class PipelineLimitResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\LimitAndUsageForObjectType> $hubspotDefinedObjectTypes
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\LimitAndUsageForObjectType>|null $hubspotDefinedObjectTypes
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomObjectRecordLimitResponse $customObjectTypes,
-        public readonly array $hubspotDefinedObjectTypes,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomObjectRecordLimitResponse $customObjectTypes = null,
+        public readonly ?array $hubspotDefinedObjectTypes = null,
     ) {
     }
 

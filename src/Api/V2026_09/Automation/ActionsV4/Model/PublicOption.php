@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicOption.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, value.
  */
 final class PublicOption implements Model
 {
     public function __construct(
-        public readonly string $label,
-        public readonly string $value,
         public readonly ?string $description = null,
         public readonly ?int $displayOrder = null,
+        public readonly ?string $label = null,
+        public readonly ?string $value = null,
     ) {
     }
 
@@ -26,10 +28,10 @@ final class PublicOption implements Model
     {
         try {
             return new self(
-                label: $data['label'] ?? null,
-                value: $data['value'] ?? null,
                 description: $data['description'] ?? null,
                 displayOrder: $data['displayOrder'] ?? null,
+                label: $data['label'] ?? null,
+                value: $data['value'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -39,10 +41,10 @@ final class PublicOption implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'label' => $this->label,
-            'value' => $this->value,
             'description' => $this->description,
             'displayOrder' => $this->displayOrder,
+            'label' => $this->label,
+            'value' => $this->value,
         ]);
     }
 

@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicTeam.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, secondaryUserIds, userIds.
  */
 final class PublicTeam implements Model
 {
     /**
-     * @param list<string> $secondaryUserIds
-     * @param list<string> $userIds
+     * @param list<string>|null $secondaryUserIds
+     * @param list<string>|null $userIds
      */
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
-        public readonly array $secondaryUserIds,
-        public readonly array $userIds,
+        public readonly ?string $name = null,
+        public readonly ?array $secondaryUserIds = null,
+        public readonly ?array $userIds = null,
     ) {
     }
 

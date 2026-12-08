@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ParticipationBreakdown.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associations, createdAt, properties.
  */
 final class ParticipationBreakdown implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationAssociations $associations,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationProperties $properties,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationAssociations $associations = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationProperties $properties = null,
     ) {
     }
 
@@ -26,9 +28,9 @@ final class ParticipationBreakdown implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 associations: Hydrator::model($data['associations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationAssociations::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
                 properties: Hydrator::model($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ParticipationProperties::class),
             );
         } catch (\TypeError $e) {
@@ -39,9 +41,9 @@ final class ParticipationBreakdown implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'associations' => $this->associations,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
             'properties' => $this->properties,
         ]);
     }

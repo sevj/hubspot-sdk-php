@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CurrencyCodeInfo.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: currencyCode, currencyName.
  */
 final class CurrencyCodeInfo implements Model
 {
     public function __construct(
-        public readonly string $currencyCode,
-        public readonly string $currencyName,
+        public readonly ?string $currencyCode = null,
+        public readonly ?string $currencyName = null,
     ) {
     }
 

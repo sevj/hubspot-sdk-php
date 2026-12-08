@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ForecastTypeDealSplitProperties.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: dealCustomAmountProperty, dealCustomAmountPropertyInHomeCurrency, dealCustomDateProperty, dealSplitCustomAmountProperty, dealSplitCustomAmountPropertyInHomeCurrency, dealSplitWeightedCustomAmountProperty, dealSplitWeightedCustomAmountPropertyInHomeCurrency.
  */
 final class ForecastTypeDealSplitProperties implements Model
 {
     public function __construct(
-        public readonly string $dealCustomAmountProperty,
-        public readonly string $dealCustomAmountPropertyInHomeCurrency,
-        public readonly string $dealCustomDateProperty,
-        public readonly string $dealSplitCustomAmountProperty,
-        public readonly string $dealSplitCustomAmountPropertyInHomeCurrency,
-        public readonly string $dealSplitWeightedCustomAmountProperty,
-        public readonly string $dealSplitWeightedCustomAmountPropertyInHomeCurrency,
+        public readonly ?string $dealCustomAmountProperty = null,
+        public readonly ?string $dealCustomAmountPropertyInHomeCurrency = null,
+        public readonly ?string $dealCustomDateProperty = null,
+        public readonly ?string $dealSplitCustomAmountProperty = null,
+        public readonly ?string $dealSplitCustomAmountPropertyInHomeCurrency = null,
+        public readonly ?string $dealSplitWeightedCustomAmountProperty = null,
+        public readonly ?string $dealSplitWeightedCustomAmountPropertyInHomeCurrency = null,
     ) {
     }
 

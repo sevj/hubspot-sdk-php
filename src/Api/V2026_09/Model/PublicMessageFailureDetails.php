@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicMessageFailureDetails.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: errorMessageTokens.
  */
 final class PublicMessageFailureDetails implements Model
 {
     /**
-     * @param array<string, string|null> $errorMessageTokens
+     * @param array<string, string|null>|null $errorMessageTokens
      */
     public function __construct(
-        public readonly array $errorMessageTokens,
         public readonly ?string $errorMessage = null,
+        public readonly ?array $errorMessageTokens = null,
     ) {
     }
 
@@ -27,8 +29,8 @@ final class PublicMessageFailureDetails implements Model
     {
         try {
             return new self(
-                errorMessageTokens: $data['errorMessageTokens'] ?? null,
                 errorMessage: $data['errorMessage'] ?? null,
+                errorMessageTokens: $data['errorMessageTokens'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class PublicMessageFailureDetails implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'errorMessageTokens' => $this->errorMessageTokens,
             'errorMessage' => $this->errorMessage,
+            'errorMessageTokens' => $this->errorMessageTokens,
         ]);
     }
 

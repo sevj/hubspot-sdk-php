@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SnapshotStatusResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: initiatedAt, status.
  */
 final class SnapshotStatusResponse implements Model
 {
     /**
-     * @param 'EXPIRED'|'FAILED'|'IN_PROGRESS'|'PENDING'|'SUCCESS' $status
      * @param 'INTERNAL_ERROR'|'PERMISSION_DENIED'|'TIMEOUT'|'VALIDATION_ERROR'|null $errorCode
+     * @param 'EXPIRED'|'FAILED'|'IN_PROGRESS'|'PENDING'|'SUCCESS'|null $status
      */
     public function __construct(
         public readonly string $id,
-        public readonly int $initiatedAt,
-        public readonly string $status,
         public readonly ?int $completedAt = null,
         public readonly ?string $errorCode = null,
+        public readonly ?int $initiatedAt = null,
         public readonly ?string $message = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -33,11 +35,11 @@ final class SnapshotStatusResponse implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                initiatedAt: $data['initiatedAt'] ?? null,
-                status: $data['status'] ?? null,
                 completedAt: $data['completedAt'] ?? null,
                 errorCode: $data['errorCode'] ?? null,
+                initiatedAt: $data['initiatedAt'] ?? null,
                 message: $data['message'] ?? null,
+                status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,11 +50,11 @@ final class SnapshotStatusResponse implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'initiatedAt' => $this->initiatedAt,
-            'status' => $this->status,
             'completedAt' => $this->completedAt,
             'errorCode' => $this->errorCode,
+            'initiatedAt' => $this->initiatedAt,
             'message' => $this->message,
+            'status' => $this->status,
         ]);
     }
 

@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ParticipationAssociations.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: contact, marketingEvent.
  */
 final class ParticipationAssociations implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ContactAssociation $contact,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventAssociation $marketingEvent,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\ContactAssociation $contact = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventAssociation $marketingEvent = null,
     ) {
     }
 

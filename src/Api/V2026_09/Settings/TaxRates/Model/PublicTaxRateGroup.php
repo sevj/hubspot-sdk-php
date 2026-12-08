@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicTaxRateGroup.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: active, createdAt, label, name, percentageRate, updatedAt.
  */
 final class PublicTaxRateGroup implements Model
 {
     public function __construct(
-        public readonly bool $active,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly float $percentageRate,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?bool $active = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?float $percentageRate = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -29,9 +31,9 @@ final class PublicTaxRateGroup implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 active: $data['active'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
                 percentageRate: Hydrator::float($data['percentageRate'] ?? null),
@@ -45,9 +47,9 @@ final class PublicTaxRateGroup implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'active' => $this->active,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
             'label' => $this->label,
             'name' => $this->name,
             'percentageRate' => $this->percentageRate,

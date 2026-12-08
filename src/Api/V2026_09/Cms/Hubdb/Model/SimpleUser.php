@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SimpleUser.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: email, firstName, lastName.
  */
 final class SimpleUser implements Model
 {
     public function __construct(
-        public readonly string $email,
-        public readonly string $firstName,
         public readonly string $id,
-        public readonly string $lastName,
+        public readonly ?string $email = null,
+        public readonly ?string $firstName = null,
+        public readonly ?string $lastName = null,
     ) {
     }
 
@@ -26,9 +28,9 @@ final class SimpleUser implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 email: $data['email'] ?? null,
                 firstName: $data['firstName'] ?? null,
-                id: $data['id'] ?? null,
                 lastName: $data['lastName'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -39,9 +41,9 @@ final class SimpleUser implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'email' => $this->email,
             'firstName' => $this->firstName,
-            'id' => $this->id,
             'lastName' => $this->lastName,
         ]);
     }

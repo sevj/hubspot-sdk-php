@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExtensionData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: extensionStatusMap, tags.
  */
 final class ExtensionData implements Model
 {
     /**
-     * @param array<string, 'OK'|'ERROR'|'TIMEOUT'|null> $extensionStatusMap
-     * @param list<string> $tags
+     * @param array<string, 'OK'|'ERROR'|'TIMEOUT'|null>|null $extensionStatusMap
+     * @param list<string>|null $tags
      */
     public function __construct(
-        public readonly array $extensionStatusMap,
-        public readonly array $tags,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CaseChangeTestExtensionData $caseChangeTestExtensionData = null,
+        public readonly ?array $extensionStatusMap = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecoratorsExtensionData $optionDecoratorsExtensionData = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\RequiredPropertiesExtensionData $requiredPropertiesExtensionData = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\SoftRequiredPropertiesExtensionData $softRequiredPropertiesExtensionData = null,
+        public readonly ?array $tags = null,
     ) {
     }
 
@@ -32,12 +34,12 @@ final class ExtensionData implements Model
     {
         try {
             return new self(
-                extensionStatusMap: $data['extensionStatusMap'] ?? null,
-                tags: $data['tags'] ?? null,
                 caseChangeTestExtensionData: Hydrator::model($data['caseChangeTestExtensionData'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CaseChangeTestExtensionData::class),
+                extensionStatusMap: $data['extensionStatusMap'] ?? null,
                 optionDecoratorsExtensionData: Hydrator::model($data['optionDecoratorsExtensionData'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecoratorsExtensionData::class),
                 requiredPropertiesExtensionData: Hydrator::model($data['requiredPropertiesExtensionData'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\RequiredPropertiesExtensionData::class),
                 softRequiredPropertiesExtensionData: Hydrator::model($data['softRequiredPropertiesExtensionData'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\SoftRequiredPropertiesExtensionData::class),
+                tags: $data['tags'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -47,12 +49,12 @@ final class ExtensionData implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'extensionStatusMap' => $this->extensionStatusMap,
-            'tags' => $this->tags,
             'caseChangeTestExtensionData' => $this->caseChangeTestExtensionData,
+            'extensionStatusMap' => $this->extensionStatusMap,
             'optionDecoratorsExtensionData' => $this->optionDecoratorsExtensionData,
             'requiredPropertiesExtensionData' => $this->requiredPropertiesExtensionData,
             'softRequiredPropertiesExtensionData' => $this->softRequiredPropertiesExtensionData,
+            'tags' => $this->tags,
         ]);
     }
 

@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalUnifiedEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: eventType, objectId, objectType, occurredAt, properties.
  */
 final class ExternalUnifiedEvent implements Model
 {
     /**
-     * @param array<string, string|null> $properties
+     * @param array<string, string|null>|null $properties
      */
     public function __construct(
-        public readonly string $eventType,
         public readonly string $id,
-        public readonly string $objectId,
-        public readonly string $objectType,
-        public readonly \DateTimeImmutable $occurredAt,
-        public readonly array $properties,
+        public readonly ?string $eventType = null,
+        public readonly ?string $objectId = null,
+        public readonly ?string $objectType = null,
+        public readonly ?\DateTimeImmutable $occurredAt = null,
+        public readonly ?array $properties = null,
     ) {
     }
 
@@ -31,8 +33,8 @@ final class ExternalUnifiedEvent implements Model
     {
         try {
             return new self(
-                eventType: $data['eventType'] ?? null,
                 id: $data['id'] ?? null,
+                eventType: $data['eventType'] ?? null,
                 objectId: $data['objectId'] ?? null,
                 objectType: $data['objectType'] ?? null,
                 occurredAt: Hydrator::dateTime($data['occurredAt'] ?? null),
@@ -46,8 +48,8 @@ final class ExternalUnifiedEvent implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'eventType' => $this->eventType,
             'id' => $this->id,
+            'eventType' => $this->eventType,
             'objectId' => $this->objectId,
             'objectType' => $this->objectType,
             'occurredAt' => $this->occurredAt,

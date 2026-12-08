@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EmailStatisticsData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: counters, deviceBreakdown, qualifierStats, ratios.
  */
 final class EmailStatisticsData implements Model
 {
     /**
-     * @param array<string, int|null> $counters
-     * @param array<string, array<string, int|null>|null> $deviceBreakdown
-     * @param array<string, array<string, int|null>|null> $qualifierStats
-     * @param array<string, float|null> $ratios
+     * @param array<string, int|null>|null $counters
+     * @param array<string, array<string, int|null>|null>|null $deviceBreakdown
+     * @param array<string, array<string, int|null>|null>|null $qualifierStats
+     * @param array<string, float|null>|null $ratios
      */
     public function __construct(
-        public readonly array $counters,
-        public readonly array $deviceBreakdown,
-        public readonly array $qualifierStats,
-        public readonly array $ratios,
+        public readonly ?array $counters = null,
+        public readonly ?array $deviceBreakdown = null,
+        public readonly ?array $qualifierStats = null,
+        public readonly ?array $ratios = null,
     ) {
     }
 

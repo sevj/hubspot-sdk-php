@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ForecastSubmissionEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, objectId, objectType, occurredAt, properties.
  */
 final class ForecastSubmissionEvent implements Model
 {
     /**
-     * @param array<string, string|null> $properties
+     * @param array<string, string|null>|null $properties
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly string $objectId,
-        public readonly string $objectType,
-        public readonly \DateTimeImmutable $occurredAt,
-        public readonly array $properties,
+        public readonly ?bool $archived = null,
+        public readonly ?string $objectId = null,
+        public readonly ?string $objectType = null,
+        public readonly ?\DateTimeImmutable $occurredAt = null,
+        public readonly ?array $properties = null,
     ) {
     }
 

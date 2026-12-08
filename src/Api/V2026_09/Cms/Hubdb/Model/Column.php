@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Column.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: deleted, description, label, name, type.
  */
 final class Column implements Model
 {
     /**
-     * @param 'BOOLEAN'|'CODE'|'COMPOSITE'|'CTA'|'CURRENCY'|'DATE'|'DATETIME'|'EMBED'|'FILE'|'FOREIGN_ID'|'HUBSPOT_VIDEO'|'IMAGE'|'JSON'|'LOCATION'|'MULTISELECT'|'NULL'|'NUMBER'|'RICHTEXT'|'SELECT'|'TEXT'|'URL'|'VIDEO' $type
      * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId>|null $foreignIds
      * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId|null>|null $foreignIdsById
      * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId|null>|null $foreignIdsByName
      * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Option>|null $options
+     * @param 'BOOLEAN'|'CODE'|'COMPOSITE'|'CTA'|'CURRENCY'|'DATE'|'DATETIME'|'EMBED'|'FILE'|'FOREIGN_ID'|'HUBSPOT_VIDEO'|'IMAGE'|'JSON'|'LOCATION'|'MULTISELECT'|'NULL'|'NUMBER'|'RICHTEXT'|'SELECT'|'TEXT'|'URL'|'VIDEO'|null $type
      */
     public function __construct(
-        public readonly bool $deleted,
-        public readonly string $description,
         public readonly string $id,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly string $type,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $createdBy = null,
         public readonly ?int $createdByUserId = null,
+        public readonly ?bool $deleted = null,
+        public readonly ?string $description = null,
         public readonly ?int $foreignColumnId = null,
         public readonly ?array $foreignIds = null,
         public readonly ?array $foreignIdsById = null,
         public readonly ?array $foreignIdsByName = null,
         public readonly ?int $foreignTableId = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
         public readonly ?int $optionCount = null,
         public readonly ?array $options = null,
+        public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $updatedBy = null,
         public readonly ?int $updatedByUserId = null,
@@ -49,22 +51,22 @@ final class Column implements Model
     {
         try {
             return new self(
-                deleted: $data['deleted'] ?? null,
-                description: $data['description'] ?? null,
                 id: $data['id'] ?? null,
-                label: $data['label'] ?? null,
-                name: $data['name'] ?? null,
-                type: $data['type'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
                 createdByUserId: $data['createdByUserId'] ?? null,
+                deleted: $data['deleted'] ?? null,
+                description: $data['description'] ?? null,
                 foreignColumnId: $data['foreignColumnId'] ?? null,
                 foreignIds: Hydrator::list($data['foreignIds'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
                 foreignIdsById: Hydrator::map($data['foreignIdsById'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
                 foreignIdsByName: Hydrator::map($data['foreignIdsByName'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
                 foreignTableId: $data['foreignTableId'] ?? null,
+                label: $data['label'] ?? null,
+                name: $data['name'] ?? null,
                 optionCount: $data['optionCount'] ?? null,
                 options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Option::class)),
+                type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedBy: Hydrator::model($data['updatedBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
                 updatedByUserId: $data['updatedByUserId'] ?? null,
@@ -78,22 +80,22 @@ final class Column implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'deleted' => $this->deleted,
-            'description' => $this->description,
             'id' => $this->id,
-            'label' => $this->label,
-            'name' => $this->name,
-            'type' => $this->type,
             'createdAt' => $this->createdAt,
             'createdBy' => $this->createdBy,
             'createdByUserId' => $this->createdByUserId,
+            'deleted' => $this->deleted,
+            'description' => $this->description,
             'foreignColumnId' => $this->foreignColumnId,
             'foreignIds' => $this->foreignIds,
             'foreignIdsById' => $this->foreignIdsById,
             'foreignIdsByName' => $this->foreignIdsByName,
             'foreignTableId' => $this->foreignTableId,
+            'label' => $this->label,
+            'name' => $this->name,
             'optionCount' => $this->optionCount,
             'options' => $this->options,
+            'type' => $this->type,
             'updatedAt' => $this->updatedAt,
             'updatedBy' => $this->updatedBy,
             'updatedByUserId' => $this->updatedByUserId,

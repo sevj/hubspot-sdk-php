@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociatedId.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: type.
  */
 final class AssociatedId implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $type,
+        public readonly ?string $type = null,
     ) {
     }
 

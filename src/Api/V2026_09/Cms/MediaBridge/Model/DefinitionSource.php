@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DefinitionSource.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: type.
  */
 final class DefinitionSource implements Model
 {
     /**
-     * @param 'GLOBAL'|'HAVEN_BRANCH'|'OBJECT_TYPE'|'PORTAL' $type
+     * @param 'GLOBAL'|'HAVEN_BRANCH'|'OBJECT_TYPE'|'PORTAL'|null $type
      */
     public function __construct(
-        public readonly string $type,
         public readonly ?string $name = null,
+        public readonly ?string $type = null,
     ) {
     }
 
@@ -27,8 +29,8 @@ final class DefinitionSource implements Model
     {
         try {
             return new self(
-                type: $data['type'] ?? null,
                 name: $data['name'] ?? null,
+                type: $data['type'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class DefinitionSource implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'type' => $this->type,
             'name' => $this->name,
+            'type' => $this->type,
         ]);
     }
 

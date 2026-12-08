@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RequiredPropertiesExtensionData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isRequiredProperty.
  */
 final class RequiredPropertiesExtensionData implements Model
 {
     public function __construct(
-        public readonly bool $isRequiredProperty,
+        public readonly ?bool $isRequiredProperty = null,
     ) {
     }
 

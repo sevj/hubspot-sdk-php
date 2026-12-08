@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema TranscriptResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, engagementId, transcriptSource, transcriptUtterances, updatedAt.
  */
 final class TranscriptResponse implements Model
 {
     /**
-     * @param 'HUBSPOT_GENERATED'|'INTEGRATOR_GENERATED' $transcriptSource
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptUtterance> $transcriptUtterances
+     * @param 'HUBSPOT_GENERATED'|'INTEGRATOR_GENERATED'|null $transcriptSource
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptUtterance>|null $transcriptUtterances
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $engagementId,
         public readonly string $id,
-        public readonly string $transcriptSource,
-        public readonly array $transcriptUtterances,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?int $engagementId = null,
+        public readonly ?string $transcriptSource = null,
+        public readonly ?array $transcriptUtterances = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -32,9 +34,9 @@ final class TranscriptResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 engagementId: $data['engagementId'] ?? null,
-                id: $data['id'] ?? null,
                 transcriptSource: $data['transcriptSource'] ?? null,
                 transcriptUtterances: Hydrator::list($data['transcriptUtterances'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptUtterance::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
@@ -47,9 +49,9 @@ final class TranscriptResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'engagementId' => $this->engagementId,
-            'id' => $this->id,
             'transcriptSource' => $this->transcriptSource,
             'transcriptUtterances' => $this->transcriptUtterances,
             'updatedAt' => $this->updatedAt,

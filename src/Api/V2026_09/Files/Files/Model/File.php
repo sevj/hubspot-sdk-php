@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema File.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, updatedAt.
  */
 final class File implements Model
 {
@@ -19,12 +21,11 @@ final class File implements Model
      * @param 'CONTENT'|'CONVERSATIONS'|'FORMS'|'UI_EXTENSIONS'|'UNKNOWN'|null $sourceGroup
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?string $access = null,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $defaultHostingUrl = null,
         public readonly ?string $encoding = null,
         public readonly ?int $expiresAt = null,
@@ -38,6 +39,7 @@ final class File implements Model
         public readonly ?int $size = null,
         public readonly ?string $sourceGroup = null,
         public readonly ?string $type = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?string $url = null,
         public readonly ?int $width = null,
     ) {
@@ -47,12 +49,11 @@ final class File implements Model
     {
         try {
             return new self(
-                archived: $data['archived'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 access: $data['access'] ?? null,
+                archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 defaultHostingUrl: $data['defaultHostingUrl'] ?? null,
                 encoding: $data['encoding'] ?? null,
                 expiresAt: $data['expiresAt'] ?? null,
@@ -66,6 +67,7 @@ final class File implements Model
                 size: $data['size'] ?? null,
                 sourceGroup: $data['sourceGroup'] ?? null,
                 type: $data['type'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 url: $data['url'] ?? null,
                 width: $data['width'] ?? null,
             );
@@ -77,12 +79,11 @@ final class File implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'archived' => $this->archived,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
-            'updatedAt' => $this->updatedAt,
             'access' => $this->access,
+            'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
+            'createdAt' => $this->createdAt,
             'defaultHostingUrl' => $this->defaultHostingUrl,
             'encoding' => $this->encoding,
             'expiresAt' => $this->expiresAt,
@@ -96,6 +97,7 @@ final class File implements Model
             'size' => $this->size,
             'sourceGroup' => $this->sourceGroup,
             'type' => $this->type,
+            'updatedAt' => $this->updatedAt,
             'url' => $this->url,
             'width' => $this->width,
         ]);

@@ -11,25 +11,27 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PortalInformationResponseSeptember2026.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: accountType, additionalCurrencies, companyCurrency, dataHostingLocation, portalId, timeZone, uiDomain, utcOffset, utcOffsetMilliseconds.
  */
 final class PortalInformationResponseSeptember2026 implements Model
 {
     /**
-     * @param 'APP_DEVELOPER'|'DEVELOPER_TEST'|'SANDBOX'|'STANDARD' $accountType
-     * @param list<string> $additionalCurrencies
+     * @param 'APP_DEVELOPER'|'DEVELOPER_TEST'|'SANDBOX'|'STANDARD'|null $accountType
+     * @param list<string>|null $additionalCurrencies
      */
     public function __construct(
-        public readonly string $accountType,
-        public readonly array $additionalCurrencies,
-        public readonly string $companyCurrency,
-        public readonly string $dataHostingLocation,
-        public readonly int $portalId,
-        public readonly string $timeZone,
-        public readonly string $uiDomain,
-        public readonly string $utcOffset,
-        public readonly int $utcOffsetMilliseconds,
+        public readonly ?string $accountType = null,
+        public readonly ?array $additionalCurrencies = null,
+        public readonly ?string $companyCurrency = null,
         public readonly ?int $createdAt = null,
+        public readonly ?string $dataHostingLocation = null,
+        public readonly ?int $portalId = null,
         public readonly ?string $portalName = null,
+        public readonly ?string $timeZone = null,
+        public readonly ?string $uiDomain = null,
+        public readonly ?string $utcOffset = null,
+        public readonly ?int $utcOffsetMilliseconds = null,
     ) {
     }
 
@@ -40,14 +42,14 @@ final class PortalInformationResponseSeptember2026 implements Model
                 accountType: $data['accountType'] ?? null,
                 additionalCurrencies: $data['additionalCurrencies'] ?? null,
                 companyCurrency: $data['companyCurrency'] ?? null,
+                createdAt: $data['createdAt'] ?? null,
                 dataHostingLocation: $data['dataHostingLocation'] ?? null,
                 portalId: $data['portalId'] ?? null,
+                portalName: $data['portalName'] ?? null,
                 timeZone: $data['timeZone'] ?? null,
                 uiDomain: $data['uiDomain'] ?? null,
                 utcOffset: $data['utcOffset'] ?? null,
                 utcOffsetMilliseconds: $data['utcOffsetMilliseconds'] ?? null,
-                createdAt: $data['createdAt'] ?? null,
-                portalName: $data['portalName'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -60,14 +62,14 @@ final class PortalInformationResponseSeptember2026 implements Model
             'accountType' => $this->accountType,
             'additionalCurrencies' => $this->additionalCurrencies,
             'companyCurrency' => $this->companyCurrency,
+            'createdAt' => $this->createdAt,
             'dataHostingLocation' => $this->dataHostingLocation,
             'portalId' => $this->portalId,
+            'portalName' => $this->portalName,
             'timeZone' => $this->timeZone,
             'uiDomain' => $this->uiDomain,
             'utcOffset' => $this->utcOffset,
             'utcOffsetMilliseconds' => $this->utcOffsetMilliseconds,
-            'createdAt' => $this->createdAt,
-            'portalName' => $this->portalName,
         ]);
     }
 

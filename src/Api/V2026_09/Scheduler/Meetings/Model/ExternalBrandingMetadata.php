@@ -11,13 +11,12 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalBrandingMetadata.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: logoAltText, showMarketingAd, showSalesAd.
  */
 final class ExternalBrandingMetadata implements Model
 {
     public function __construct(
-        public readonly string $logoAltText,
-        public readonly bool $showMarketingAd,
-        public readonly bool $showSalesAd,
         public readonly ?string $accent2Color = null,
         public readonly ?string $accentColor = null,
         public readonly ?string $companyAddressLine1 = null,
@@ -29,11 +28,14 @@ final class ExternalBrandingMetadata implements Model
         public readonly ?string $companyName = null,
         public readonly ?string $companyState = null,
         public readonly ?string $companyZip = null,
+        public readonly ?string $logoAltText = null,
         public readonly ?int $logoHeight = null,
         public readonly ?string $logoUrl = null,
         public readonly ?int $logoWidth = null,
         public readonly ?string $primaryColor = null,
         public readonly ?string $secondaryColor = null,
+        public readonly ?bool $showMarketingAd = null,
+        public readonly ?bool $showSalesAd = null,
     ) {
     }
 
@@ -41,9 +43,6 @@ final class ExternalBrandingMetadata implements Model
     {
         try {
             return new self(
-                logoAltText: $data['logoAltText'] ?? null,
-                showMarketingAd: $data['showMarketingAd'] ?? null,
-                showSalesAd: $data['showSalesAd'] ?? null,
                 accent2Color: $data['accent2Color'] ?? null,
                 accentColor: $data['accentColor'] ?? null,
                 companyAddressLine1: $data['companyAddressLine1'] ?? null,
@@ -55,11 +54,14 @@ final class ExternalBrandingMetadata implements Model
                 companyName: $data['companyName'] ?? null,
                 companyState: $data['companyState'] ?? null,
                 companyZip: $data['companyZip'] ?? null,
+                logoAltText: $data['logoAltText'] ?? null,
                 logoHeight: $data['logoHeight'] ?? null,
                 logoUrl: $data['logoUrl'] ?? null,
                 logoWidth: $data['logoWidth'] ?? null,
                 primaryColor: $data['primaryColor'] ?? null,
                 secondaryColor: $data['secondaryColor'] ?? null,
+                showMarketingAd: $data['showMarketingAd'] ?? null,
+                showSalesAd: $data['showSalesAd'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -69,9 +71,6 @@ final class ExternalBrandingMetadata implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'logoAltText' => $this->logoAltText,
-            'showMarketingAd' => $this->showMarketingAd,
-            'showSalesAd' => $this->showSalesAd,
             'accent2Color' => $this->accent2Color,
             'accentColor' => $this->accentColor,
             'companyAddressLine1' => $this->companyAddressLine1,
@@ -83,11 +82,14 @@ final class ExternalBrandingMetadata implements Model
             'companyName' => $this->companyName,
             'companyState' => $this->companyState,
             'companyZip' => $this->companyZip,
+            'logoAltText' => $this->logoAltText,
             'logoHeight' => $this->logoHeight,
             'logoUrl' => $this->logoUrl,
             'logoWidth' => $this->logoWidth,
             'primaryColor' => $this->primaryColor,
             'secondaryColor' => $this->secondaryColor,
+            'showMarketingAd' => $this->showMarketingAd,
+            'showSalesAd' => $this->showSalesAd,
         ]);
     }
 

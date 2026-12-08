@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BlogVersion.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: object, updatedAt, user.
  */
 final class BlogVersion implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog $object,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\VersionUser $user,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog $object = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\VersionUser $user = null,
     ) {
     }
 

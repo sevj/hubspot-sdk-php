@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponseWebhookSubscriptionNoPaging.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
 final class CollectionResponseWebhookSubscriptionNoPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\WebhookSubscription> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\WebhookSubscription>|null $results
      */
     public function __construct(
-        public readonly array $results,
+        public readonly ?array $results = null,
     ) {
     }
 

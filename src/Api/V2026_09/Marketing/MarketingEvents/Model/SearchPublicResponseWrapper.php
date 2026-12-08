@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SearchPublicResponseWrapper.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, externalAccountId, externalEventId, objectId.
  */
 final class SearchPublicResponseWrapper implements Model
 {
     public function __construct(
-        public readonly int $appId,
-        public readonly string $externalAccountId,
-        public readonly string $externalEventId,
-        public readonly string $objectId,
+        public readonly ?int $appId = null,
+        public readonly ?string $externalAccountId = null,
+        public readonly ?string $externalEventId = null,
+        public readonly ?string $objectId = null,
     ) {
     }
 

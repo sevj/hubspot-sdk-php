@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PortalFlagStateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, flagName, flagState, portalId.
  */
 final class PortalFlagStateResponse implements Model
 {
     /**
-     * @param 'ABSENT'|'OFF'|'ON' $flagState
+     * @param 'ABSENT'|'OFF'|'ON'|null $flagState
      */
     public function __construct(
-        public readonly int $appId,
-        public readonly string $flagName,
-        public readonly string $flagState,
-        public readonly int $portalId,
+        public readonly ?int $appId = null,
+        public readonly ?string $flagName = null,
+        public readonly ?string $flagState = null,
+        public readonly ?int $portalId = null,
     ) {
     }
 

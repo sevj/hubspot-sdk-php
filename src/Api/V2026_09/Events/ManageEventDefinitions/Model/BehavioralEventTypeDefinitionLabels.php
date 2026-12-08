@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BehavioralEventTypeDefinitionLabels.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: singular.
  */
 final class BehavioralEventTypeDefinitionLabels implements Model
 {
     public function __construct(
-        public readonly string $singular,
         public readonly ?string $plural = null,
+        public readonly ?string $singular = null,
     ) {
     }
 
@@ -24,8 +26,8 @@ final class BehavioralEventTypeDefinitionLabels implements Model
     {
         try {
             return new self(
-                singular: $data['singular'] ?? null,
                 plural: $data['plural'] ?? null,
+                singular: $data['singular'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -35,8 +37,8 @@ final class BehavioralEventTypeDefinitionLabels implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'singular' => $this->singular,
             'plural' => $this->plural,
+            'singular' => $this->singular,
         ]);
     }
 

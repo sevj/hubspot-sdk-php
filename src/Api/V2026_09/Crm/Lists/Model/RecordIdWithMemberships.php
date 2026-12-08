@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RecordIdWithMemberships.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypeId, recordId, recordListMemberships.
  */
 final class RecordIdWithMemberships implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordListMembership> $recordListMemberships
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordListMembership>|null $recordListMemberships
      */
     public function __construct(
-        public readonly string $objectTypeId,
-        public readonly string $recordId,
-        public readonly array $recordListMemberships,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $recordId = null,
+        public readonly ?array $recordListMemberships = null,
     ) {
     }
 

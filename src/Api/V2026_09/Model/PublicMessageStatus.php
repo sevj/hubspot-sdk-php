@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicMessageStatus.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: statusType.
  */
 final class PublicMessageStatus implements Model
 {
     /**
-     * @param 'FAILED'|'READ'|'RECEIVED'|'SENT' $statusType
+     * @param 'FAILED'|'READ'|'RECEIVED'|'SENT'|null $statusType
      */
     public function __construct(
-        public readonly string $statusType,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicMessageFailureDetails $failureDetails = null,
+        public readonly ?string $statusType = null,
     ) {
     }
 
@@ -27,8 +29,8 @@ final class PublicMessageStatus implements Model
     {
         try {
             return new self(
-                statusType: $data['statusType'] ?? null,
                 failureDetails: Hydrator::model($data['failureDetails'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicMessageFailureDetails::class),
+                statusType: $data['statusType'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class PublicMessageStatus implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'statusType' => $this->statusType,
             'failureDetails' => $this->failureDetails,
+            'statusType' => $this->statusType,
         ]);
     }
 

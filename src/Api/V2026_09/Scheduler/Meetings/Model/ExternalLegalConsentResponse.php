@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalLegalConsentResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: communicationTypeId, consented.
  */
 final class ExternalLegalConsentResponse implements Model
 {
     public function __construct(
-        public readonly string $communicationTypeId,
-        public readonly bool $consented,
+        public readonly ?string $communicationTypeId = null,
+        public readonly ?bool $consented = null,
     ) {
     }
 

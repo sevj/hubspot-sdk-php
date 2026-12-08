@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardAuditResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actionType, applicationId, authSource, changedAt, initiatingUserId, objectTypeId.
  */
 final class CardAuditResponse implements Model
 {
     /**
-     * @param 'CREATE'|'DELETE'|'UPDATE' $actionType
-     * @param 'APP'|'EXTERNAL'|'INTERNAL' $authSource
+     * @param 'CREATE'|'DELETE'|'UPDATE'|null $actionType
+     * @param 'APP'|'EXTERNAL'|'INTERNAL'|null $authSource
      */
     public function __construct(
-        public readonly string $actionType,
-        public readonly int $applicationId,
-        public readonly string $authSource,
-        public readonly int $changedAt,
-        public readonly int $initiatingUserId,
-        public readonly int $objectTypeId,
+        public readonly ?string $actionType = null,
+        public readonly ?int $applicationId = null,
+        public readonly ?string $authSource = null,
+        public readonly ?int $changedAt = null,
+        public readonly ?int $initiatingUserId = null,
+        public readonly ?int $objectTypeId = null,
     ) {
     }
 

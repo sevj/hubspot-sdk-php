@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponsePublicSeatNoPaging.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
 final class CollectionResponsePublicSeatNoPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicSeat> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicSeat>|null $results
      */
     public function __construct(
-        public readonly array $results,
+        public readonly ?array $results = null,
     ) {
     }
 

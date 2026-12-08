@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceStepDependencyResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, dependencyType, reliesOnSequenceStepId, reliesOnStepOrder, requiredBySequenceStepId, requiredByStepOrder, updatedAt.
  */
 final class PublicSequenceStepDependencyResponse implements Model
 {
     /**
-     * @param 'ADAPTIVE_COMPLETION'|'MANUAL_PAUSE'|'TASK_COMPLETION' $dependencyType
+     * @param 'ADAPTIVE_COMPLETION'|'MANUAL_PAUSE'|'TASK_COMPLETION'|null $dependencyType
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $dependencyType,
         public readonly string $id,
-        public readonly string $reliesOnSequenceStepId,
-        public readonly int $reliesOnStepOrder,
-        public readonly string $requiredBySequenceStepId,
-        public readonly int $requiredByStepOrder,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $dependencyType = null,
+        public readonly ?string $reliesOnSequenceStepId = null,
+        public readonly ?int $reliesOnStepOrder = null,
+        public readonly ?string $requiredBySequenceStepId = null,
+        public readonly ?int $requiredByStepOrder = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -33,9 +35,9 @@ final class PublicSequenceStepDependencyResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 dependencyType: $data['dependencyType'] ?? null,
-                id: $data['id'] ?? null,
                 reliesOnSequenceStepId: $data['reliesOnSequenceStepId'] ?? null,
                 reliesOnStepOrder: $data['reliesOnStepOrder'] ?? null,
                 requiredBySequenceStepId: $data['requiredBySequenceStepId'] ?? null,
@@ -50,9 +52,9 @@ final class PublicSequenceStepDependencyResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'dependencyType' => $this->dependencyType,
-            'id' => $this->id,
             'reliesOnSequenceStepId' => $this->reliesOnSequenceStepId,
             'reliesOnStepOrder' => $this->reliesOnStepOrder,
             'requiredBySequenceStepId' => $this->requiredBySequenceStepId,

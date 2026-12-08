@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListsByIdResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: lists.
  */
 final class ListsByIdResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectList> $lists
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectList>|null $lists
      */
     public function __construct(
-        public readonly array $lists,
+        public readonly ?array $lists = null,
     ) {
     }
 

@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ConversationRecapQuestionsAskedResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: questionsAndAnswers, status.
  */
 final class ConversationRecapQuestionsAskedResult implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\QuestionAndAnswer> $questionsAndAnswers
-     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED' $status
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\QuestionAndAnswer>|null $questionsAndAnswers
+     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED'|null $status
      */
     public function __construct(
-        public readonly array $questionsAndAnswers,
-        public readonly string $status,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\StandardError $error = null,
+        public readonly ?array $questionsAndAnswers = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -29,9 +31,9 @@ final class ConversationRecapQuestionsAskedResult implements Model
     {
         try {
             return new self(
+                error: Hydrator::model($data['error'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
                 questionsAndAnswers: Hydrator::list($data['questionsAndAnswers'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\QuestionAndAnswer::class)),
                 status: $data['status'] ?? null,
-                error: Hydrator::model($data['error'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,9 +43,9 @@ final class ConversationRecapQuestionsAskedResult implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'error' => $this->error,
             'questionsAndAnswers' => $this->questionsAndAnswers,
             'status' => $this->status,
-            'error' => $this->error,
         ]);
     }
 

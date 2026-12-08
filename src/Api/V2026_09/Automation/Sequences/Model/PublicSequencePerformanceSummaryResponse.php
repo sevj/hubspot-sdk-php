@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequencePerformanceSummaryResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: bounced, clicked, contacts, engaged, enrolled, meetingsBooked, noResponse, opened, replied, unsubscribed.
  */
 final class PublicSequencePerformanceSummaryResponse implements Model
 {
     public function __construct(
-        public readonly int $bounced,
-        public readonly int $clicked,
-        public readonly int $contacts,
-        public readonly int $engaged,
-        public readonly int $enrolled,
-        public readonly int $meetingsBooked,
-        public readonly int $noResponse,
-        public readonly int $opened,
-        public readonly int $replied,
-        public readonly int $unsubscribed,
         public readonly ?int $associatedDeals = null,
+        public readonly ?int $bounced = null,
+        public readonly ?int $clicked = null,
+        public readonly ?int $contacts = null,
         public readonly ?int $dealsClosed = null,
+        public readonly ?int $engaged = null,
+        public readonly ?int $enrolled = null,
+        public readonly ?int $meetingsBooked = null,
+        public readonly ?int $noResponse = null,
+        public readonly ?int $opened = null,
+        public readonly ?int $replied = null,
         public readonly ?float $totalRevenue = null,
+        public readonly ?int $unsubscribed = null,
     ) {
     }
 
@@ -35,19 +37,19 @@ final class PublicSequencePerformanceSummaryResponse implements Model
     {
         try {
             return new self(
+                associatedDeals: $data['associatedDeals'] ?? null,
                 bounced: $data['bounced'] ?? null,
                 clicked: $data['clicked'] ?? null,
                 contacts: $data['contacts'] ?? null,
+                dealsClosed: $data['dealsClosed'] ?? null,
                 engaged: $data['engaged'] ?? null,
                 enrolled: $data['enrolled'] ?? null,
                 meetingsBooked: $data['meetingsBooked'] ?? null,
                 noResponse: $data['noResponse'] ?? null,
                 opened: $data['opened'] ?? null,
                 replied: $data['replied'] ?? null,
-                unsubscribed: $data['unsubscribed'] ?? null,
-                associatedDeals: $data['associatedDeals'] ?? null,
-                dealsClosed: $data['dealsClosed'] ?? null,
                 totalRevenue: Hydrator::float($data['totalRevenue'] ?? null),
+                unsubscribed: $data['unsubscribed'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -57,19 +59,19 @@ final class PublicSequencePerformanceSummaryResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'associatedDeals' => $this->associatedDeals,
             'bounced' => $this->bounced,
             'clicked' => $this->clicked,
             'contacts' => $this->contacts,
+            'dealsClosed' => $this->dealsClosed,
             'engaged' => $this->engaged,
             'enrolled' => $this->enrolled,
             'meetingsBooked' => $this->meetingsBooked,
             'noResponse' => $this->noResponse,
             'opened' => $this->opened,
             'replied' => $this->replied,
-            'unsubscribed' => $this->unsubscribed,
-            'associatedDeals' => $this->associatedDeals,
-            'dealsClosed' => $this->dealsClosed,
             'totalRevenue' => $this->totalRevenue,
+            'unsubscribed' => $this->unsubscribed,
         ]);
     }
 

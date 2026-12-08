@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardDisplayBody.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: properties.
  */
 final class CardDisplayBody implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayProperty> $properties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayProperty>|null $properties
      */
     public function __construct(
-        public readonly array $properties,
+        public readonly ?array $properties = null,
     ) {
     }
 

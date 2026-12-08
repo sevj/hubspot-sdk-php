@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectTypeEnablementPublicResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enablement.
  */
 final class ObjectTypeEnablementPublicResponse implements Model
 {
     public function __construct(
-        public readonly bool $enablement,
+        public readonly ?bool $enablement = null,
     ) {
     }
 

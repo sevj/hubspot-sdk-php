@@ -11,71 +11,73 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Property.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allowedObjectTypes, calculated, canArchive, canRestore, createdAt, createdUserId, currencyPropertyName, dataSensitivity, dateDisplayHint, deleted, description, displayMode, displayOrder, enforceMultivalueUniqueness, externalOptions, externalOptionsReferenceType, favorited, favoritedOrder, fieldType, formField, fromUserId, groupName, hasUniqueValue, hidden, hubspotDefined, isCustomizedDefault, isMultiValued, isPartial, label, mutableDefinitionNotDeletable, name, numberDisplayHint, optionSortStrategy, options, optionsAreMutable, owningAppId, portalId, readOnlyDefinition, readOnlyValue, referencedObjectType, searchTextAnalysisMode, searchableInGlobalSearch, sensitiveDataCategories, showCurrencySymbol, textDisplayHint, type, updatedAt.
  */
 final class Property implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectTypeIdProto> $allowedObjectTypes
-     * @param 'high'|'none'|'standard' $dataSensitivity
-     * @param 'absolute'|'absolute_with_relative'|'time_since'|'time_until' $dateDisplayHint
-     * @param 'all_unique_versions'|'current_value' $displayMode
-     * @param 'currency'|'duration'|'formatted'|'percentage'|'probability'|'unformatted' $numberDisplayHint
-     * @param 'ALPHABETICAL'|'DISPLAY_ORDER' $optionSortStrategy
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Option> $options
-     * @param 'ABANDONED_CART'|'ACCEPTANCE_TEST'|'AD'|'AD_ACCOUNT'|'AD_CAMPAIGN'|'AD_GROUP'|'AI_FORECAST'|'ALL_PAGES'|'APPROVAL'|'APPROVAL_STEP'|'ATTRIBUTION'|'AUDIENCE'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM_FLOW'|'AUTOMATION_PLATFORM_FLOW_ACTION'|'BET_ALERT'|'BET_DELIVERABLE_SERVICE'|'BLOG_LISTING_PAGE'|'BLOG_POST'|'CALL'|'CAMPAIGN'|'CAMPAIGN_BUDGET_ITEM'|'CAMPAIGN_SPEND_ITEM'|'CAMPAIGN_STEP'|'CAMPAIGN_TEMPLATE'|'CAMPAIGN_TEMPLATE_STEP'|'CART'|'CASE_STUDY'|'CHATFLOW'|'CLIP'|'CMS_URL'|'COMBO_EVENT_CONFIGURATION'|'COMMERCE_PAYMENT'|'COMMUNICATION'|'COMPANY'|'CONTACT'|'CONTACT_CREATE_ATTRIBUTION'|'CONTENT'|'CONTENT_AUDIT'|'CONTENT_AUDIT_PAGE'|'CONVERSATION'|'CONVERSATION_INBOX'|'CONVERSATION_SESSION'|'CRM_OBJECTS_DUMMY_TYPE'|'CRM_PIPELINES_DUMMY_TYPE'|'CTA'|'CTA_VARIANT'|'DATA_PRIVACY_CONSENT'|'DATA_SYNC_STATE'|'DEAL'|'DEAL_CREATE_ATTRIBUTION'|'DEAL_REGISTRATION'|'DEAL_SPLIT'|'DISCOUNT'|'DISCOUNT_CODE'|'DISCOUNT_TEMPLATE'|'EMAIL'|'ENGAGEMENT'|'EXPORT'|'EXTERNAL_WEB_URL'|'FEE'|'FEEDBACK_SUBMISSION'|'FEEDBACK_SURVEY'|'FILE_MANAGER_FILE'|'FILE_MANAGER_FOLDER'|'FOLDER'|'FORECAST'|'FORM'|'FORM_SUBMISSION_INBOUNDDB'|'GOAL_TARGET'|'GOAL_TARGET_GROUP'|'GOAL_TEMPLATE'|'GSC_PROPERTY'|'HUB'|'IMPORT'|'INVOICE'|'KEYWORD'|'KNOWLEDGE_ARTICLE'|'LANDING_PAGE'|'LEAD'|'LINE_ITEM'|'MARKETING_CALENDAR'|'MARKETING_CAMPAIGN_UTM'|'MARKETING_EMAIL'|'MARKETING_EVENT'|'MARKETING_EVENT_ATTENDANCE'|'MARKETING_SMS'|'MEDIA_BRIDGE'|'MEETING_EVENT'|'MIC'|'NOTE'|'OBJECT_LIST'|'ORDER'|'OWNER'|'PARTNER_ACCOUNT'|'PARTNER_CLIENT'|'PARTNER_CLIENT_REVENUE'|'PARTNER_SERVICE'|'PAYMENT_LINK'|'PAYMENT_SCHEDULE'|'PAYMENT_SCHEDULE_INSTALLMENT'|'PERMISSIONS_TESTING'|'PLAYBOOK'|'PLAYBOOK_QUESTION'|'PLAYBOOK_SUBMISSION'|'PLAYBOOK_SUBMISSION_ANSWER'|'PLAYLIST'|'PLAYLIST_FOLDER'|'PODCAST_EPISODE'|'PORTAL'|'PORTAL_OBJECT_SYNC_MESSAGE'|'POSTAL_MAIL'|'PRIVACY_SCANNER_COOKIE'|'PRODUCT'|'PRODUCT_OR_FOLDER'|'PROPERTY_INFO'|'PROSPECTING_AGENT_CONTACT_ASSIGNMENT'|'PUBLISHING_TASK'|'QUARANTINED_SUBMISSION'|'QUOTA'|'QUOTE'|'QUOTE_FIELD'|'QUOTE_MODULE'|'QUOTE_MODULE_FIELD'|'QUOTE_TEMPLATE'|'RESTORABLE_CRM_OBJECT'|'ROSTER'|'ROSTER_MEMBER'|'SALES_DOCUMENT'|'SALES_TASK'|'SALES_WORKLOAD'|'SALESFORCE_SYNC_ERROR'|'SCHEDULING_PAGE'|'SCHEMAS_BACKEND_TEST'|'SCORE_CONFIGURATION'|'SEQUENCE'|'SEQUENCE_ENROLLMENT'|'SEQUENCE_STEP'|'SEQUENCE_STEP_ENROLLMENT'|'SERVICE'|'SITE_PAGE'|'SNIPPET'|'SOCIAL_BROADCAST'|'SOCIAL_CHANNEL'|'SOCIAL_POST'|'SOCIAL_PROFILE'|'SOX_PROTECTED_DUMMY_TYPE'|'SOX_PROTECTED_TEST_TYPE'|'SUBMISSION_TAG'|'SUBSCRIPTION'|'TASK'|'TASK_TEMPLATE'|'TAX'|'TEMPLATE'|'TICKET'|'UNKNOWN'|'UNSUBSCRIBE'|'USER'|'VIEW'|'VIEW_BLOCK'|'WEB_INTERACTIVE' $referencedObjectType
-     * @param 'NONE'|'NOT_ANALYZED_TEXT' $searchTextAnalysisMode
-     * @param list<string> $sensitiveDataCategories
-     * @param 'domain_name'|'email'|'ip_address'|'multi_line'|'phone_number'|'physical_address'|'postal_code'|'unformatted_single_line' $textDisplayHint
-     * @param 'bool'|'currency_number'|'date'|'datetime'|'enumeration'|'json'|'number'|'object_coordinates'|'phone_number'|'string'|'time_range' $type
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectTypeIdProto>|null $allowedObjectTypes
+     * @param 'high'|'none'|'standard'|null $dataSensitivity
+     * @param 'absolute'|'absolute_with_relative'|'time_since'|'time_until'|null $dateDisplayHint
+     * @param 'all_unique_versions'|'current_value'|null $displayMode
+     * @param 'currency'|'duration'|'formatted'|'percentage'|'probability'|'unformatted'|null $numberDisplayHint
+     * @param 'ALPHABETICAL'|'DISPLAY_ORDER'|null $optionSortStrategy
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Option>|null $options
+     * @param 'ABANDONED_CART'|'ACCEPTANCE_TEST'|'AD'|'AD_ACCOUNT'|'AD_CAMPAIGN'|'AD_GROUP'|'AI_FORECAST'|'ALL_PAGES'|'APPROVAL'|'APPROVAL_STEP'|'ATTRIBUTION'|'AUDIENCE'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM_FLOW'|'AUTOMATION_PLATFORM_FLOW_ACTION'|'BET_ALERT'|'BET_DELIVERABLE_SERVICE'|'BLOG_LISTING_PAGE'|'BLOG_POST'|'CALL'|'CAMPAIGN'|'CAMPAIGN_BUDGET_ITEM'|'CAMPAIGN_SPEND_ITEM'|'CAMPAIGN_STEP'|'CAMPAIGN_TEMPLATE'|'CAMPAIGN_TEMPLATE_STEP'|'CART'|'CASE_STUDY'|'CHATFLOW'|'CLIP'|'CMS_URL'|'COMBO_EVENT_CONFIGURATION'|'COMMERCE_PAYMENT'|'COMMUNICATION'|'COMPANY'|'CONTACT'|'CONTACT_CREATE_ATTRIBUTION'|'CONTENT'|'CONTENT_AUDIT'|'CONTENT_AUDIT_PAGE'|'CONVERSATION'|'CONVERSATION_INBOX'|'CONVERSATION_SESSION'|'CRM_OBJECTS_DUMMY_TYPE'|'CRM_PIPELINES_DUMMY_TYPE'|'CTA'|'CTA_VARIANT'|'DATA_PRIVACY_CONSENT'|'DATA_SYNC_STATE'|'DEAL'|'DEAL_CREATE_ATTRIBUTION'|'DEAL_REGISTRATION'|'DEAL_SPLIT'|'DISCOUNT'|'DISCOUNT_CODE'|'DISCOUNT_TEMPLATE'|'EMAIL'|'ENGAGEMENT'|'EXPORT'|'EXTERNAL_WEB_URL'|'FEE'|'FEEDBACK_SUBMISSION'|'FEEDBACK_SURVEY'|'FILE_MANAGER_FILE'|'FILE_MANAGER_FOLDER'|'FOLDER'|'FORECAST'|'FORM'|'FORM_SUBMISSION_INBOUNDDB'|'GOAL_TARGET'|'GOAL_TARGET_GROUP'|'GOAL_TEMPLATE'|'GSC_PROPERTY'|'HUB'|'IMPORT'|'INVOICE'|'KEYWORD'|'KNOWLEDGE_ARTICLE'|'LANDING_PAGE'|'LEAD'|'LINE_ITEM'|'MARKETING_CALENDAR'|'MARKETING_CAMPAIGN_UTM'|'MARKETING_EMAIL'|'MARKETING_EVENT'|'MARKETING_EVENT_ATTENDANCE'|'MARKETING_SMS'|'MEDIA_BRIDGE'|'MEETING_EVENT'|'MIC'|'NOTE'|'OBJECT_LIST'|'ORDER'|'OWNER'|'PARTNER_ACCOUNT'|'PARTNER_CLIENT'|'PARTNER_CLIENT_REVENUE'|'PARTNER_SERVICE'|'PAYMENT_LINK'|'PAYMENT_SCHEDULE'|'PAYMENT_SCHEDULE_INSTALLMENT'|'PERMISSIONS_TESTING'|'PLAYBOOK'|'PLAYBOOK_QUESTION'|'PLAYBOOK_SUBMISSION'|'PLAYBOOK_SUBMISSION_ANSWER'|'PLAYLIST'|'PLAYLIST_FOLDER'|'PODCAST_EPISODE'|'PORTAL'|'PORTAL_OBJECT_SYNC_MESSAGE'|'POSTAL_MAIL'|'PRIVACY_SCANNER_COOKIE'|'PRODUCT'|'PRODUCT_OR_FOLDER'|'PROPERTY_INFO'|'PROSPECTING_AGENT_CONTACT_ASSIGNMENT'|'PUBLISHING_TASK'|'QUARANTINED_SUBMISSION'|'QUOTA'|'QUOTE'|'QUOTE_FIELD'|'QUOTE_MODULE'|'QUOTE_MODULE_FIELD'|'QUOTE_TEMPLATE'|'RESTORABLE_CRM_OBJECT'|'ROSTER'|'ROSTER_MEMBER'|'SALES_DOCUMENT'|'SALES_TASK'|'SALES_WORKLOAD'|'SALESFORCE_SYNC_ERROR'|'SCHEDULING_PAGE'|'SCHEMAS_BACKEND_TEST'|'SCORE_CONFIGURATION'|'SEQUENCE'|'SEQUENCE_ENROLLMENT'|'SEQUENCE_STEP'|'SEQUENCE_STEP_ENROLLMENT'|'SERVICE'|'SITE_PAGE'|'SNIPPET'|'SOCIAL_BROADCAST'|'SOCIAL_CHANNEL'|'SOCIAL_POST'|'SOCIAL_PROFILE'|'SOX_PROTECTED_DUMMY_TYPE'|'SOX_PROTECTED_TEST_TYPE'|'SUBMISSION_TAG'|'SUBSCRIPTION'|'TASK'|'TASK_TEMPLATE'|'TAX'|'TEMPLATE'|'TICKET'|'UNKNOWN'|'UNSUBSCRIBE'|'USER'|'VIEW'|'VIEW_BLOCK'|'WEB_INTERACTIVE'|null $referencedObjectType
+     * @param 'NONE'|'NOT_ANALYZED_TEXT'|null $searchTextAnalysisMode
+     * @param list<string>|null $sensitiveDataCategories
+     * @param 'domain_name'|'email'|'ip_address'|'multi_line'|'phone_number'|'physical_address'|'postal_code'|'unformatted_single_line'|null $textDisplayHint
+     * @param 'bool'|'currency_number'|'date'|'datetime'|'enumeration'|'json'|'number'|'object_coordinates'|'phone_number'|'string'|'time_range'|null $type
      */
     public function __construct(
-        public readonly array $allowedObjectTypes,
-        public readonly bool $calculated,
-        public readonly bool $canArchive,
-        public readonly bool $canRestore,
-        public readonly int $createdAt,
-        public readonly int $createdUserId,
-        public readonly string $currencyPropertyName,
-        public readonly string $dataSensitivity,
-        public readonly string $dateDisplayHint,
-        public readonly bool $deleted,
-        public readonly string $description,
-        public readonly string $displayMode,
-        public readonly int $displayOrder,
-        public readonly bool $enforceMultivalueUniqueness,
-        public readonly bool $externalOptions,
-        public readonly string $externalOptionsReferenceType,
-        public readonly bool $favorited,
-        public readonly int $favoritedOrder,
-        public readonly string $fieldType,
-        public readonly bool $formField,
-        public readonly int $fromUserId,
-        public readonly string $groupName,
-        public readonly bool $hasUniqueValue,
-        public readonly bool $hidden,
-        public readonly bool $hubspotDefined,
-        public readonly bool $isCustomizedDefault,
-        public readonly bool $isMultiValued,
-        public readonly bool $isPartial,
-        public readonly string $label,
-        public readonly bool $mutableDefinitionNotDeletable,
-        public readonly string $name,
-        public readonly string $numberDisplayHint,
-        public readonly string $optionSortStrategy,
-        public readonly array $options,
-        public readonly bool $optionsAreMutable,
-        public readonly int $owningAppId,
-        public readonly int $portalId,
-        public readonly bool $readOnlyDefinition,
-        public readonly bool $readOnlyValue,
-        public readonly string $referencedObjectType,
-        public readonly string $searchTextAnalysisMode,
-        public readonly bool $searchableInGlobalSearch,
-        public readonly array $sensitiveDataCategories,
-        public readonly bool $showCurrencySymbol,
-        public readonly string $textDisplayHint,
-        public readonly string $type,
-        public readonly int $updatedAt,
+        public readonly ?array $allowedObjectTypes = null,
+        public readonly ?bool $calculated = null,
+        public readonly ?bool $canArchive = null,
+        public readonly ?bool $canRestore = null,
+        public readonly ?int $createdAt = null,
+        public readonly ?int $createdUserId = null,
+        public readonly ?string $currencyPropertyName = null,
+        public readonly ?string $dataSensitivity = null,
+        public readonly ?string $dateDisplayHint = null,
+        public readonly ?bool $deleted = null,
+        public readonly ?string $description = null,
+        public readonly ?string $displayMode = null,
+        public readonly ?int $displayOrder = null,
+        public readonly ?bool $enforceMultivalueUniqueness = null,
+        public readonly ?bool $externalOptions = null,
+        public readonly ?string $externalOptionsReferenceType = null,
+        public readonly ?bool $favorited = null,
+        public readonly ?int $favoritedOrder = null,
+        public readonly ?string $fieldType = null,
+        public readonly ?bool $formField = null,
+        public readonly ?int $fromUserId = null,
+        public readonly ?string $groupName = null,
+        public readonly ?bool $hasUniqueValue = null,
+        public readonly ?bool $hidden = null,
+        public readonly ?bool $hubspotDefined = null,
+        public readonly ?bool $isCustomizedDefault = null,
+        public readonly ?bool $isMultiValued = null,
+        public readonly ?bool $isPartial = null,
+        public readonly ?string $label = null,
+        public readonly ?bool $mutableDefinitionNotDeletable = null,
+        public readonly ?string $name = null,
+        public readonly ?string $numberDisplayHint = null,
+        public readonly ?string $optionSortStrategy = null,
+        public readonly ?array $options = null,
+        public readonly ?bool $optionsAreMutable = null,
+        public readonly ?int $owningAppId = null,
+        public readonly ?int $portalId = null,
+        public readonly ?bool $readOnlyDefinition = null,
+        public readonly ?bool $readOnlyValue = null,
+        public readonly ?string $referencedObjectType = null,
+        public readonly ?string $searchTextAnalysisMode = null,
+        public readonly ?bool $searchableInGlobalSearch = null,
+        public readonly ?array $sensitiveDataCategories = null,
+        public readonly ?bool $showCurrencySymbol = null,
+        public readonly ?string $textDisplayHint = null,
+        public readonly ?string $type = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 

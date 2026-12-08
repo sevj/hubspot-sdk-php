@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DataPushResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: datasourceId, datasourceName, previewLink.
  */
 final class DataPushResponse implements Model
 {
     public function __construct(
-        public readonly string $datasourceId,
-        public readonly string $datasourceName,
-        public readonly string $previewLink,
+        public readonly ?string $datasourceId = null,
+        public readonly ?string $datasourceName = null,
+        public readonly ?string $previewLink = null,
     ) {
     }
 

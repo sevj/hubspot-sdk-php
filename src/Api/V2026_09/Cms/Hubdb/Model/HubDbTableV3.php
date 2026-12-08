@@ -11,34 +11,36 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema HubDbTableV3.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allowChildTables, allowPublicApiAccess, columnCount, columns, createdAt, deleted, deletedAt, dynamicMetaTags, enableChildTablePages, label, name, published, publishedAt, rowCount, updatedAt, useForPages.
  */
 final class HubDbTableV3 implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Column> $columns
-     * @param array<string, int|null> $dynamicMetaTags
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Column>|null $columns
+     * @param array<string, int|null>|null $dynamicMetaTags
      */
     public function __construct(
-        public readonly bool $allowChildTables,
-        public readonly bool $allowPublicApiAccess,
-        public readonly int $columnCount,
-        public readonly array $columns,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly bool $deleted,
-        public readonly \DateTimeImmutable $deletedAt,
-        public readonly array $dynamicMetaTags,
-        public readonly bool $enableChildTablePages,
         public readonly string $id,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly bool $published,
-        public readonly \DateTimeImmutable $publishedAt,
-        public readonly int $rowCount,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly bool $useForPages,
+        public readonly ?bool $allowChildTables = null,
+        public readonly ?bool $allowPublicApiAccess = null,
+        public readonly ?int $columnCount = null,
+        public readonly ?array $columns = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $createdBy = null,
+        public readonly ?bool $deleted = null,
+        public readonly ?\DateTimeImmutable $deletedAt = null,
+        public readonly ?array $dynamicMetaTags = null,
+        public readonly ?bool $enableChildTablePages = null,
         public readonly ?bool $isOrderedManually = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?bool $published = null,
+        public readonly ?\DateTimeImmutable $publishedAt = null,
+        public readonly ?int $rowCount = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser $updatedBy = null,
+        public readonly ?bool $useForPages = null,
     ) {
     }
 
@@ -46,26 +48,26 @@ final class HubDbTableV3 implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 allowChildTables: $data['allowChildTables'] ?? null,
                 allowPublicApiAccess: $data['allowPublicApiAccess'] ?? null,
                 columnCount: $data['columnCount'] ?? null,
                 columns: Hydrator::list($data['columns'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Column::class)),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
                 deleted: $data['deleted'] ?? null,
                 deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
                 dynamicMetaTags: $data['dynamicMetaTags'] ?? null,
                 enableChildTablePages: $data['enableChildTablePages'] ?? null,
-                id: $data['id'] ?? null,
+                isOrderedManually: $data['isOrderedManually'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
                 published: $data['published'] ?? null,
                 publishedAt: Hydrator::dateTime($data['publishedAt'] ?? null),
                 rowCount: $data['rowCount'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                useForPages: $data['useForPages'] ?? null,
-                createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
-                isOrderedManually: $data['isOrderedManually'] ?? null,
                 updatedBy: Hydrator::model($data['updatedBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
+                useForPages: $data['useForPages'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -75,26 +77,26 @@ final class HubDbTableV3 implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'allowChildTables' => $this->allowChildTables,
             'allowPublicApiAccess' => $this->allowPublicApiAccess,
             'columnCount' => $this->columnCount,
             'columns' => $this->columns,
             'createdAt' => $this->createdAt,
+            'createdBy' => $this->createdBy,
             'deleted' => $this->deleted,
             'deletedAt' => $this->deletedAt,
             'dynamicMetaTags' => $this->dynamicMetaTags,
             'enableChildTablePages' => $this->enableChildTablePages,
-            'id' => $this->id,
+            'isOrderedManually' => $this->isOrderedManually,
             'label' => $this->label,
             'name' => $this->name,
             'published' => $this->published,
             'publishedAt' => $this->publishedAt,
             'rowCount' => $this->rowCount,
             'updatedAt' => $this->updatedAt,
-            'useForPages' => $this->useForPages,
-            'createdBy' => $this->createdBy,
-            'isOrderedManually' => $this->isOrderedManually,
             'updatedBy' => $this->updatedBy,
+            'useForPages' => $this->useForPages,
         ]);
     }
 

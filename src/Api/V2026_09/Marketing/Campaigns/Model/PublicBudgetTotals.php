@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicBudgetTotals.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: budgetItems, currencyCode, spendItems.
  */
 final class PublicBudgetTotals implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem> $budgetItems
-     * @param 'AED'|'AFN'|'ALL'|'AMD'|'ANG'|'AOA'|'ARS'|'AUD'|'AWG'|'AZN'|'BAM'|'BBD'|'BDT'|'BGN'|'BHD'|'BIF'|'BMD'|'BND'|'BOB'|'BOV'|'BRL'|'BSD'|'BTN'|'BWP'|'BYN'|'BZD'|'CAD'|'CDF'|'CHE'|'CHF'|'CHW'|'CLF'|'CLP'|'CNY'|'COP'|'COU'|'CRC'|'CUC'|'CUP'|'CVE'|'CZK'|'DJF'|'DKK'|'DOP'|'DZD'|'EGP'|'ERN'|'ETB'|'EUR'|'FJD'|'FKP'|'GBP'|'GEL'|'GHS'|'GIP'|'GMD'|'GNF'|'GTQ'|'GYD'|'HKD'|'HNL'|'HRK'|'HTG'|'HUF'|'IDR'|'ILS'|'INR'|'IQD'|'IRR'|'ISK'|'JMD'|'JOD'|'JPY'|'KES'|'KGS'|'KHR'|'KMF'|'KPW'|'KRW'|'KWD'|'KYD'|'KZT'|'LAK'|'LBP'|'LKR'|'LRD'|'LSL'|'LYD'|'MAD'|'MDL'|'MGA'|'MKD'|'MMK'|'MNT'|'MOP'|'MRU'|'MUR'|'MVR'|'MWK'|'MXN'|'MXV'|'MYR'|'MZN'|'NAD'|'NGN'|'NIO'|'NOK'|'NPR'|'NZD'|'OMR'|'PAB'|'PEN'|'PGK'|'PHP'|'PKR'|'PLN'|'PYG'|'QAR'|'RON'|'RSD'|'RUB'|'RWF'|'SAR'|'SBD'|'SCR'|'SDG'|'SEK'|'SGD'|'SHP'|'SLL'|'SOS'|'SRD'|'SSP'|'STN'|'SVC'|'SYP'|'SZL'|'THB'|'TJS'|'TMT'|'TND'|'TOP'|'TRY'|'TTD'|'TWD'|'TZS'|'UAH'|'UGX'|'USD'|'USN'|'UYI'|'UYU'|'UZS'|'VEF'|'VND'|'VUV'|'WST'|'XAF'|'XAG'|'XAU'|'XBA'|'XBB'|'XBC'|'XBD'|'XCD'|'XDR'|'XOF'|'XPD'|'XPF'|'XPT'|'XSU'|'XUA'|'YER'|'ZAR'|'ZMW'|'ZWL' $currencyCode
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem> $spendItems
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem>|null $budgetItems
+     * @param 'AED'|'AFN'|'ALL'|'AMD'|'ANG'|'AOA'|'ARS'|'AUD'|'AWG'|'AZN'|'BAM'|'BBD'|'BDT'|'BGN'|'BHD'|'BIF'|'BMD'|'BND'|'BOB'|'BOV'|'BRL'|'BSD'|'BTN'|'BWP'|'BYN'|'BZD'|'CAD'|'CDF'|'CHE'|'CHF'|'CHW'|'CLF'|'CLP'|'CNY'|'COP'|'COU'|'CRC'|'CUC'|'CUP'|'CVE'|'CZK'|'DJF'|'DKK'|'DOP'|'DZD'|'EGP'|'ERN'|'ETB'|'EUR'|'FJD'|'FKP'|'GBP'|'GEL'|'GHS'|'GIP'|'GMD'|'GNF'|'GTQ'|'GYD'|'HKD'|'HNL'|'HRK'|'HTG'|'HUF'|'IDR'|'ILS'|'INR'|'IQD'|'IRR'|'ISK'|'JMD'|'JOD'|'JPY'|'KES'|'KGS'|'KHR'|'KMF'|'KPW'|'KRW'|'KWD'|'KYD'|'KZT'|'LAK'|'LBP'|'LKR'|'LRD'|'LSL'|'LYD'|'MAD'|'MDL'|'MGA'|'MKD'|'MMK'|'MNT'|'MOP'|'MRU'|'MUR'|'MVR'|'MWK'|'MXN'|'MXV'|'MYR'|'MZN'|'NAD'|'NGN'|'NIO'|'NOK'|'NPR'|'NZD'|'OMR'|'PAB'|'PEN'|'PGK'|'PHP'|'PKR'|'PLN'|'PYG'|'QAR'|'RON'|'RSD'|'RUB'|'RWF'|'SAR'|'SBD'|'SCR'|'SDG'|'SEK'|'SGD'|'SHP'|'SLL'|'SOS'|'SRD'|'SSP'|'STN'|'SVC'|'SYP'|'SZL'|'THB'|'TJS'|'TMT'|'TND'|'TOP'|'TRY'|'TTD'|'TWD'|'TZS'|'UAH'|'UGX'|'USD'|'USN'|'UYI'|'UYU'|'UZS'|'VEF'|'VND'|'VUV'|'WST'|'XAF'|'XAG'|'XAU'|'XBA'|'XBB'|'XBC'|'XBD'|'XCD'|'XDR'|'XOF'|'XPD'|'XPF'|'XPT'|'XSU'|'XUA'|'YER'|'ZAR'|'ZMW'|'ZWL'|null $currencyCode
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem>|null $spendItems
      */
     public function __construct(
-        public readonly array $budgetItems,
-        public readonly string $currencyCode,
-        public readonly array $spendItems,
+        public readonly ?array $budgetItems = null,
         public readonly ?float $budgetTotal = null,
+        public readonly ?string $currencyCode = null,
         public readonly ?float $remainingBudget = null,
+        public readonly ?array $spendItems = null,
         public readonly ?float $spendTotal = null,
     ) {
     }
@@ -34,10 +36,10 @@ final class PublicBudgetTotals implements Model
         try {
             return new self(
                 budgetItems: Hydrator::list($data['budgetItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::class)),
-                currencyCode: $data['currencyCode'] ?? null,
-                spendItems: Hydrator::list($data['spendItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::class)),
                 budgetTotal: Hydrator::float($data['budgetTotal'] ?? null),
+                currencyCode: $data['currencyCode'] ?? null,
                 remainingBudget: Hydrator::float($data['remainingBudget'] ?? null),
+                spendItems: Hydrator::list($data['spendItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::class)),
                 spendTotal: Hydrator::float($data['spendTotal'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -49,10 +51,10 @@ final class PublicBudgetTotals implements Model
     {
         return Hydrator::withoutNulls([
             'budgetItems' => $this->budgetItems,
-            'currencyCode' => $this->currencyCode,
-            'spendItems' => $this->spendItems,
             'budgetTotal' => $this->budgetTotal,
+            'currencyCode' => $this->currencyCode,
             'remainingBudget' => $this->remainingBudget,
+            'spendItems' => $this->spendItems,
             'spendTotal' => $this->spendTotal,
         ]);
     }

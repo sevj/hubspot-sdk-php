@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicApprovalStageRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: approvalMode, approverUserIds, pipelineStageId.
  */
 final class PublicApprovalStageRule implements Model
 {
     /**
-     * @param 'ALL'|'ANY' $approvalMode
-     * @param list<string> $approverUserIds
+     * @param 'ALL'|'ANY'|null $approvalMode
+     * @param list<string>|null $approverUserIds
      */
     public function __construct(
-        public readonly string $approvalMode,
-        public readonly array $approverUserIds,
-        public readonly string $pipelineStageId,
         public readonly ?string $approvalComment = null,
+        public readonly ?string $approvalMode = null,
+        public readonly ?array $approverUserIds = null,
         public readonly mixed $conditionalApprovalFilterBranch = null,
+        public readonly ?string $pipelineStageId = null,
     ) {
     }
 
@@ -31,11 +33,11 @@ final class PublicApprovalStageRule implements Model
     {
         try {
             return new self(
+                approvalComment: $data['approvalComment'] ?? null,
                 approvalMode: $data['approvalMode'] ?? null,
                 approverUserIds: $data['approverUserIds'] ?? null,
-                pipelineStageId: $data['pipelineStageId'] ?? null,
-                approvalComment: $data['approvalComment'] ?? null,
                 conditionalApprovalFilterBranch: $data['conditionalApprovalFilterBranch'] ?? null,
+                pipelineStageId: $data['pipelineStageId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,11 +47,11 @@ final class PublicApprovalStageRule implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'approvalComment' => $this->approvalComment,
             'approvalMode' => $this->approvalMode,
             'approverUserIds' => $this->approverUserIds,
-            'pipelineStageId' => $this->pipelineStageId,
-            'approvalComment' => $this->approvalComment,
             'conditionalApprovalFilterBranch' => $this->conditionalApprovalFilterBranch,
+            'pipelineStageId' => $this->pipelineStageId,
         ]);
     }
 

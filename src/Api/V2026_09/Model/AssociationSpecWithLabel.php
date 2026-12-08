@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationSpecWithLabel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, typeId.
  */
 final class AssociationSpecWithLabel implements Model
 {
     /**
-     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK' $category
+     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK'|null $category
      */
     public function __construct(
-        public readonly string $category,
-        public readonly int $typeId,
+        public readonly ?string $category = null,
         public readonly ?string $fromObjectTypeId = null,
         public readonly ?string $label = null,
         public readonly ?string $toObjectTypeId = null,
+        public readonly ?int $typeId = null,
     ) {
     }
 
@@ -31,10 +33,10 @@ final class AssociationSpecWithLabel implements Model
         try {
             return new self(
                 category: $data['category'] ?? null,
-                typeId: $data['typeId'] ?? null,
                 fromObjectTypeId: $data['fromObjectTypeId'] ?? null,
                 label: $data['label'] ?? null,
                 toObjectTypeId: $data['toObjectTypeId'] ?? null,
+                typeId: $data['typeId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,10 +47,10 @@ final class AssociationSpecWithLabel implements Model
     {
         return Hydrator::withoutNulls([
             'category' => $this->category,
-            'typeId' => $this->typeId,
             'fromObjectTypeId' => $this->fromObjectTypeId,
             'label' => $this->label,
             'toObjectTypeId' => $this->toObjectTypeId,
+            'typeId' => $this->typeId,
         ]);
     }
 

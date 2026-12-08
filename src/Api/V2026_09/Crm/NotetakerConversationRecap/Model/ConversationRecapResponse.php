@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ConversationRecapResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actionItems, callStats, notes, participants, questionsAsked, recordingUrl.
  */
 final class ConversationRecapResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapActionItemsResult $actionItems,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapCallStatsResult $callStats,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapNotesResult $notes,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapParticipantsResult $participants,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapQuestionsAskedResult $questionsAsked,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapRecordingUrlResult $recordingUrl,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapActionItemsResult $actionItems = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapCallStatsResult $callStats = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapNotesResult $notes = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapParticipantsResult $participants = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapQuestionsAskedResult $questionsAsked = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapRecordingUrlResult $recordingUrl = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapSummaryResult $summary = null,
     ) {
     }

@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Interval.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: end, start.
  */
 final class Interval implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $end,
-        public readonly \DateTimeImmutable $start,
+        public readonly ?\DateTimeImmutable $end = null,
+        public readonly ?\DateTimeImmutable $start = null,
     ) {
     }
 

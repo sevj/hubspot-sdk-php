@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectTypeDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypeId, pluralLabel, singularLabel.
  */
 final class ObjectTypeDefinition implements Model
 {
     public function __construct(
-        public readonly string $objectTypeId,
-        public readonly string $pluralLabel,
-        public readonly string $singularLabel,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $pluralLabel = null,
+        public readonly ?string $singularLabel = null,
     ) {
     }
 

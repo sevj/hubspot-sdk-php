@@ -11,29 +11,31 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema LayoutSection.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: cells, cssClass, cssId, cssStyle, label, name, params, rowMetaData, rows, styles, type, w, x.
  */
 final class LayoutSection implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\LayoutSection> $cells
-     * @param array<string, array<string, mixed>|null> $params
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\RowMetaData> $rowMetaData
-     * @param list<array<string, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection|null>> $rows
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\LayoutSection>|null $cells
+     * @param array<string, array<string, mixed>|null>|null $params
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\RowMetaData>|null $rowMetaData
+     * @param list<array<string, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection|null>>|null $rows
      */
     public function __construct(
-        public readonly array $cells,
-        public readonly string $cssClass,
-        public readonly string $cssId,
-        public readonly string $cssStyle,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly array $params,
-        public readonly array $rowMetaData,
-        public readonly array $rows,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Styles $styles,
-        public readonly string $type,
-        public readonly int $w,
-        public readonly int $x,
+        public readonly ?array $cells = null,
+        public readonly ?string $cssClass = null,
+        public readonly ?string $cssId = null,
+        public readonly ?string $cssStyle = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?array $params = null,
+        public readonly ?array $rowMetaData = null,
+        public readonly ?array $rows = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Styles $styles = null,
+        public readonly ?string $type = null,
+        public readonly ?int $w = null,
+        public readonly ?int $x = null,
     ) {
     }
 

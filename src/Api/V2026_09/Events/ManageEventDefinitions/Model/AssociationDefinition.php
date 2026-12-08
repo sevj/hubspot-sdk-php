@@ -11,47 +11,49 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allowsCustomLabels, cardinality, category, fromObjectTypeId, hasAllAssociatedObjects, hasCascadingDeletes, hasUserEnforcedMaxFromObjectIds, hasUserEnforcedMaxToObjectIds, hidden, inverseAllowsCustomLabels, inverseCardinality, inverseHasAllAssociatedObjects, inverseId, inverseName, isDefault, isInversePrimary, isPrimary, maxFromObjectIds, maxToObjectIds, name, portalUniqueIdentifier, readOnly, toObjectTypeId.
  */
 final class AssociationDefinition implements Model
 {
     /**
-     * @param 'ONE_TO_MANY'|'ONE_TO_ONE' $cardinality
-     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK' $category
-     * @param 'ONE_TO_MANY'|'ONE_TO_ONE' $inverseCardinality
+     * @param 'ONE_TO_MANY'|'ONE_TO_ONE'|null $cardinality
+     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK'|null $category
      * @param 'ABANDONED_CART'|'ACCEPTANCE_TEST'|'AD'|'AD_ACCOUNT'|'AD_CAMPAIGN'|'AD_GROUP'|'AI_FORECAST'|'ALL_PAGES'|'APPROVAL'|'APPROVAL_STEP'|'ATTRIBUTION'|'AUDIENCE'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM_FLOW'|'AUTOMATION_PLATFORM_FLOW_ACTION'|'BET_ALERT'|'BET_DELIVERABLE_SERVICE'|'BLOG_LISTING_PAGE'|'BLOG_POST'|'CALL'|'CAMPAIGN'|'CAMPAIGN_BUDGET_ITEM'|'CAMPAIGN_SPEND_ITEM'|'CAMPAIGN_STEP'|'CAMPAIGN_TEMPLATE'|'CAMPAIGN_TEMPLATE_STEP'|'CART'|'CASE_STUDY'|'CHATFLOW'|'CLIP'|'CMS_URL'|'COMBO_EVENT_CONFIGURATION'|'COMMERCE_PAYMENT'|'COMMUNICATION'|'COMPANY'|'CONTACT'|'CONTACT_CREATE_ATTRIBUTION'|'CONTENT'|'CONTENT_AUDIT'|'CONTENT_AUDIT_PAGE'|'CONVERSATION'|'CONVERSATION_INBOX'|'CONVERSATION_SESSION'|'CRM_OBJECTS_DUMMY_TYPE'|'CRM_PIPELINES_DUMMY_TYPE'|'CTA'|'CTA_VARIANT'|'DATA_PRIVACY_CONSENT'|'DATA_SYNC_STATE'|'DEAL'|'DEAL_CREATE_ATTRIBUTION'|'DEAL_REGISTRATION'|'DEAL_SPLIT'|'DISCOUNT'|'DISCOUNT_CODE'|'DISCOUNT_TEMPLATE'|'EMAIL'|'ENGAGEMENT'|'EXPORT'|'EXTERNAL_WEB_URL'|'FEE'|'FEEDBACK_SUBMISSION'|'FEEDBACK_SURVEY'|'FILE_MANAGER_FILE'|'FILE_MANAGER_FOLDER'|'FOLDER'|'FORECAST'|'FORM'|'FORM_SUBMISSION_INBOUNDDB'|'GOAL_TARGET'|'GOAL_TARGET_GROUP'|'GOAL_TEMPLATE'|'GSC_PROPERTY'|'HUB'|'IMPORT'|'INVOICE'|'KEYWORD'|'KNOWLEDGE_ARTICLE'|'LANDING_PAGE'|'LEAD'|'LINE_ITEM'|'MARKETING_CALENDAR'|'MARKETING_CAMPAIGN_UTM'|'MARKETING_EMAIL'|'MARKETING_EVENT'|'MARKETING_EVENT_ATTENDANCE'|'MARKETING_SMS'|'MEDIA_BRIDGE'|'MEETING_EVENT'|'MIC'|'NOTE'|'OBJECT_LIST'|'ORDER'|'OWNER'|'PARTNER_ACCOUNT'|'PARTNER_CLIENT'|'PARTNER_CLIENT_REVENUE'|'PARTNER_SERVICE'|'PAYMENT_LINK'|'PAYMENT_SCHEDULE'|'PAYMENT_SCHEDULE_INSTALLMENT'|'PERMISSIONS_TESTING'|'PLAYBOOK'|'PLAYBOOK_QUESTION'|'PLAYBOOK_SUBMISSION'|'PLAYBOOK_SUBMISSION_ANSWER'|'PLAYLIST'|'PLAYLIST_FOLDER'|'PODCAST_EPISODE'|'PORTAL'|'PORTAL_OBJECT_SYNC_MESSAGE'|'POSTAL_MAIL'|'PRIVACY_SCANNER_COOKIE'|'PRODUCT'|'PRODUCT_OR_FOLDER'|'PROPERTY_INFO'|'PROSPECTING_AGENT_CONTACT_ASSIGNMENT'|'PUBLISHING_TASK'|'QUARANTINED_SUBMISSION'|'QUOTA'|'QUOTE'|'QUOTE_FIELD'|'QUOTE_MODULE'|'QUOTE_MODULE_FIELD'|'QUOTE_TEMPLATE'|'RESTORABLE_CRM_OBJECT'|'ROSTER'|'ROSTER_MEMBER'|'SALES_DOCUMENT'|'SALES_TASK'|'SALES_WORKLOAD'|'SALESFORCE_SYNC_ERROR'|'SCHEDULING_PAGE'|'SCHEMAS_BACKEND_TEST'|'SCORE_CONFIGURATION'|'SEQUENCE'|'SEQUENCE_ENROLLMENT'|'SEQUENCE_STEP'|'SEQUENCE_STEP_ENROLLMENT'|'SERVICE'|'SITE_PAGE'|'SNIPPET'|'SOCIAL_BROADCAST'|'SOCIAL_CHANNEL'|'SOCIAL_POST'|'SOCIAL_PROFILE'|'SOX_PROTECTED_DUMMY_TYPE'|'SOX_PROTECTED_TEST_TYPE'|'SUBMISSION_TAG'|'SUBSCRIPTION'|'TASK'|'TASK_TEMPLATE'|'TAX'|'TEMPLATE'|'TICKET'|'UNKNOWN'|'UNSUBSCRIBE'|'USER'|'VIEW'|'VIEW_BLOCK'|'WEB_INTERACTIVE'|null $fromObjectType
      * @param 'DEFAULT'|'INTERNAL'|'USER_CONFIGURED'|null $hiddenReason
+     * @param 'ONE_TO_MANY'|'ONE_TO_ONE'|null $inverseCardinality
      * @param 'ABANDONED_CART'|'ACCEPTANCE_TEST'|'AD'|'AD_ACCOUNT'|'AD_CAMPAIGN'|'AD_GROUP'|'AI_FORECAST'|'ALL_PAGES'|'APPROVAL'|'APPROVAL_STEP'|'ATTRIBUTION'|'AUDIENCE'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM_FLOW'|'AUTOMATION_PLATFORM_FLOW_ACTION'|'BET_ALERT'|'BET_DELIVERABLE_SERVICE'|'BLOG_LISTING_PAGE'|'BLOG_POST'|'CALL'|'CAMPAIGN'|'CAMPAIGN_BUDGET_ITEM'|'CAMPAIGN_SPEND_ITEM'|'CAMPAIGN_STEP'|'CAMPAIGN_TEMPLATE'|'CAMPAIGN_TEMPLATE_STEP'|'CART'|'CASE_STUDY'|'CHATFLOW'|'CLIP'|'CMS_URL'|'COMBO_EVENT_CONFIGURATION'|'COMMERCE_PAYMENT'|'COMMUNICATION'|'COMPANY'|'CONTACT'|'CONTACT_CREATE_ATTRIBUTION'|'CONTENT'|'CONTENT_AUDIT'|'CONTENT_AUDIT_PAGE'|'CONVERSATION'|'CONVERSATION_INBOX'|'CONVERSATION_SESSION'|'CRM_OBJECTS_DUMMY_TYPE'|'CRM_PIPELINES_DUMMY_TYPE'|'CTA'|'CTA_VARIANT'|'DATA_PRIVACY_CONSENT'|'DATA_SYNC_STATE'|'DEAL'|'DEAL_CREATE_ATTRIBUTION'|'DEAL_REGISTRATION'|'DEAL_SPLIT'|'DISCOUNT'|'DISCOUNT_CODE'|'DISCOUNT_TEMPLATE'|'EMAIL'|'ENGAGEMENT'|'EXPORT'|'EXTERNAL_WEB_URL'|'FEE'|'FEEDBACK_SUBMISSION'|'FEEDBACK_SURVEY'|'FILE_MANAGER_FILE'|'FILE_MANAGER_FOLDER'|'FOLDER'|'FORECAST'|'FORM'|'FORM_SUBMISSION_INBOUNDDB'|'GOAL_TARGET'|'GOAL_TARGET_GROUP'|'GOAL_TEMPLATE'|'GSC_PROPERTY'|'HUB'|'IMPORT'|'INVOICE'|'KEYWORD'|'KNOWLEDGE_ARTICLE'|'LANDING_PAGE'|'LEAD'|'LINE_ITEM'|'MARKETING_CALENDAR'|'MARKETING_CAMPAIGN_UTM'|'MARKETING_EMAIL'|'MARKETING_EVENT'|'MARKETING_EVENT_ATTENDANCE'|'MARKETING_SMS'|'MEDIA_BRIDGE'|'MEETING_EVENT'|'MIC'|'NOTE'|'OBJECT_LIST'|'ORDER'|'OWNER'|'PARTNER_ACCOUNT'|'PARTNER_CLIENT'|'PARTNER_CLIENT_REVENUE'|'PARTNER_SERVICE'|'PAYMENT_LINK'|'PAYMENT_SCHEDULE'|'PAYMENT_SCHEDULE_INSTALLMENT'|'PERMISSIONS_TESTING'|'PLAYBOOK'|'PLAYBOOK_QUESTION'|'PLAYBOOK_SUBMISSION'|'PLAYBOOK_SUBMISSION_ANSWER'|'PLAYLIST'|'PLAYLIST_FOLDER'|'PODCAST_EPISODE'|'PORTAL'|'PORTAL_OBJECT_SYNC_MESSAGE'|'POSTAL_MAIL'|'PRIVACY_SCANNER_COOKIE'|'PRODUCT'|'PRODUCT_OR_FOLDER'|'PROPERTY_INFO'|'PROSPECTING_AGENT_CONTACT_ASSIGNMENT'|'PUBLISHING_TASK'|'QUARANTINED_SUBMISSION'|'QUOTA'|'QUOTE'|'QUOTE_FIELD'|'QUOTE_MODULE'|'QUOTE_MODULE_FIELD'|'QUOTE_TEMPLATE'|'RESTORABLE_CRM_OBJECT'|'ROSTER'|'ROSTER_MEMBER'|'SALES_DOCUMENT'|'SALES_TASK'|'SALES_WORKLOAD'|'SALESFORCE_SYNC_ERROR'|'SCHEDULING_PAGE'|'SCHEMAS_BACKEND_TEST'|'SCORE_CONFIGURATION'|'SEQUENCE'|'SEQUENCE_ENROLLMENT'|'SEQUENCE_STEP'|'SEQUENCE_STEP_ENROLLMENT'|'SERVICE'|'SITE_PAGE'|'SNIPPET'|'SOCIAL_BROADCAST'|'SOCIAL_CHANNEL'|'SOCIAL_POST'|'SOCIAL_PROFILE'|'SOX_PROTECTED_DUMMY_TYPE'|'SOX_PROTECTED_TEST_TYPE'|'SUBMISSION_TAG'|'SUBSCRIPTION'|'TASK'|'TASK_TEMPLATE'|'TAX'|'TEMPLATE'|'TICKET'|'UNKNOWN'|'UNSUBSCRIBE'|'USER'|'VIEW'|'VIEW_BLOCK'|'WEB_INTERACTIVE'|null $toObjectType
      */
     public function __construct(
-        public readonly bool $allowsCustomLabels,
-        public readonly string $cardinality,
-        public readonly string $category,
-        public readonly string $fromObjectTypeId,
-        public readonly bool $hasAllAssociatedObjects,
-        public readonly bool $hasCascadingDeletes,
-        public readonly bool $hasUserEnforcedMaxFromObjectIds,
-        public readonly bool $hasUserEnforcedMaxToObjectIds,
-        public readonly bool $hidden,
         public readonly int $id,
-        public readonly bool $inverseAllowsCustomLabels,
-        public readonly string $inverseCardinality,
-        public readonly bool $inverseHasAllAssociatedObjects,
-        public readonly int $inverseId,
-        public readonly string $inverseName,
-        public readonly bool $isDefault,
-        public readonly bool $isInversePrimary,
-        public readonly bool $isPrimary,
-        public readonly int $maxFromObjectIds,
-        public readonly int $maxToObjectIds,
-        public readonly string $name,
-        public readonly string $portalUniqueIdentifier,
-        public readonly bool $readOnly,
-        public readonly string $toObjectTypeId,
+        public readonly ?bool $allowsCustomLabels = null,
+        public readonly ?string $cardinality = null,
+        public readonly ?string $category = null,
         public readonly ?string $fromObjectType = null,
+        public readonly ?string $fromObjectTypeId = null,
+        public readonly ?bool $hasAllAssociatedObjects = null,
+        public readonly ?bool $hasCascadingDeletes = null,
+        public readonly ?bool $hasUserEnforcedMaxFromObjectIds = null,
+        public readonly ?bool $hasUserEnforcedMaxToObjectIds = null,
+        public readonly ?bool $hidden = null,
         public readonly ?string $hiddenReason = null,
+        public readonly ?bool $inverseAllowsCustomLabels = null,
+        public readonly ?string $inverseCardinality = null,
+        public readonly ?bool $inverseHasAllAssociatedObjects = null,
+        public readonly ?int $inverseId = null,
         public readonly ?string $inverseLabel = null,
+        public readonly ?string $inverseName = null,
+        public readonly ?bool $isDefault = null,
+        public readonly ?bool $isInversePrimary = null,
+        public readonly ?bool $isPrimary = null,
         public readonly ?string $label = null,
+        public readonly ?int $maxFromObjectIds = null,
+        public readonly ?int $maxToObjectIds = null,
+        public readonly ?string $name = null,
+        public readonly ?string $portalUniqueIdentifier = null,
+        public readonly ?bool $readOnly = null,
         public readonly ?string $toObjectType = null,
+        public readonly ?string $toObjectTypeId = null,
     ) {
     }
 
@@ -59,35 +61,35 @@ final class AssociationDefinition implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 allowsCustomLabels: $data['allowsCustomLabels'] ?? null,
                 cardinality: $data['cardinality'] ?? null,
                 category: $data['category'] ?? null,
+                fromObjectType: $data['fromObjectType'] ?? null,
                 fromObjectTypeId: $data['fromObjectTypeId'] ?? null,
                 hasAllAssociatedObjects: $data['hasAllAssociatedObjects'] ?? null,
                 hasCascadingDeletes: $data['hasCascadingDeletes'] ?? null,
                 hasUserEnforcedMaxFromObjectIds: $data['hasUserEnforcedMaxFromObjectIds'] ?? null,
                 hasUserEnforcedMaxToObjectIds: $data['hasUserEnforcedMaxToObjectIds'] ?? null,
                 hidden: $data['hidden'] ?? null,
-                id: $data['id'] ?? null,
+                hiddenReason: $data['hiddenReason'] ?? null,
                 inverseAllowsCustomLabels: $data['inverseAllowsCustomLabels'] ?? null,
                 inverseCardinality: $data['inverseCardinality'] ?? null,
                 inverseHasAllAssociatedObjects: $data['inverseHasAllAssociatedObjects'] ?? null,
                 inverseId: $data['inverseId'] ?? null,
+                inverseLabel: $data['inverseLabel'] ?? null,
                 inverseName: $data['inverseName'] ?? null,
                 isDefault: $data['isDefault'] ?? null,
                 isInversePrimary: $data['isInversePrimary'] ?? null,
                 isPrimary: $data['isPrimary'] ?? null,
+                label: $data['label'] ?? null,
                 maxFromObjectIds: $data['maxFromObjectIds'] ?? null,
                 maxToObjectIds: $data['maxToObjectIds'] ?? null,
                 name: $data['name'] ?? null,
                 portalUniqueIdentifier: $data['portalUniqueIdentifier'] ?? null,
                 readOnly: $data['readOnly'] ?? null,
-                toObjectTypeId: $data['toObjectTypeId'] ?? null,
-                fromObjectType: $data['fromObjectType'] ?? null,
-                hiddenReason: $data['hiddenReason'] ?? null,
-                inverseLabel: $data['inverseLabel'] ?? null,
-                label: $data['label'] ?? null,
                 toObjectType: $data['toObjectType'] ?? null,
+                toObjectTypeId: $data['toObjectTypeId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -97,35 +99,35 @@ final class AssociationDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'allowsCustomLabels' => $this->allowsCustomLabels,
             'cardinality' => $this->cardinality,
             'category' => $this->category,
+            'fromObjectType' => $this->fromObjectType,
             'fromObjectTypeId' => $this->fromObjectTypeId,
             'hasAllAssociatedObjects' => $this->hasAllAssociatedObjects,
             'hasCascadingDeletes' => $this->hasCascadingDeletes,
             'hasUserEnforcedMaxFromObjectIds' => $this->hasUserEnforcedMaxFromObjectIds,
             'hasUserEnforcedMaxToObjectIds' => $this->hasUserEnforcedMaxToObjectIds,
             'hidden' => $this->hidden,
-            'id' => $this->id,
+            'hiddenReason' => $this->hiddenReason,
             'inverseAllowsCustomLabels' => $this->inverseAllowsCustomLabels,
             'inverseCardinality' => $this->inverseCardinality,
             'inverseHasAllAssociatedObjects' => $this->inverseHasAllAssociatedObjects,
             'inverseId' => $this->inverseId,
+            'inverseLabel' => $this->inverseLabel,
             'inverseName' => $this->inverseName,
             'isDefault' => $this->isDefault,
             'isInversePrimary' => $this->isInversePrimary,
             'isPrimary' => $this->isPrimary,
+            'label' => $this->label,
             'maxFromObjectIds' => $this->maxFromObjectIds,
             'maxToObjectIds' => $this->maxToObjectIds,
             'name' => $this->name,
             'portalUniqueIdentifier' => $this->portalUniqueIdentifier,
             'readOnly' => $this->readOnly,
-            'toObjectTypeId' => $this->toObjectTypeId,
-            'fromObjectType' => $this->fromObjectType,
-            'hiddenReason' => $this->hiddenReason,
-            'inverseLabel' => $this->inverseLabel,
-            'label' => $this->label,
             'toObjectType' => $this->toObjectType,
+            'toObjectTypeId' => $this->toObjectTypeId,
         ]);
     }
 

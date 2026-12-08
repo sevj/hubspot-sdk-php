@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DataSourceUpdateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: datasourceId, datasourceName, previewLink.
  */
 final class DataSourceUpdateResponse implements Model
 {
     public function __construct(
-        public readonly string $datasourceId,
-        public readonly string $datasourceName,
-        public readonly string $previewLink,
         public readonly ?string $createdAt = null,
+        public readonly ?string $datasourceId = null,
+        public readonly ?string $datasourceName = null,
+        public readonly ?string $previewLink = null,
         public readonly ?string $updatedAt = null,
     ) {
     }
@@ -27,10 +29,10 @@ final class DataSourceUpdateResponse implements Model
     {
         try {
             return new self(
+                createdAt: $data['createdAt'] ?? null,
                 datasourceId: $data['datasourceId'] ?? null,
                 datasourceName: $data['datasourceName'] ?? null,
                 previewLink: $data['previewLink'] ?? null,
-                createdAt: $data['createdAt'] ?? null,
                 updatedAt: $data['updatedAt'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -41,10 +43,10 @@ final class DataSourceUpdateResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'createdAt' => $this->createdAt,
             'datasourceId' => $this->datasourceId,
             'datasourceName' => $this->datasourceName,
             'previewLink' => $this->previewLink,
-            'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,
         ]);
     }

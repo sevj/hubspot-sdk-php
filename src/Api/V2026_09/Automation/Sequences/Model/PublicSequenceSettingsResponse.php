@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceSettingsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, eligibleFollowUpDays, individualTaskRemindersEnabled, sellingStrategy, sendWindowEndMinute, sendWindowStartMinute, taskReminderMinute, updatedAt.
  */
 final class PublicSequenceSettingsResponse implements Model
 {
     /**
-     * @param 'BUSINESS_DAYS'|'EVERYDAY'|'WEEKDAYS_ONLY' $eligibleFollowUpDays
-     * @param 'ACCOUNT_BASED'|'LEAD_BASED' $sellingStrategy
+     * @param 'BUSINESS_DAYS'|'EVERYDAY'|'WEEKDAYS_ONLY'|null $eligibleFollowUpDays
+     * @param 'ACCOUNT_BASED'|'LEAD_BASED'|null $sellingStrategy
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $eligibleFollowUpDays,
         public readonly string $id,
-        public readonly bool $individualTaskRemindersEnabled,
-        public readonly string $sellingStrategy,
-        public readonly int $sendWindowEndMinute,
-        public readonly int $sendWindowStartMinute,
-        public readonly int $taskReminderMinute,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $eligibleFollowUpDays = null,
+        public readonly ?bool $individualTaskRemindersEnabled = null,
+        public readonly ?string $sellingStrategy = null,
+        public readonly ?int $sendWindowEndMinute = null,
+        public readonly ?int $sendWindowStartMinute = null,
+        public readonly ?int $taskReminderMinute = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -35,9 +37,9 @@ final class PublicSequenceSettingsResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 eligibleFollowUpDays: $data['eligibleFollowUpDays'] ?? null,
-                id: $data['id'] ?? null,
                 individualTaskRemindersEnabled: $data['individualTaskRemindersEnabled'] ?? null,
                 sellingStrategy: $data['sellingStrategy'] ?? null,
                 sendWindowEndMinute: $data['sendWindowEndMinute'] ?? null,
@@ -53,9 +55,9 @@ final class PublicSequenceSettingsResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'eligibleFollowUpDays' => $this->eligibleFollowUpDays,
-            'id' => $this->id,
             'individualTaskRemindersEnabled' => $this->individualTaskRemindersEnabled,
             'sellingStrategy' => $this->sellingStrategy,
             'sendWindowEndMinute' => $this->sendWindowEndMinute,

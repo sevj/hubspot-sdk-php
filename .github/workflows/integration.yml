@@ -1,0 +1,35 @@
+name: Integration (real HubSpot API)
+
+# Nightly run against a real HubSpot account: read sweep over every argument-less read operation
+# (spec vs reality) and write scenarios on objects the tests create and delete.
+# Never runs on pull requests: the token must not be exposed to forks.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run at a time: the tests share the account and its rate limit.
+  group: hubspot-integration
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - name: Integration tests
+        env:
+          HUBSPOT_TEST_TOKEN: ${{ secrets.HUBSPOT_TEST_TOKEN || vars.HUBSPOT_TEST_TOKEN }}
+        run: |
+          if [ -z "$HUBSPOT_TEST_TOKEN" ]; then echo "::error::HUBSPOT_TEST_TOKEN is not set in the 'test' environment"; exit 1; fi
+          vendor/bin/phpunit --testsuite integration --display-skipped

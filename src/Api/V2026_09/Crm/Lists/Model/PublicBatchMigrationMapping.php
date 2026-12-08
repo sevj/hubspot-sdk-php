@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicBatchMigrationMapping.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: legacyListIdsToIdsMapping, missingLegacyListIds.
  */
 final class PublicBatchMigrationMapping implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping> $legacyListIdsToIdsMapping
-     * @param list<string> $missingLegacyListIds
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping>|null $legacyListIdsToIdsMapping
+     * @param list<string>|null $missingLegacyListIds
      */
     public function __construct(
-        public readonly array $legacyListIdsToIdsMapping,
-        public readonly array $missingLegacyListIds,
+        public readonly ?array $legacyListIdsToIdsMapping = null,
+        public readonly ?array $missingLegacyListIds = null,
     ) {
     }
 

@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema LookupAssociationSpec.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associationSpec.
  */
 final class LookupAssociationSpec implements Model
 {
@@ -18,7 +20,7 @@ final class LookupAssociationSpec implements Model
      * @param 'ONE_TO_MANY'|'ONE_TO_ONE'|null $cardinality
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec $associationSpec,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec $associationSpec = null,
         public readonly ?string $cardinality = null,
         public readonly ?int $maxToObjectIds = null,
         public readonly ?string $toObjectTypeId = null,

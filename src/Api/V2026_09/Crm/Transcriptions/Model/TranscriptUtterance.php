@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema TranscriptUtterance.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: endTimeMillis, startTimeMillis, text.
  */
 final class TranscriptUtterance implements Model
 {
     public function __construct(
-        public readonly int $endTimeMillis,
         public readonly string $id,
-        public readonly int $startTimeMillis,
-        public readonly string $text,
+        public readonly ?int $endTimeMillis = null,
         public readonly ?string $languageCode = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\Speaker $speaker = null,
+        public readonly ?int $startTimeMillis = null,
+        public readonly ?string $text = null,
     ) {
     }
 
@@ -28,12 +30,12 @@ final class TranscriptUtterance implements Model
     {
         try {
             return new self(
-                endTimeMillis: $data['endTimeMillis'] ?? null,
                 id: $data['id'] ?? null,
-                startTimeMillis: $data['startTimeMillis'] ?? null,
-                text: $data['text'] ?? null,
+                endTimeMillis: $data['endTimeMillis'] ?? null,
                 languageCode: $data['languageCode'] ?? null,
                 speaker: Hydrator::model($data['speaker'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\Speaker::class),
+                startTimeMillis: $data['startTimeMillis'] ?? null,
+                text: $data['text'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -43,12 +45,12 @@ final class TranscriptUtterance implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'endTimeMillis' => $this->endTimeMillis,
             'id' => $this->id,
-            'startTimeMillis' => $this->startTimeMillis,
-            'text' => $this->text,
+            'endTimeMillis' => $this->endTimeMillis,
             'languageCode' => $this->languageCode,
             'speaker' => $this->speaker,
+            'startTimeMillis' => $this->startTimeMillis,
+            'text' => $this->text,
         ]);
     }
 

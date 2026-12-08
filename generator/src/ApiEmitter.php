@@ -9,6 +9,9 @@ final class ApiEmitter
     /** @var list<string> operations not generated, with the reason */
     public array $skipped = [];
 
+    /** @var array<string, true> models that appear directly in responses */
+    public array $responseModels = [];
+
     /** @param array<string, mixed> $overrides */
     public function __construct(private readonly TypeMapper $types, private readonly string $version, private readonly array $overrides = [])
     {
@@ -219,6 +222,9 @@ final class ApiEmitter
             $content = $response['content'] ?? [];
             if (isset($content['application/json']['schema'])) {
                 $byStatus[(int) $status] = $this->types->map($content['application/json']['schema'], $op->spec);
+                foreach ($this->types->referencedModels($content['application/json']['schema'], $op->spec) as $model) {
+                    $this->responseModels[$model] = true;
+                }
             } elseif ($content !== []) {
                 $raw = true;
             }

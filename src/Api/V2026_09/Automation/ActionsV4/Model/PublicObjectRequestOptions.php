@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectRequestOptions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: properties.
  */
 final class PublicObjectRequestOptions implements Model
 {
     /**
-     * @param list<string> $properties
+     * @param list<string>|null $properties
      */
     public function __construct(
-        public readonly array $properties,
+        public readonly ?array $properties = null,
     ) {
     }
 

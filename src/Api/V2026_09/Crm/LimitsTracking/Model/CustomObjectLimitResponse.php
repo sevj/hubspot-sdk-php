@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CustomObjectLimitResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: limit, percentage, usage.
  */
 final class CustomObjectLimitResponse implements Model
 {
     public function __construct(
-        public readonly int $limit,
-        public readonly float $percentage,
-        public readonly int $usage,
+        public readonly ?int $limit = null,
+        public readonly ?float $percentage = null,
+        public readonly ?int $usage = null,
     ) {
     }
 

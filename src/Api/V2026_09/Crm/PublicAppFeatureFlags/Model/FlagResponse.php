@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FlagResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, defaultState, flagName.
  */
 final class FlagResponse implements Model
 {
     /**
-     * @param 'ABSENT'|'OFF'|'ON' $defaultState
+     * @param 'ABSENT'|'OFF'|'ON'|null $defaultState
      * @param 'ABSENT'|'OFF'|'ON'|null $overrideState
      */
     public function __construct(
-        public readonly int $appId,
-        public readonly string $defaultState,
-        public readonly string $flagName,
+        public readonly ?int $appId = null,
+        public readonly ?string $defaultState = null,
+        public readonly ?string $flagName = null,
         public readonly ?string $overrideState = null,
     ) {
     }

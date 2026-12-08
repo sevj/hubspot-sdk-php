@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DataSourceGetResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: columns, createdAt, datasourceId, datasourceName, datasourceType, lastIngestionStatus.
  */
 final class DataSourceGetResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\FileColumn> $columns
-     * @param 'FILE'|'JSON' $datasourceType
-     * @param 'FAILED'|'IN_PROGRESS'|'SUCCESSFUL' $lastIngestionStatus
+     * @param list<\Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\FileColumn>|null $columns
+     * @param 'FILE'|'JSON'|null $datasourceType
+     * @param 'FAILED'|'IN_PROGRESS'|'SUCCESSFUL'|null $lastIngestionStatus
      */
     public function __construct(
-        public readonly array $columns,
-        public readonly string $createdAt,
-        public readonly string $datasourceId,
-        public readonly string $datasourceName,
-        public readonly string $datasourceType,
-        public readonly string $lastIngestionStatus,
+        public readonly ?array $columns = null,
+        public readonly ?string $createdAt = null,
+        public readonly ?string $datasourceId = null,
+        public readonly ?string $datasourceName = null,
+        public readonly ?string $datasourceType = null,
+        public readonly ?string $lastIngestionStatus = null,
     ) {
     }
 

@@ -11,22 +11,24 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EmailSendStatusView.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: status, statusId.
  */
 final class EmailSendStatusView implements Model
 {
     /**
-     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING' $status
      * @param 'ADDRESS_LIST_BOMBED'|'ADDRESS_ONLY_ACCEPTED_ON_PROD'|'ADDRESS_OPTED_OUT'|'ATTACHMENT_DOWNLOAD_QUEUE_FULL'|'BLOCKED_ADDRESS'|'BLOCKED_DOMAIN'|'BRAND_RECIPIENT_FATIGUE_SUPPRESSED'|'CAMPAIGN_CANCELLED'|'CANCELLED_ABUSE'|'CONTACT_VIEW_PERMISSION'|'CORRUPT_INPUT'|'EMAIL_DISABLED'|'EMAIL_UNCONFIRMED'|'GDPR_DOI_ENABLED'|'GRAYMAIL_SUPPRESSED'|'HUBL_LIMIT_EXCEEDED'|'IDEMPOTENT_FAIL'|'IDEMPOTENT_IGNORE'|'INVALID_APP_ID_ATTRIBUTION'|'INVALID_FROM_ADDRESS'|'INVALID_TO_ADDRESS'|'LOW_CONTACT_QUALITY_SCORE'|'MARKETING_ACTIVATION_DISALLOWED'|'MISSING_CONTENT'|'MISSING_REQUIRED_PARAMETER'|'MISSING_TEMPLATE_PROPERTIES'|'MTA_IGNORE'|'NON_MARKETABLE_CONTACT'|'PORTAL_AUTHENTICATION_FAILURE'|'PORTAL_EXPIRED'|'PORTAL_MISSING_MARKETING_SCOPE'|'PORTAL_NOT_AUTHORIZED_FOR_APPLICATION'|'PORTAL_OVER_LIMIT'|'PORTAL_SUSPENDED'|'PREVIOUS_SPAM'|'PREVIOUSLY_BOUNCED'|'PREVIOUSLY_UNSUBSCRIBED_BRAND'|'PREVIOUSLY_UNSUBSCRIBED_BUSINESS_UNIT'|'PREVIOUSLY_UNSUBSCRIBED_MESSAGE'|'PREVIOUSLY_UNSUBSCRIBED_PORTAL'|'QUARANTINED_ADDRESS'|'QUEUED'|'RECIPIENT_FATIGUE_SUPPRESSED'|'RECIPIENT_SEND_LIMIT_EXCEEDED'|'SENT'|'TEMPLATE_RENDER_EXCEPTION'|'THROTTLED'|'TOO_MANY_RECIPIENTS'|'UBB_GOVERNANCE_MISSING'|'UNCONFIGURED_SENDING_DOMAIN'|'UNDELIVERABLE'|'VALIDATION_FAILED'|null $sendResult
+     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING'|null $status
      */
     public function __construct(
-        public readonly string $status,
-        public readonly string $statusId,
         public readonly ?\DateTimeImmutable $completedAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\EventIdView $eventId = null,
         public readonly ?string $message = null,
         public readonly ?\DateTimeImmutable $requestedAt = null,
         public readonly ?string $sendResult = null,
         public readonly ?\DateTimeImmutable $startedAt = null,
+        public readonly ?string $status = null,
+        public readonly ?string $statusId = null,
     ) {
     }
 
@@ -34,14 +36,14 @@ final class EmailSendStatusView implements Model
     {
         try {
             return new self(
-                status: $data['status'] ?? null,
-                statusId: $data['statusId'] ?? null,
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
                 eventId: Hydrator::model($data['eventId'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\EventIdView::class),
                 message: $data['message'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
                 sendResult: $data['sendResult'] ?? null,
                 startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
+                status: $data['status'] ?? null,
+                statusId: $data['statusId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -51,14 +53,14 @@ final class EmailSendStatusView implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'status' => $this->status,
-            'statusId' => $this->statusId,
             'completedAt' => $this->completedAt,
             'eventId' => $this->eventId,
             'message' => $this->message,
             'requestedAt' => $this->requestedAt,
             'sendResult' => $this->sendResult,
             'startedAt' => $this->startedAt,
+            'status' => $this->status,
+            'statusId' => $this->statusId,
         ]);
     }
 

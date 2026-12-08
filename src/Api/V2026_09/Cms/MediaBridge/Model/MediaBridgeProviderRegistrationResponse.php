@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MediaBridgeProviderRegistrationResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, name.
  */
 final class MediaBridgeProviderRegistrationResponse implements Model
 {
     public function __construct(
-        public readonly int $appId,
-        public readonly string $name,
+        public readonly ?int $appId = null,
+        public readonly ?string $name = null,
     ) {
     }
 

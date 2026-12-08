@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Condition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: filterType, operator, property.
  */
 final class Condition implements Model
 {
     /**
-     * @param 'CRM_OBJECT_PROPERTY' $filterType
-     * @param 'CONTAINS'|'ENDS_WITH'|'EQ'|'GT'|'GTE'|'IN'|'IS_EMPTY'|'IS_NOT_EMPTY'|'LT'|'LTE'|'N_EQ'|'NOT_IN'|'STARTS_WITH' $operator
+     * @param 'CRM_OBJECT_PROPERTY'|null $filterType
+     * @param 'CONTAINS'|'ENDS_WITH'|'EQ'|'GT'|'GTE'|'IN'|'IS_EMPTY'|'IS_NOT_EMPTY'|'LT'|'LTE'|'N_EQ'|'NOT_IN'|'STARTS_WITH'|null $operator
      * @param list<string>|null $values
      */
     public function __construct(
-        public readonly string $filterType,
-        public readonly string $operator,
-        public readonly string $property,
+        public readonly ?string $filterType = null,
+        public readonly ?string $operator = null,
+        public readonly ?string $property = null,
         public readonly ?string $value = null,
         public readonly ?array $values = null,
     ) {

@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCardResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actions, auditHistory, display, fetch, title.
  */
 final class PublicCardResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardAuditResponse> $auditHistory
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardAuditResponse>|null $auditHistory
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardActions $actions,
-        public readonly array $auditHistory,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayBody $display,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardFetchBody $fetch,
         public readonly string $id,
-        public readonly string $title,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardActions $actions = null,
+        public readonly ?array $auditHistory = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayBody $display = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardFetchBody $fetch = null,
+        public readonly ?string $title = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -33,13 +35,13 @@ final class PublicCardResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 actions: Hydrator::model($data['actions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardActions::class),
                 auditHistory: Hydrator::list($data['auditHistory'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardAuditResponse::class)),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 display: Hydrator::model($data['display'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayBody::class),
                 fetch: Hydrator::model($data['fetch'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardFetchBody::class),
-                id: $data['id'] ?? null,
                 title: $data['title'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -50,13 +52,13 @@ final class PublicCardResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'actions' => $this->actions,
             'auditHistory' => $this->auditHistory,
+            'createdAt' => $this->createdAt,
             'display' => $this->display,
             'fetch' => $this->fetch,
-            'id' => $this->id,
             'title' => $this->title,
-            'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,
         ]);
     }

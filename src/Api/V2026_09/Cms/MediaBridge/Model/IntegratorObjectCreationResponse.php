@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IntegratorObjectCreationResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectType, properties, propertyGroups.
  */
 final class IntegratorObjectCreationResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition> $properties
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Group> $propertyGroups
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition>|null $properties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Group>|null $propertyGroups
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\InboundDbObjectType $objectType,
-        public readonly array $properties,
-        public readonly array $propertyGroups,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\InboundDbObjectType $objectType = null,
+        public readonly ?array $properties = null,
+        public readonly ?array $propertyGroups = null,
     ) {
     }
 

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MarketingEventAssociation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: marketingEventId, name.
  */
 final class MarketingEventAssociation implements Model
 {
     public function __construct(
-        public readonly string $marketingEventId,
-        public readonly string $name,
         public readonly ?string $externalAccountId = null,
         public readonly ?string $externalEventId = null,
+        public readonly ?string $marketingEventId = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -26,10 +28,10 @@ final class MarketingEventAssociation implements Model
     {
         try {
             return new self(
-                marketingEventId: $data['marketingEventId'] ?? null,
-                name: $data['name'] ?? null,
                 externalAccountId: $data['externalAccountId'] ?? null,
                 externalEventId: $data['externalEventId'] ?? null,
+                marketingEventId: $data['marketingEventId'] ?? null,
+                name: $data['name'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -39,10 +41,10 @@ final class MarketingEventAssociation implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'marketingEventId' => $this->marketingEventId,
-            'name' => $this->name,
             'externalAccountId' => $this->externalAccountId,
             'externalEventId' => $this->externalEventId,
+            'marketingEventId' => $this->marketingEventId,
+            'name' => $this->name,
         ]);
     }
 

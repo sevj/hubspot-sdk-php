@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Endpoints.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: discovery, schemes, url.
  */
 final class Endpoints implements Model
 {
     /**
-     * @param list<string> $schemes
+     * @param list<string>|null $schemes
      */
     public function __construct(
-        public readonly bool $discovery,
-        public readonly array $schemes,
-        public readonly string $url,
+        public readonly ?bool $discovery = null,
+        public readonly ?array $schemes = null,
+        public readonly ?string $url = null,
     ) {
     }
 

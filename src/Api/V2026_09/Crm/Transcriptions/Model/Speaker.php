@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Speaker.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name.
  */
 final class Speaker implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
         public readonly ?string $email = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -26,8 +28,8 @@ final class Speaker implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                name: $data['name'] ?? null,
                 email: $data['email'] ?? null,
+                name: $data['name'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class Speaker implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'name' => $this->name,
             'email' => $this->email,
+            'name' => $this->name,
         ]);
     }
 

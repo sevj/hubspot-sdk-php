@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AppEventResolutionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: developerQualifiedSymbol, fullyQualifiedName.
  */
 final class AppEventResolutionResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\DeveloperQualifiedSymbol $developerQualifiedSymbol,
-        public readonly string $fullyQualifiedName,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\DeveloperQualifiedSymbol $developerQualifiedSymbol = null,
+        public readonly ?string $fullyQualifiedName = null,
     ) {
     }
 

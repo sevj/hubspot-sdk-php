@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema TimelineEventIFrame.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: headerLabel, height, linkLabel, url, width.
  */
 final class TimelineEventIframe implements Model
 {
     public function __construct(
-        public readonly string $headerLabel,
-        public readonly int $height,
-        public readonly string $linkLabel,
-        public readonly string $url,
-        public readonly int $width,
+        public readonly ?string $headerLabel = null,
+        public readonly ?int $height = null,
+        public readonly ?string $linkLabel = null,
+        public readonly ?string $url = null,
+        public readonly ?int $width = null,
     ) {
     }
 

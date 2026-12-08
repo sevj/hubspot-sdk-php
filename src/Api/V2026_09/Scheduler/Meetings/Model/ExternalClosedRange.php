@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalClosedRange.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: end, start.
  */
 final class ExternalClosedRange implements Model
 {
     public function __construct(
-        public readonly int $end,
-        public readonly int $start,
+        public readonly ?int $end = null,
+        public readonly ?int $start = null,
     ) {
     }
 

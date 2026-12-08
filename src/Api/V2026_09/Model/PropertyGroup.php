@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyGroup.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, label, name.
  */
 final class PropertyGroup implements Model
 {
     public function __construct(
-        public readonly bool $archived,
-        public readonly string $label,
-        public readonly string $name,
+        public readonly ?bool $archived = null,
         public readonly ?int $displayOrder = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -27,9 +29,9 @@ final class PropertyGroup implements Model
         try {
             return new self(
                 archived: $data['archived'] ?? null,
+                displayOrder: $data['displayOrder'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                displayOrder: $data['displayOrder'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -40,9 +42,9 @@ final class PropertyGroup implements Model
     {
         return Hydrator::withoutNulls([
             'archived' => $this->archived,
+            'displayOrder' => $this->displayOrder,
             'label' => $this->label,
             'name' => $this->name,
-            'displayOrder' => $this->displayOrder,
         ]);
     }
 

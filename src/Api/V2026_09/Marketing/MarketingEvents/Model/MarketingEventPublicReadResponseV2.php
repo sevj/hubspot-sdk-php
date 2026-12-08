@@ -11,25 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MarketingEventPublicReadResponseV2.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, customProperties, eventName, objectId, updatedAt.
  */
 final class MarketingEventPublicReadResponseV2 implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CrmPropertyWrapper> $customProperties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CrmPropertyWrapper>|null $customProperties
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly array $customProperties,
-        public readonly string $eventName,
-        public readonly string $objectId,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AppInfo $appInfo = null,
         public readonly ?int $attendees = null,
         public readonly ?int $cancellations = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $customProperties = null,
         public readonly ?\DateTimeImmutable $endDateTime = null,
         public readonly ?bool $eventCancelled = null,
         public readonly ?bool $eventCompleted = null,
         public readonly ?string $eventDescription = null,
+        public readonly ?string $eventName = null,
         public readonly ?string $eventOrganizer = null,
         public readonly ?string $eventStatus = null,
         public readonly ?string $eventStatusV2 = null,
@@ -37,8 +37,10 @@ final class MarketingEventPublicReadResponseV2 implements Model
         public readonly ?string $eventUrl = null,
         public readonly ?string $externalEventId = null,
         public readonly ?int $noShows = null,
+        public readonly ?string $objectId = null,
         public readonly ?int $registrants = null,
         public readonly ?\DateTimeImmutable $startDateTime = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -46,18 +48,16 @@ final class MarketingEventPublicReadResponseV2 implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CrmPropertyWrapper::class)),
-                eventName: $data['eventName'] ?? null,
-                objectId: $data['objectId'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 appInfo: Hydrator::model($data['appInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AppInfo::class),
                 attendees: $data['attendees'] ?? null,
                 cancellations: $data['cancellations'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CrmPropertyWrapper::class)),
                 endDateTime: Hydrator::dateTime($data['endDateTime'] ?? null),
                 eventCancelled: $data['eventCancelled'] ?? null,
                 eventCompleted: $data['eventCompleted'] ?? null,
                 eventDescription: $data['eventDescription'] ?? null,
+                eventName: $data['eventName'] ?? null,
                 eventOrganizer: $data['eventOrganizer'] ?? null,
                 eventStatus: $data['eventStatus'] ?? null,
                 eventStatusV2: $data['eventStatusV2'] ?? null,
@@ -65,8 +65,10 @@ final class MarketingEventPublicReadResponseV2 implements Model
                 eventUrl: $data['eventUrl'] ?? null,
                 externalEventId: $data['externalEventId'] ?? null,
                 noShows: $data['noShows'] ?? null,
+                objectId: $data['objectId'] ?? null,
                 registrants: $data['registrants'] ?? null,
                 startDateTime: Hydrator::dateTime($data['startDateTime'] ?? null),
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -76,18 +78,16 @@ final class MarketingEventPublicReadResponseV2 implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
-            'customProperties' => $this->customProperties,
-            'eventName' => $this->eventName,
-            'objectId' => $this->objectId,
-            'updatedAt' => $this->updatedAt,
             'appInfo' => $this->appInfo,
             'attendees' => $this->attendees,
             'cancellations' => $this->cancellations,
+            'createdAt' => $this->createdAt,
+            'customProperties' => $this->customProperties,
             'endDateTime' => $this->endDateTime,
             'eventCancelled' => $this->eventCancelled,
             'eventCompleted' => $this->eventCompleted,
             'eventDescription' => $this->eventDescription,
+            'eventName' => $this->eventName,
             'eventOrganizer' => $this->eventOrganizer,
             'eventStatus' => $this->eventStatus,
             'eventStatusV2' => $this->eventStatusV2,
@@ -95,8 +95,10 @@ final class MarketingEventPublicReadResponseV2 implements Model
             'eventUrl' => $this->eventUrl,
             'externalEventId' => $this->externalEventId,
             'noShows' => $this->noShows,
+            'objectId' => $this->objectId,
             'registrants' => $this->registrants,
             'startDateTime' => $this->startDateTime,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

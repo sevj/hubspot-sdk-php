@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema GroupView.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: displayName, displayOrder, fulcrumPortalId, fulcrumTimestamp, hubspotDefined, name.
  */
 final class GroupView implements Model
 {
     public function __construct(
-        public readonly string $displayName,
-        public readonly int $displayOrder,
-        public readonly int $fulcrumPortalId,
-        public readonly int $fulcrumTimestamp,
-        public readonly bool $hubspotDefined,
-        public readonly string $name,
+        public readonly ?string $displayName = null,
+        public readonly ?int $displayOrder = null,
+        public readonly ?int $fulcrumPortalId = null,
+        public readonly ?int $fulcrumTimestamp = null,
+        public readonly ?bool $hubspotDefined = null,
+        public readonly ?string $name = null,
     ) {
     }
 

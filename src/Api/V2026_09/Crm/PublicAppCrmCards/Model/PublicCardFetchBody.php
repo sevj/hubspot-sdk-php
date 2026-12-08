@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCardFetchBody.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypes, targetUrl.
  */
 final class PublicCardFetchBody implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardObjectTypeBody> $objectTypes
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardObjectTypeBody>|null $objectTypes
      */
     public function __construct(
-        public readonly array $objectTypes,
-        public readonly string $targetUrl,
+        public readonly ?array $objectTypes = null,
+        public readonly ?string $targetUrl = null,
     ) {
     }
 

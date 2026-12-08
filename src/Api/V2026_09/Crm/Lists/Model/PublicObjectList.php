@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectList.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: listId, listVersion, name, objectTypeId, processingStatus, processingType.
  */
 final class PublicObjectList implements Model
 {
     public function __construct(
-        public readonly string $listId,
-        public readonly int $listVersion,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly string $processingStatus,
-        public readonly string $processingType,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $createdById = null,
         public readonly ?\DateTimeImmutable $deletedAt = null,
         public readonly mixed $filterBranch = null,
         public readonly ?\DateTimeImmutable $filtersUpdatedAt = null,
+        public readonly ?string $listId = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListPermissions $listPermissions = null,
+        public readonly ?int $listVersion = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMembershipSettings $membershipSettings = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $processingStatus = null,
+        public readonly ?string $processingType = null,
         public readonly ?int $size = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?string $updatedById = null,
@@ -38,19 +40,19 @@ final class PublicObjectList implements Model
     {
         try {
             return new self(
-                listId: $data['listId'] ?? null,
-                listVersion: $data['listVersion'] ?? null,
-                name: $data['name'] ?? null,
-                objectTypeId: $data['objectTypeId'] ?? null,
-                processingStatus: $data['processingStatus'] ?? null,
-                processingType: $data['processingType'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdById: $data['createdById'] ?? null,
                 deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
                 filterBranch: $data['filterBranch'] ?? null,
                 filtersUpdatedAt: Hydrator::dateTime($data['filtersUpdatedAt'] ?? null),
+                listId: $data['listId'] ?? null,
                 listPermissions: Hydrator::model($data['listPermissions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListPermissions::class),
+                listVersion: $data['listVersion'] ?? null,
                 membershipSettings: Hydrator::model($data['membershipSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMembershipSettings::class),
+                name: $data['name'] ?? null,
+                objectTypeId: $data['objectTypeId'] ?? null,
+                processingStatus: $data['processingStatus'] ?? null,
+                processingType: $data['processingType'] ?? null,
                 size: $data['size'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedById: $data['updatedById'] ?? null,
@@ -63,19 +65,19 @@ final class PublicObjectList implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'listId' => $this->listId,
-            'listVersion' => $this->listVersion,
-            'name' => $this->name,
-            'objectTypeId' => $this->objectTypeId,
-            'processingStatus' => $this->processingStatus,
-            'processingType' => $this->processingType,
             'createdAt' => $this->createdAt,
             'createdById' => $this->createdById,
             'deletedAt' => $this->deletedAt,
             'filterBranch' => $this->filterBranch,
             'filtersUpdatedAt' => $this->filtersUpdatedAt,
+            'listId' => $this->listId,
             'listPermissions' => $this->listPermissions,
+            'listVersion' => $this->listVersion,
             'membershipSettings' => $this->membershipSettings,
+            'name' => $this->name,
+            'objectTypeId' => $this->objectTypeId,
+            'processingStatus' => $this->processingStatus,
+            'processingType' => $this->processingType,
             'size' => $this->size,
             'updatedAt' => $this->updatedAt,
             'updatedById' => $this->updatedById,

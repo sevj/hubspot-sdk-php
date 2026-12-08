@@ -11,22 +11,24 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RollupExpression.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associationTypes, rollupOperator, sourceObjectTypeId, sourcePropertyName.
  */
 final class RollupExpression implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec> $associationTypes
-     * @param 'AVERAGE'|'COUNT'|'EARLIEST_VALUE'|'LATEST_VALUE'|'MAX'|'MAX_BY'|'MIN'|'MIN_BY'|'REFERENCED_ID_SET'|'REFERENCED_STRING_SET'|'REFERENCED_STRING_SET_INTERSECTION'|'SUM'|'SYNC_MAX_BY'|'SYNC_MIN_BY'|'SYNC_VALUE'|'UNKNOWN_ROLLUP_OPERATOR' $rollupOperator
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec>|null $associationTypes
+     * @param 'AVERAGE'|'COUNT'|'EARLIEST_VALUE'|'LATEST_VALUE'|'MAX'|'MAX_BY'|'MIN'|'MIN_BY'|'REFERENCED_ID_SET'|'REFERENCED_STRING_SET'|'REFERENCED_STRING_SET_INTERSECTION'|'SUM'|'SYNC_MAX_BY'|'SYNC_MIN_BY'|'SYNC_VALUE'|'UNKNOWN_ROLLUP_OPERATOR'|null $rollupOperator
      */
     public function __construct(
-        public readonly array $associationTypes,
-        public readonly string $rollupOperator,
-        public readonly string $sourceObjectTypeId,
-        public readonly string $sourcePropertyName,
+        public readonly ?array $associationTypes = null,
         public readonly mixed $conditionalExpression = null,
         public readonly ?string $conditionalFormula = null,
         public readonly ?string $emptyRollupValue = null,
+        public readonly ?string $rollupOperator = null,
         public readonly ?string $sourceCompareByPropertyName = null,
+        public readonly ?string $sourceObjectTypeId = null,
+        public readonly ?string $sourcePropertyName = null,
     ) {
     }
 
@@ -35,13 +37,13 @@ final class RollupExpression implements Model
         try {
             return new self(
                 associationTypes: Hydrator::list($data['associationTypes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec::class)),
-                rollupOperator: $data['rollupOperator'] ?? null,
-                sourceObjectTypeId: $data['sourceObjectTypeId'] ?? null,
-                sourcePropertyName: $data['sourcePropertyName'] ?? null,
                 conditionalExpression: $data['conditionalExpression'] ?? null,
                 conditionalFormula: $data['conditionalFormula'] ?? null,
                 emptyRollupValue: $data['emptyRollupValue'] ?? null,
+                rollupOperator: $data['rollupOperator'] ?? null,
                 sourceCompareByPropertyName: $data['sourceCompareByPropertyName'] ?? null,
+                sourceObjectTypeId: $data['sourceObjectTypeId'] ?? null,
+                sourcePropertyName: $data['sourcePropertyName'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -52,13 +54,13 @@ final class RollupExpression implements Model
     {
         return Hydrator::withoutNulls([
             'associationTypes' => $this->associationTypes,
-            'rollupOperator' => $this->rollupOperator,
-            'sourceObjectTypeId' => $this->sourceObjectTypeId,
-            'sourcePropertyName' => $this->sourcePropertyName,
             'conditionalExpression' => $this->conditionalExpression,
             'conditionalFormula' => $this->conditionalFormula,
             'emptyRollupValue' => $this->emptyRollupValue,
+            'rollupOperator' => $this->rollupOperator,
             'sourceCompareByPropertyName' => $this->sourceCompareByPropertyName,
+            'sourceObjectTypeId' => $this->sourceObjectTypeId,
+            'sourcePropertyName' => $this->sourcePropertyName,
         ]);
     }
 

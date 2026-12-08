@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicChannelIntegrationChannel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: capabilities, createdAt, name.
  */
 final class PublicChannelIntegrationChannel implements Model
 {
     /**
-     * @param array<string, array<string, mixed>|null> $capabilities
+     * @param array<string, array<string, mixed>|null>|null $capabilities
      */
     public function __construct(
-        public readonly array $capabilities,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $name,
+        public readonly ?array $capabilities = null,
         public readonly ?string $channelAccountConnectionRedirectUrl = null,
         public readonly ?string $channelDescription = null,
         public readonly ?string $channelLogoUrl = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $name = null,
         public readonly ?string $webhookUrl = null,
     ) {
     }
@@ -33,13 +35,13 @@ final class PublicChannelIntegrationChannel implements Model
     {
         try {
             return new self(
-                capabilities: $data['capabilities'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
-                name: $data['name'] ?? null,
+                capabilities: $data['capabilities'] ?? null,
                 channelAccountConnectionRedirectUrl: $data['channelAccountConnectionRedirectUrl'] ?? null,
                 channelDescription: $data['channelDescription'] ?? null,
                 channelLogoUrl: $data['channelLogoUrl'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                name: $data['name'] ?? null,
                 webhookUrl: $data['webhookUrl'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -50,13 +52,13 @@ final class PublicChannelIntegrationChannel implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'capabilities' => $this->capabilities,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
-            'name' => $this->name,
+            'capabilities' => $this->capabilities,
             'channelAccountConnectionRedirectUrl' => $this->channelAccountConnectionRedirectUrl,
             'channelDescription' => $this->channelDescription,
             'channelLogoUrl' => $this->channelLogoUrl,
+            'createdAt' => $this->createdAt,
+            'name' => $this->name,
             'webhookUrl' => $this->webhookUrl,
         ]);
     }

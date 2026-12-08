@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponsePublicCrmObjectTagNoPaging.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
 final class CollectionResponsePublicCrmObjectTagNoPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag>|null $results
      */
     public function __construct(
-        public readonly array $results,
+        public readonly ?array $results = null,
     ) {
     }
 

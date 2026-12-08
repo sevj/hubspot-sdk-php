@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicTaskPatternResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, taskPriority, taskType, updatedAt.
  */
 final class PublicTaskPatternResponse implements Model
 {
     /**
-     * @param 'HIGH'|'LOW'|'MEDIUM'|'NONE' $taskPriority
-     * @param 'CALL'|'EMAIL'|'LINKED_IN_CONNECT'|'LINKED_IN_MESSAGE'|'MEETING'|'TODO' $taskType
+     * @param 'HIGH'|'LOW'|'MEDIUM'|'NONE'|null $taskPriority
+     * @param 'CALL'|'EMAIL'|'LINKED_IN_CONNECT'|'LINKED_IN_MESSAGE'|'MEETING'|'TODO'|null $taskType
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $taskPriority,
-        public readonly string $taskType,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $notes = null,
         public readonly ?int $queueId = null,
         public readonly ?string $subject = null,
+        public readonly ?string $taskPriority = null,
+        public readonly ?string $taskType = null,
         public readonly ?int $templateId = null,
         public readonly ?int $threadEmailToStepOrder = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -36,16 +38,16 @@ final class PublicTaskPatternResponse implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
-                taskPriority: $data['taskPriority'] ?? null,
-                taskType: $data['taskType'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 notes: $data['notes'] ?? null,
                 queueId: $data['queueId'] ?? null,
                 subject: $data['subject'] ?? null,
+                taskPriority: $data['taskPriority'] ?? null,
+                taskType: $data['taskType'] ?? null,
                 templateId: $data['templateId'] ?? null,
                 threadEmailToStepOrder: $data['threadEmailToStepOrder'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -55,16 +57,16 @@ final class PublicTaskPatternResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
-            'taskPriority' => $this->taskPriority,
-            'taskType' => $this->taskType,
-            'updatedAt' => $this->updatedAt,
+            'createdAt' => $this->createdAt,
             'notes' => $this->notes,
             'queueId' => $this->queueId,
             'subject' => $this->subject,
+            'taskPriority' => $this->taskPriority,
+            'taskType' => $this->taskType,
             'templateId' => $this->templateId,
             'threadEmailToStepOrder' => $this->threadEmailToStepOrder,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

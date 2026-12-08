@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DeveloperQualifiedSymbol.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: developerSymbol, projectName.
  */
 final class DeveloperQualifiedSymbol implements Model
 {
     public function __construct(
-        public readonly string $developerSymbol,
-        public readonly string $projectName,
+        public readonly ?string $developerSymbol = null,
+        public readonly ?string $projectName = null,
     ) {
     }
 

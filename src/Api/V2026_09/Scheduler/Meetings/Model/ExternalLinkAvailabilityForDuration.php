@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalLinkAvailabilityForDuration.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: availabilities, meetingDurationMillis.
  */
 final class ExternalLinkAvailabilityForDuration implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingAvailability> $availabilities
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingAvailability>|null $availabilities
      */
     public function __construct(
-        public readonly array $availabilities,
-        public readonly int $meetingDurationMillis,
+        public readonly ?array $availabilities = null,
+        public readonly ?int $meetingDurationMillis = null,
     ) {
     }
 

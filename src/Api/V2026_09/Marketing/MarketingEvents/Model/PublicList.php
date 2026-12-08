@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicList.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: listId, listVersion, name, objectTypeId, processingStatus, processingType.
  */
 final class PublicList implements Model
 {
     public function __construct(
-        public readonly string $listId,
-        public readonly int $listVersion,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly string $processingStatus,
-        public readonly string $processingType,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $createdById = null,
         public readonly ?\DateTimeImmutable $deletedAt = null,
         public readonly ?\DateTimeImmutable $filtersUpdatedAt = null,
+        public readonly ?string $listId = null,
+        public readonly ?int $listVersion = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $processingStatus = null,
+        public readonly ?string $processingType = null,
         public readonly ?int $size = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?string $updatedById = null,
@@ -35,16 +37,16 @@ final class PublicList implements Model
     {
         try {
             return new self(
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                createdById: $data['createdById'] ?? null,
+                deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
+                filtersUpdatedAt: Hydrator::dateTime($data['filtersUpdatedAt'] ?? null),
                 listId: $data['listId'] ?? null,
                 listVersion: $data['listVersion'] ?? null,
                 name: $data['name'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
                 processingStatus: $data['processingStatus'] ?? null,
                 processingType: $data['processingType'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                createdById: $data['createdById'] ?? null,
-                deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
-                filtersUpdatedAt: Hydrator::dateTime($data['filtersUpdatedAt'] ?? null),
                 size: $data['size'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedById: $data['updatedById'] ?? null,
@@ -57,16 +59,16 @@ final class PublicList implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'createdAt' => $this->createdAt,
+            'createdById' => $this->createdById,
+            'deletedAt' => $this->deletedAt,
+            'filtersUpdatedAt' => $this->filtersUpdatedAt,
             'listId' => $this->listId,
             'listVersion' => $this->listVersion,
             'name' => $this->name,
             'objectTypeId' => $this->objectTypeId,
             'processingStatus' => $this->processingStatus,
             'processingType' => $this->processingType,
-            'createdAt' => $this->createdAt,
-            'createdById' => $this->createdById,
-            'deletedAt' => $this->deletedAt,
-            'filtersUpdatedAt' => $this->filtersUpdatedAt,
             'size' => $this->size,
             'updatedAt' => $this->updatedAt,
             'updatedById' => $this->updatedById,

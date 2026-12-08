@@ -11,27 +11,29 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicStatus.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: channel, source, status, subscriberIdString, subscriptionId, timestamp.
  */
 final class PublicStatus implements Model
 {
     /**
-     * @param 'EMAIL' $channel
-     * @param 'NOT_SPECIFIED'|'SUBSCRIBED'|'UNSUBSCRIBED' $status
+     * @param 'EMAIL'|null $channel
      * @param 'CONSENT_WITH_NOTICE'|'LEGITIMATE_INTEREST_CLIENT'|'LEGITIMATE_INTEREST_OTHER'|'LEGITIMATE_INTEREST_PQL'|'NON_GDPR'|'PERFORMANCE_OF_CONTRACT'|'PROCESS_AND_STORE'|null $legalBasis
      * @param 'NO_STATUS_CHANGE'|'REQUESTED_CHANGE_OCCURRED'|'RESUBSCRIBE_OCCURRED'|'UNSUBSCRIBE_FROM_ALL_OCCURRED'|null $setStatusSuccessReason
+     * @param 'NOT_SPECIFIED'|'SUBSCRIBED'|'UNSUBSCRIBED'|null $status
      */
     public function __construct(
-        public readonly string $channel,
-        public readonly string $source,
-        public readonly string $status,
-        public readonly string $subscriberIdString,
-        public readonly int $subscriptionId,
-        public readonly \DateTimeImmutable $timestamp,
         public readonly ?int $businessUnitId = null,
+        public readonly ?string $channel = null,
         public readonly ?string $legalBasis = null,
         public readonly ?string $legalBasisExplanation = null,
         public readonly ?string $setStatusSuccessReason = null,
+        public readonly ?string $source = null,
+        public readonly ?string $status = null,
+        public readonly ?string $subscriberIdString = null,
+        public readonly ?int $subscriptionId = null,
         public readonly ?string $subscriptionName = null,
+        public readonly ?\DateTimeImmutable $timestamp = null,
     ) {
     }
 
@@ -39,17 +41,17 @@ final class PublicStatus implements Model
     {
         try {
             return new self(
+                businessUnitId: $data['businessUnitId'] ?? null,
                 channel: $data['channel'] ?? null,
+                legalBasis: $data['legalBasis'] ?? null,
+                legalBasisExplanation: $data['legalBasisExplanation'] ?? null,
+                setStatusSuccessReason: $data['setStatusSuccessReason'] ?? null,
                 source: $data['source'] ?? null,
                 status: $data['status'] ?? null,
                 subscriberIdString: $data['subscriberIdString'] ?? null,
                 subscriptionId: $data['subscriptionId'] ?? null,
-                timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
-                businessUnitId: $data['businessUnitId'] ?? null,
-                legalBasis: $data['legalBasis'] ?? null,
-                legalBasisExplanation: $data['legalBasisExplanation'] ?? null,
-                setStatusSuccessReason: $data['setStatusSuccessReason'] ?? null,
                 subscriptionName: $data['subscriptionName'] ?? null,
+                timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -59,17 +61,17 @@ final class PublicStatus implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'businessUnitId' => $this->businessUnitId,
             'channel' => $this->channel,
+            'legalBasis' => $this->legalBasis,
+            'legalBasisExplanation' => $this->legalBasisExplanation,
+            'setStatusSuccessReason' => $this->setStatusSuccessReason,
             'source' => $this->source,
             'status' => $this->status,
             'subscriberIdString' => $this->subscriberIdString,
             'subscriptionId' => $this->subscriptionId,
-            'timestamp' => $this->timestamp,
-            'businessUnitId' => $this->businessUnitId,
-            'legalBasis' => $this->legalBasis,
-            'legalBasisExplanation' => $this->legalBasisExplanation,
-            'setStatusSuccessReason' => $this->setStatusSuccessReason,
             'subscriptionName' => $this->subscriptionName,
+            'timestamp' => $this->timestamp,
         ]);
     }
 

@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicAssociationMultiWithLabel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: from, to.
  */
 final class PublicAssociationMultiWithLabel implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\MultiAssociatedObjectWithLabel> $to
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\MultiAssociatedObjectWithLabel>|null $to
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $from,
-        public readonly array $to,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $from = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\Paging1 $paging = null,
+        public readonly ?array $to = null,
     ) {
     }
 
@@ -29,8 +31,8 @@ final class PublicAssociationMultiWithLabel implements Model
         try {
             return new self(
                 from: Hydrator::model($data['from'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId::class),
-                to: Hydrator::list($data['to'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\MultiAssociatedObjectWithLabel::class)),
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\Paging1::class),
+                to: Hydrator::list($data['to'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\MultiAssociatedObjectWithLabel::class)),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,8 +43,8 @@ final class PublicAssociationMultiWithLabel implements Model
     {
         return Hydrator::withoutNulls([
             'from' => $this->from,
-            'to' => $this->to,
             'paging' => $this->paging,
+            'to' => $this->to,
         ]);
     }
 

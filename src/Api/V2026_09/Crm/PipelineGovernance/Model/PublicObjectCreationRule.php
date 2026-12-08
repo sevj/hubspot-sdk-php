@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectCreationRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: pipelineStageIds.
  */
 final class PublicObjectCreationRule implements Model
 {
     /**
-     * @param list<string> $pipelineStageIds
+     * @param list<string>|null $pipelineStageIds
      */
     public function __construct(
-        public readonly array $pipelineStageIds,
+        public readonly ?array $pipelineStageIds = null,
     ) {
     }
 

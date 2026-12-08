@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalObjectResolutionMappingResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: primaryObjectRule.
  */
 final class ExternalObjectResolutionMappingResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalPrimaryObjectResolutionRule $primaryObjectRule,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalPrimaryObjectResolutionRule $primaryObjectRule = null,
     ) {
     }
 

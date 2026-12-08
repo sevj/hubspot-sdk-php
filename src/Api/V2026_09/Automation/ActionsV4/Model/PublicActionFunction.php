@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicActionFunction.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: functionSource, functionType.
  */
 final class PublicActionFunction implements Model
 {
     /**
-     * @param 'POST_ACTION_EXECUTION'|'POST_FETCH_OPTIONS'|'PRE_ACTION_EXECUTION'|'PRE_FETCH_OPTIONS' $functionType
+     * @param 'POST_ACTION_EXECUTION'|'POST_FETCH_OPTIONS'|'PRE_ACTION_EXECUTION'|'PRE_FETCH_OPTIONS'|null $functionType
      */
     public function __construct(
-        public readonly string $functionSource,
-        public readonly string $functionType,
+        public readonly ?string $functionSource = null,
+        public readonly ?string $functionType = null,
         public readonly ?string $id = null,
     ) {
     }

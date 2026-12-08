@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema TeamMemberResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: type, userId.
  */
 final class TeamMemberResponse implements Model
 {
     /**
-     * @param 'DEFAULT'|'EXTRA' $type
+     * @param 'DEFAULT'|'EXTRA'|null $type
      */
     public function __construct(
-        public readonly string $type,
-        public readonly string $userId,
+        public readonly ?string $type = null,
+        public readonly ?string $userId = null,
     ) {
     }
 

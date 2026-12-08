@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SubscriptionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: active, createdAt, eventType.
  */
 final class SubscriptionResponse implements Model
 {
     /**
-     * @param 'company.associationChange'|'company.creation'|'company.deletion'|'company.merge'|'company.propertyChange'|'company.restore'|'contact.associationChange'|'contact.creation'|'contact.deletion'|'contact.merge'|'contact.privacyDeletion'|'contact.propertyChange'|'contact.restore'|'conversation.creation'|'conversation.deletion'|'conversation.newMessage'|'conversation.privacyDeletion'|'conversation.propertyChange'|'deal.associationChange'|'deal.creation'|'deal.deletion'|'deal.merge'|'deal.propertyChange'|'deal.restore'|'event.completed'|'line_item.associationChange'|'line_item.creation'|'line_item.deletion'|'line_item.merge'|'line_item.propertyChange'|'line_item.restore'|'object.associationChange'|'object.creation'|'object.deletion'|'object.merge'|'object.propertyChange'|'object.restore'|'product.creation'|'product.deletion'|'product.merge'|'product.propertyChange'|'product.restore'|'ticket.associationChange'|'ticket.creation'|'ticket.deletion'|'ticket.merge'|'ticket.propertyChange'|'ticket.restore' $eventType
+     * @param 'company.associationChange'|'company.creation'|'company.deletion'|'company.merge'|'company.propertyChange'|'company.restore'|'contact.associationChange'|'contact.creation'|'contact.deletion'|'contact.merge'|'contact.privacyDeletion'|'contact.propertyChange'|'contact.restore'|'conversation.creation'|'conversation.deletion'|'conversation.newMessage'|'conversation.privacyDeletion'|'conversation.propertyChange'|'deal.associationChange'|'deal.creation'|'deal.deletion'|'deal.merge'|'deal.propertyChange'|'deal.restore'|'event.completed'|'line_item.associationChange'|'line_item.creation'|'line_item.deletion'|'line_item.merge'|'line_item.propertyChange'|'line_item.restore'|'object.associationChange'|'object.creation'|'object.deletion'|'object.merge'|'object.propertyChange'|'object.restore'|'product.creation'|'product.deletion'|'product.merge'|'product.propertyChange'|'product.restore'|'ticket.associationChange'|'ticket.creation'|'ticket.deletion'|'ticket.merge'|'ticket.propertyChange'|'ticket.restore'|null $eventType
      */
     public function __construct(
-        public readonly bool $active,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $eventType,
         public readonly string $id,
+        public readonly ?bool $active = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $eventType = null,
         public readonly ?string $eventTypeName = null,
         public readonly ?string $objectTypeId = null,
         public readonly ?string $propertyName = null,
@@ -33,10 +35,10 @@ final class SubscriptionResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 active: $data['active'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 eventType: $data['eventType'] ?? null,
-                id: $data['id'] ?? null,
                 eventTypeName: $data['eventTypeName'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
                 propertyName: $data['propertyName'] ?? null,
@@ -50,10 +52,10 @@ final class SubscriptionResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'active' => $this->active,
             'createdAt' => $this->createdAt,
             'eventType' => $this->eventType,
-            'id' => $this->id,
             'eventTypeName' => $this->eventTypeName,
             'objectTypeId' => $this->objectTypeId,
             'propertyName' => $this->propertyName,

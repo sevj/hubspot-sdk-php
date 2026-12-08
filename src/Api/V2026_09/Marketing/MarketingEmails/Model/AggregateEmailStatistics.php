@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AggregateEmailStatistics.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: aggregate, campaignAggregations, emails.
  */
 final class AggregateEmailStatistics implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData|null> $campaignAggregations
-     * @param list<int> $emails
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData|null>|null $campaignAggregations
+     * @param list<int>|null $emails
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData $aggregate,
-        public readonly array $campaignAggregations,
-        public readonly array $emails,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData $aggregate = null,
+        public readonly ?array $campaignAggregations = null,
+        public readonly ?array $emails = null,
     ) {
     }
 

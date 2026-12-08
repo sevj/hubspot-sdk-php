@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalMeetingsLinkSettings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: availability, durations, formFields, legalConsentEnabled, meetingBufferTime, ownerPrioritized, startTimeIncrementMinutes, weeksToAdvertise.
  */
 final class ExternalMeetingsLinkSettings implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange|null> $availability
-     * @param list<int> $durations
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField> $formFields
-     * @param 'FIFTEEN'|'FIVE'|'FORTY_FIVE'|'MEETING_DURATION'|'NINETY'|'ONE_HUNDRED_TWENTY'|'SIXTY'|'TEN'|'THIRTY'|'TWENTY' $startTimeIncrementMinutes
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange|null>|null $availability
+     * @param list<int>|null $durations
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField>|null $formFields
+     * @param 'FIFTEEN'|'FIVE'|'FORTY_FIVE'|'MEETING_DURATION'|'NINETY'|'ONE_HUNDRED_TWENTY'|'SIXTY'|'TEN'|'THIRTY'|'TWENTY'|null $startTimeIncrementMinutes
      */
     public function __construct(
-        public readonly array $availability,
-        public readonly array $durations,
-        public readonly array $formFields,
-        public readonly bool $legalConsentEnabled,
-        public readonly int $meetingBufferTime,
-        public readonly bool $ownerPrioritized,
-        public readonly string $startTimeIncrementMinutes,
-        public readonly int $weeksToAdvertise,
+        public readonly ?array $availability = null,
         public readonly ?int $customAvailabilityEndDate = null,
         public readonly ?int $customAvailabilityStartDate = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkDisplayInfo $displayInfo = null,
+        public readonly ?array $durations = null,
+        public readonly ?array $formFields = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalGuestSettings $guestSettings = null,
         public readonly ?string $language = null,
+        public readonly ?bool $legalConsentEnabled = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLegalConsentOptions $legalConsentOptions = null,
         public readonly ?string $locale = null,
         public readonly ?string $location = null,
+        public readonly ?int $meetingBufferTime = null,
+        public readonly ?bool $ownerPrioritized = null,
         public readonly ?string $redirectUrl = null,
+        public readonly ?string $startTimeIncrementMinutes = null,
+        public readonly ?int $weeksToAdvertise = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsWelcomeScreenInfo $welcomeScreenInfo = null,
     ) {
     }
@@ -47,22 +49,22 @@ final class ExternalMeetingsLinkSettings implements Model
         try {
             return new self(
                 availability: Hydrator::map($data['availability'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange::class)),
-                durations: $data['durations'] ?? null,
-                formFields: Hydrator::list($data['formFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField::class)),
-                legalConsentEnabled: $data['legalConsentEnabled'] ?? null,
-                meetingBufferTime: $data['meetingBufferTime'] ?? null,
-                ownerPrioritized: $data['ownerPrioritized'] ?? null,
-                startTimeIncrementMinutes: $data['startTimeIncrementMinutes'] ?? null,
-                weeksToAdvertise: $data['weeksToAdvertise'] ?? null,
                 customAvailabilityEndDate: $data['customAvailabilityEndDate'] ?? null,
                 customAvailabilityStartDate: $data['customAvailabilityStartDate'] ?? null,
                 displayInfo: Hydrator::model($data['displayInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkDisplayInfo::class),
+                durations: $data['durations'] ?? null,
+                formFields: Hydrator::list($data['formFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField::class)),
                 guestSettings: Hydrator::model($data['guestSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalGuestSettings::class),
                 language: $data['language'] ?? null,
+                legalConsentEnabled: $data['legalConsentEnabled'] ?? null,
                 legalConsentOptions: Hydrator::model($data['legalConsentOptions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLegalConsentOptions::class),
                 locale: $data['locale'] ?? null,
                 location: $data['location'] ?? null,
+                meetingBufferTime: $data['meetingBufferTime'] ?? null,
+                ownerPrioritized: $data['ownerPrioritized'] ?? null,
                 redirectUrl: $data['redirectUrl'] ?? null,
+                startTimeIncrementMinutes: $data['startTimeIncrementMinutes'] ?? null,
+                weeksToAdvertise: $data['weeksToAdvertise'] ?? null,
                 welcomeScreenInfo: Hydrator::model($data['welcomeScreenInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsWelcomeScreenInfo::class),
             );
         } catch (\TypeError $e) {
@@ -74,22 +76,22 @@ final class ExternalMeetingsLinkSettings implements Model
     {
         return Hydrator::withoutNulls([
             'availability' => $this->availability,
-            'durations' => $this->durations,
-            'formFields' => $this->formFields,
-            'legalConsentEnabled' => $this->legalConsentEnabled,
-            'meetingBufferTime' => $this->meetingBufferTime,
-            'ownerPrioritized' => $this->ownerPrioritized,
-            'startTimeIncrementMinutes' => $this->startTimeIncrementMinutes,
-            'weeksToAdvertise' => $this->weeksToAdvertise,
             'customAvailabilityEndDate' => $this->customAvailabilityEndDate,
             'customAvailabilityStartDate' => $this->customAvailabilityStartDate,
             'displayInfo' => $this->displayInfo,
+            'durations' => $this->durations,
+            'formFields' => $this->formFields,
             'guestSettings' => $this->guestSettings,
             'language' => $this->language,
+            'legalConsentEnabled' => $this->legalConsentEnabled,
             'legalConsentOptions' => $this->legalConsentOptions,
             'locale' => $this->locale,
             'location' => $this->location,
+            'meetingBufferTime' => $this->meetingBufferTime,
+            'ownerPrioritized' => $this->ownerPrioritized,
             'redirectUrl' => $this->redirectUrl,
+            'startTimeIncrementMinutes' => $this->startTimeIncrementMinutes,
+            'weeksToAdvertise' => $this->weeksToAdvertise,
             'welcomeScreenInfo' => $this->welcomeScreenInfo,
         ]);
     }

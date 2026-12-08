@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DisplayOption.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, name, type.
  */
 final class DisplayOption implements Model
 {
     /**
-     * @param 'DANGER'|'DEFAULT'|'INFO'|'SUCCESS'|'WARNING' $type
+     * @param 'DANGER'|'DEFAULT'|'INFO'|'SUCCESS'|'WARNING'|null $type
      */
     public function __construct(
-        public readonly string $label,
-        public readonly string $name,
-        public readonly string $type,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?string $type = null,
     ) {
     }
 

@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FilteringMetaData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: includeHelpdeskRoutableTeamsOnly, includeUnconfirmedUsers, listProcessingTypes, pipelineIds, teamIds.
  */
 final class FilteringMetaData implements Model
 {
     /**
-     * @param list<string> $listProcessingTypes
-     * @param list<string> $pipelineIds
-     * @param list<string> $teamIds
+     * @param list<string>|null $listProcessingTypes
+     * @param list<string>|null $pipelineIds
+     * @param list<string>|null $teamIds
      */
     public function __construct(
-        public readonly bool $includeHelpdeskRoutableTeamsOnly,
-        public readonly bool $includeUnconfirmedUsers,
-        public readonly array $listProcessingTypes,
-        public readonly array $pipelineIds,
-        public readonly array $teamIds,
+        public readonly ?bool $includeHelpdeskRoutableTeamsOnly = null,
+        public readonly ?bool $includeUnconfirmedUsers = null,
+        public readonly ?array $listProcessingTypes = null,
+        public readonly ?array $pipelineIds = null,
+        public readonly ?array $teamIds = null,
     ) {
     }
 

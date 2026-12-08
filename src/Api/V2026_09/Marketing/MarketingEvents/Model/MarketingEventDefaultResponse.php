@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MarketingEventDefaultResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: customProperties, eventName, eventOrganizer.
  */
 final class MarketingEventDefaultResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PropertyValue> $customProperties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PropertyValue>|null $customProperties
      */
     public function __construct(
-        public readonly array $customProperties,
-        public readonly string $eventName,
-        public readonly string $eventOrganizer,
+        public readonly ?array $customProperties = null,
         public readonly ?\DateTimeImmutable $endDateTime = null,
         public readonly ?bool $eventCancelled = null,
         public readonly ?bool $eventCompleted = null,
         public readonly ?string $eventDescription = null,
+        public readonly ?string $eventName = null,
+        public readonly ?string $eventOrganizer = null,
         public readonly ?string $eventType = null,
         public readonly ?string $eventUrl = null,
         public readonly ?string $objectId = null,
@@ -37,12 +39,12 @@ final class MarketingEventDefaultResponse implements Model
         try {
             return new self(
                 customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class)),
-                eventName: $data['eventName'] ?? null,
-                eventOrganizer: $data['eventOrganizer'] ?? null,
                 endDateTime: Hydrator::dateTime($data['endDateTime'] ?? null),
                 eventCancelled: $data['eventCancelled'] ?? null,
                 eventCompleted: $data['eventCompleted'] ?? null,
                 eventDescription: $data['eventDescription'] ?? null,
+                eventName: $data['eventName'] ?? null,
+                eventOrganizer: $data['eventOrganizer'] ?? null,
                 eventType: $data['eventType'] ?? null,
                 eventUrl: $data['eventUrl'] ?? null,
                 objectId: $data['objectId'] ?? null,
@@ -57,12 +59,12 @@ final class MarketingEventDefaultResponse implements Model
     {
         return Hydrator::withoutNulls([
             'customProperties' => $this->customProperties,
-            'eventName' => $this->eventName,
-            'eventOrganizer' => $this->eventOrganizer,
             'endDateTime' => $this->endDateTime,
             'eventCancelled' => $this->eventCancelled,
             'eventCompleted' => $this->eventCompleted,
             'eventDescription' => $this->eventDescription,
+            'eventName' => $this->eventName,
+            'eventOrganizer' => $this->eventOrganizer,
             'eventType' => $this->eventType,
             'eventUrl' => $this->eventUrl,
             'objectId' => $this->objectId,

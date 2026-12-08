@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MetricsCounters.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: influencedContacts, newContactsFirstTouch, newContactsLastTouch, sessions.
  */
 final class MetricsCounters implements Model
 {
     public function __construct(
-        public readonly int $influencedContacts,
-        public readonly int $newContactsFirstTouch,
-        public readonly int $newContactsLastTouch,
-        public readonly int $sessions,
+        public readonly ?int $influencedContacts = null,
+        public readonly ?int $newContactsFirstTouch = null,
+        public readonly ?int $newContactsLastTouch = null,
+        public readonly ?int $sessions = null,
     ) {
     }
 

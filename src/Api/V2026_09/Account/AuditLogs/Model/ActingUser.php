@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ActingUser.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: userId.
  */
 final class ActingUser implements Model
 {
     public function __construct(
-        public readonly int $userId,
         public readonly ?string $userEmail = null,
+        public readonly ?int $userId = null,
     ) {
     }
 
@@ -24,8 +26,8 @@ final class ActingUser implements Model
     {
         try {
             return new self(
-                userId: $data['userId'] ?? null,
                 userEmail: $data['userEmail'] ?? null,
+                userId: $data['userId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -35,8 +37,8 @@ final class ActingUser implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'userId' => $this->userId,
             'userEmail' => $this->userEmail,
+            'userId' => $this->userId,
         ]);
     }
 

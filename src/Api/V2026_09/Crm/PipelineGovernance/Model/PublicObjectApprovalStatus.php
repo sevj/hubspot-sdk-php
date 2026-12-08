@@ -11,22 +11,24 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectApprovalStatus.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: approvalStatus, createdAt, objectId, objectTypeId, pipelineId, pipelineStageId, updatedAt.
  */
 final class PublicObjectApprovalStatus implements Model
 {
     /**
-     * @param 'APPROVED'|'NO_APPROVAL_NEEDED'|'NOT_APPLICABLE'|'PENDING'|'REJECTED' $approvalStatus
+     * @param 'APPROVED'|'NO_APPROVAL_NEEDED'|'NOT_APPLICABLE'|'PENDING'|'REJECTED'|null $approvalStatus
      */
     public function __construct(
-        public readonly string $approvalStatus,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $objectId,
-        public readonly string $objectTypeId,
-        public readonly string $pipelineId,
-        public readonly string $pipelineStageId,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?string $approvalId = null,
+        public readonly ?string $approvalStatus = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $objectId = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $pipelineId = null,
+        public readonly ?string $pipelineStageId = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -34,15 +36,15 @@ final class PublicObjectApprovalStatus implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
+                approvalId: $data['approvalId'] ?? null,
                 approvalStatus: $data['approvalStatus'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
                 objectId: $data['objectId'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
                 pipelineId: $data['pipelineId'] ?? null,
                 pipelineStageId: $data['pipelineStageId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                approvalId: $data['approvalId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -52,15 +54,15 @@ final class PublicObjectApprovalStatus implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
+            'approvalId' => $this->approvalId,
             'approvalStatus' => $this->approvalStatus,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
             'objectId' => $this->objectId,
             'objectTypeId' => $this->objectTypeId,
             'pipelineId' => $this->pipelineId,
             'pipelineStageId' => $this->pipelineStageId,
             'updatedAt' => $this->updatedAt,
-            'approvalId' => $this->approvalId,
         ]);
     }
 

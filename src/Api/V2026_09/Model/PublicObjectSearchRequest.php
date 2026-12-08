@@ -16,16 +16,16 @@ final class PublicObjectSearchRequest implements Model
 {
     /**
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\FilterGroup> $filterGroups
-     * @param list<string> $properties
-     * @param list<string> $sorts
+     * @param list<string>|null $properties
+     * @param list<string>|null $sorts
      */
     public function __construct(
-        public readonly string $after,
         public readonly array $filterGroups,
-        public readonly int $limit,
-        public readonly array $properties,
-        public readonly array $sorts,
+        public readonly ?string $after = null,
+        public readonly ?int $limit = null,
+        public readonly ?array $properties = null,
         public readonly ?string $query = null,
+        public readonly ?array $sorts = null,
     ) {
     }
 
@@ -33,12 +33,12 @@ final class PublicObjectSearchRequest implements Model
     {
         try {
             return new self(
-                after: $data['after'] ?? null,
                 filterGroups: Hydrator::list($data['filterGroups'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\FilterGroup::class)),
+                after: $data['after'] ?? null,
                 limit: $data['limit'] ?? null,
                 properties: $data['properties'] ?? null,
-                sorts: $data['sorts'] ?? null,
                 query: $data['query'] ?? null,
+                sorts: $data['sorts'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,12 +48,12 @@ final class PublicObjectSearchRequest implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'after' => $this->after,
             'filterGroups' => $this->filterGroups,
+            'after' => $this->after,
             'limit' => $this->limit,
             'properties' => $this->properties,
-            'sorts' => $this->sorts,
             'query' => $this->query,
+            'sorts' => $this->sorts,
         ]);
     }
 

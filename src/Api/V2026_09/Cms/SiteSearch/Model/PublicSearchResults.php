@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSearchResults.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: limit, offset, page, results, total.
  */
 final class PublicSearchResults implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\ContentSearchResult> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\ContentSearchResult>|null $results
      */
     public function __construct(
-        public readonly int $limit,
-        public readonly int $offset,
-        public readonly int $page,
-        public readonly array $results,
-        public readonly int $total,
+        public readonly ?int $limit = null,
+        public readonly ?int $offset = null,
+        public readonly ?int $page = null,
+        public readonly ?array $results = null,
         public readonly ?string $searchTerm = null,
+        public readonly ?int $total = null,
     ) {
     }
 
@@ -35,8 +37,8 @@ final class PublicSearchResults implements Model
                 offset: $data['offset'] ?? null,
                 page: $data['page'] ?? null,
                 results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\ContentSearchResult::class)),
-                total: $data['total'] ?? null,
                 searchTerm: $data['searchTerm'] ?? null,
+                total: $data['total'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -50,8 +52,8 @@ final class PublicSearchResults implements Model
             'offset' => $this->offset,
             'page' => $this->page,
             'results' => $this->results,
-            'total' => $this->total,
             'searchTerm' => $this->searchTerm,
+            'total' => $this->total,
         ]);
     }
 

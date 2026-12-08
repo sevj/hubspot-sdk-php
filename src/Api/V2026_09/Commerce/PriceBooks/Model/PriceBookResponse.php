@@ -11,26 +11,28 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PriceBookResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: autoAssignmentEnabled, countOfIncludedProducts, customProperties, status, supportedCurrencies.
  */
 final class PriceBookResponse implements Model
 {
     /**
-     * @param array<string, string|null> $customProperties
-     * @param 'ACTIVE'|'INACTIVE' $status
-     * @param list<string> $supportedCurrencies
+     * @param array<string, string|null>|null $customProperties
+     * @param 'ACTIVE'|'INACTIVE'|null $status
+     * @param list<string>|null $supportedCurrencies
      */
     public function __construct(
-        public readonly bool $autoAssignmentEnabled,
-        public readonly int $countOfIncludedProducts,
-        public readonly array $customProperties,
         public readonly string $id,
-        public readonly string $status,
-        public readonly array $supportedCurrencies,
         public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?bool $autoAssignmentEnabled = null,
+        public readonly ?int $countOfIncludedProducts = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $customProperties = null,
         public readonly ?string $description = null,
         public readonly ?string $name = null,
+        public readonly ?string $status = null,
+        public readonly ?array $supportedCurrencies = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -39,17 +41,17 @@ final class PriceBookResponse implements Model
     {
         try {
             return new self(
-                autoAssignmentEnabled: $data['autoAssignmentEnabled'] ?? null,
-                countOfIncludedProducts: $data['countOfIncludedProducts'] ?? null,
-                customProperties: $data['customProperties'] ?? null,
                 id: $data['id'] ?? null,
-                status: $data['status'] ?? null,
-                supportedCurrencies: $data['supportedCurrencies'] ?? null,
                 archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
+                autoAssignmentEnabled: $data['autoAssignmentEnabled'] ?? null,
+                countOfIncludedProducts: $data['countOfIncludedProducts'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                customProperties: $data['customProperties'] ?? null,
                 description: $data['description'] ?? null,
                 name: $data['name'] ?? null,
+                status: $data['status'] ?? null,
+                supportedCurrencies: $data['supportedCurrencies'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -60,17 +62,17 @@ final class PriceBookResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'autoAssignmentEnabled' => $this->autoAssignmentEnabled,
-            'countOfIncludedProducts' => $this->countOfIncludedProducts,
-            'customProperties' => $this->customProperties,
             'id' => $this->id,
-            'status' => $this->status,
-            'supportedCurrencies' => $this->supportedCurrencies,
             'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
+            'autoAssignmentEnabled' => $this->autoAssignmentEnabled,
+            'countOfIncludedProducts' => $this->countOfIncludedProducts,
             'createdAt' => $this->createdAt,
+            'customProperties' => $this->customProperties,
             'description' => $this->description,
             'name' => $this->name,
+            'status' => $this->status,
+            'supportedCurrencies' => $this->supportedCurrencies,
             'updatedAt' => $this->updatedAt,
         ]);
     }

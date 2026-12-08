@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Option.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hidden, label, value.
  */
 final class Option implements Model
 {
     public function __construct(
-        public readonly bool $hidden,
-        public readonly string $label,
-        public readonly string $value,
         public readonly ?string $description = null,
         public readonly ?int $displayOrder = null,
+        public readonly ?bool $hidden = null,
+        public readonly ?string $label = null,
+        public readonly ?string $value = null,
     ) {
     }
 
@@ -27,11 +29,11 @@ final class Option implements Model
     {
         try {
             return new self(
+                description: $data['description'] ?? null,
+                displayOrder: $data['displayOrder'] ?? null,
                 hidden: $data['hidden'] ?? null,
                 label: $data['label'] ?? null,
                 value: $data['value'] ?? null,
-                description: $data['description'] ?? null,
-                displayOrder: $data['displayOrder'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,11 +43,11 @@ final class Option implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'description' => $this->description,
+            'displayOrder' => $this->displayOrder,
             'hidden' => $this->hidden,
             'label' => $this->label,
             'value' => $this->value,
-            'description' => $this->description,
-            'displayOrder' => $this->displayOrder,
         ]);
     }
 

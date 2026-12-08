@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PaymentLinkFormField.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isRequired, label, objectType, options, propertyName.
  */
 final class PaymentLinkFormField implements Model
 {
     /**
-     * @param 'COMPANY'|'CONTACT' $objectType
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FormFieldOption> $options
+     * @param 'COMPANY'|'CONTACT'|null $objectType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FormFieldOption>|null $options
      */
     public function __construct(
-        public readonly bool $isRequired,
-        public readonly string $label,
-        public readonly string $objectType,
-        public readonly array $options,
-        public readonly string $propertyName,
         public readonly ?string $description = null,
+        public readonly ?bool $isRequired = null,
+        public readonly ?string $label = null,
+        public readonly ?string $objectType = null,
+        public readonly ?array $options = null,
+        public readonly ?string $propertyName = null,
     ) {
     }
 
@@ -32,12 +34,12 @@ final class PaymentLinkFormField implements Model
     {
         try {
             return new self(
+                description: $data['description'] ?? null,
                 isRequired: $data['isRequired'] ?? null,
                 label: $data['label'] ?? null,
                 objectType: $data['objectType'] ?? null,
                 options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FormFieldOption::class)),
                 propertyName: $data['propertyName'] ?? null,
-                description: $data['description'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -47,12 +49,12 @@ final class PaymentLinkFormField implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'description' => $this->description,
             'isRequired' => $this->isRequired,
             'label' => $this->label,
             'objectType' => $this->objectType,
             'options' => $this->options,
             'propertyName' => $this->propertyName,
-            'description' => $this->description,
         ]);
     }
 

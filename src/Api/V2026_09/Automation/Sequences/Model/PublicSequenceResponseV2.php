@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceResponseV2.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, dependencies, name, steps, updatedAt, userId.
  */
 final class PublicSequenceResponseV2 implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyResponse> $dependencies
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepResponseV2> $steps
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyResponse>|null $dependencies
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepResponseV2>|null $steps
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly array $dependencies,
         public readonly string $id,
-        public readonly string $name,
-        public readonly array $steps,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly string $userId,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $dependencies = null,
         public readonly ?string $folderId = null,
+        public readonly ?string $name = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceSettingsResponse $settings = null,
+        public readonly ?array $steps = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?string $userId = null,
     ) {
     }
 
@@ -35,15 +37,15 @@ final class PublicSequenceResponseV2 implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 dependencies: Hydrator::list($data['dependencies'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyResponse::class)),
-                id: $data['id'] ?? null,
+                folderId: $data['folderId'] ?? null,
                 name: $data['name'] ?? null,
+                settings: Hydrator::model($data['settings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceSettingsResponse::class),
                 steps: Hydrator::list($data['steps'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepResponseV2::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 userId: $data['userId'] ?? null,
-                folderId: $data['folderId'] ?? null,
-                settings: Hydrator::model($data['settings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceSettingsResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -53,15 +55,15 @@ final class PublicSequenceResponseV2 implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'dependencies' => $this->dependencies,
-            'id' => $this->id,
+            'folderId' => $this->folderId,
             'name' => $this->name,
+            'settings' => $this->settings,
             'steps' => $this->steps,
             'updatedAt' => $this->updatedAt,
             'userId' => $this->userId,
-            'folderId' => $this->folderId,
-            'settings' => $this->settings,
         ]);
     }
 

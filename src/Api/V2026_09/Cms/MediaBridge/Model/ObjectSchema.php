@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectSchema.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allowsSensitiveProperties, archived, associations, fullyQualifiedName, labels, name, objectTypeId, properties, requiredProperties, searchableProperties, secondaryDisplayProperties.
  */
 final class ObjectSchema implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition> $associations
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property1> $properties
-     * @param list<string> $requiredProperties
-     * @param list<string> $searchableProperties
-     * @param list<string> $secondaryDisplayProperties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition>|null $associations
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property1>|null $properties
+     * @param list<string>|null $requiredProperties
+     * @param list<string>|null $searchableProperties
+     * @param list<string>|null $secondaryDisplayProperties
      */
     public function __construct(
-        public readonly bool $allowsSensitiveProperties,
-        public readonly bool $archived,
-        public readonly array $associations,
-        public readonly string $fullyQualifiedName,
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels $labels,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly array $properties,
-        public readonly array $requiredProperties,
-        public readonly array $searchableProperties,
-        public readonly array $secondaryDisplayProperties,
+        public readonly ?bool $allowsSensitiveProperties = null,
+        public readonly ?bool $archived = null,
+        public readonly ?array $associations = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?int $createdByUserId = null,
         public readonly ?string $description = null,
+        public readonly ?string $fullyQualifiedName = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels $labels = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
         public readonly ?string $primaryDisplayProperty = null,
+        public readonly ?array $properties = null,
+        public readonly ?array $requiredProperties = null,
+        public readonly ?array $searchableProperties = null,
+        public readonly ?array $secondaryDisplayProperties = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?int $updatedByUserId = null,
     ) {
@@ -47,22 +49,22 @@ final class ObjectSchema implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 allowsSensitiveProperties: $data['allowsSensitiveProperties'] ?? null,
                 archived: $data['archived'] ?? null,
                 associations: Hydrator::list($data['associations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition::class)),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                createdByUserId: $data['createdByUserId'] ?? null,
+                description: $data['description'] ?? null,
                 fullyQualifiedName: $data['fullyQualifiedName'] ?? null,
-                id: $data['id'] ?? null,
                 labels: Hydrator::model($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels::class),
                 name: $data['name'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
+                primaryDisplayProperty: $data['primaryDisplayProperty'] ?? null,
                 properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property1::class)),
                 requiredProperties: $data['requiredProperties'] ?? null,
                 searchableProperties: $data['searchableProperties'] ?? null,
                 secondaryDisplayProperties: $data['secondaryDisplayProperties'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                createdByUserId: $data['createdByUserId'] ?? null,
-                description: $data['description'] ?? null,
-                primaryDisplayProperty: $data['primaryDisplayProperty'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedByUserId: $data['updatedByUserId'] ?? null,
             );
@@ -74,22 +76,22 @@ final class ObjectSchema implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'allowsSensitiveProperties' => $this->allowsSensitiveProperties,
             'archived' => $this->archived,
             'associations' => $this->associations,
+            'createdAt' => $this->createdAt,
+            'createdByUserId' => $this->createdByUserId,
+            'description' => $this->description,
             'fullyQualifiedName' => $this->fullyQualifiedName,
-            'id' => $this->id,
             'labels' => $this->labels,
             'name' => $this->name,
             'objectTypeId' => $this->objectTypeId,
+            'primaryDisplayProperty' => $this->primaryDisplayProperty,
             'properties' => $this->properties,
             'requiredProperties' => $this->requiredProperties,
             'searchableProperties' => $this->searchableProperties,
             'secondaryDisplayProperties' => $this->secondaryDisplayProperties,
-            'createdAt' => $this->createdAt,
-            'createdByUserId' => $this->createdByUserId,
-            'description' => $this->description,
-            'primaryDisplayProperty' => $this->primaryDisplayProperty,
             'updatedAt' => $this->updatedAt,
             'updatedByUserId' => $this->updatedByUserId,
         ]);

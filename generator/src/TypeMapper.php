@@ -46,6 +46,33 @@ final class TypeMapper
         };
     }
 
+    /**
+     * Generated models referenced anywhere in $schema (through arrays, maps and non-model aliases).
+     *
+     * @param array<string, mixed> $schema
+     * @return list<string> fqcns
+     */
+    public function referencedModels(array $schema, SpecFile $spec, array $seen = []): array
+    {
+        $found = [];
+        array_walk_recursive($schema, function ($value, $key) use (&$found, $spec, $seen): void {
+            if ($key !== '$ref' || !is_string($value)) {
+                return;
+            }
+            $target = $spec->schema(SchemaRegistry::refName($value));
+            if ($target === null || in_array($value, $seen, true)) {
+                return;
+            }
+            if (self::isModelSchema($target)) {
+                $found[] = $this->registry->fqcn($spec, $value);
+            } else {
+                array_push($found, ...$this->referencedModels($target, $spec, [...$seen, $value]));
+            }
+        });
+
+        return array_values(array_unique($found));
+    }
+
     /** True when the schema becomes a generated class (an object with declared properties). */
     public static function isModelSchema(array $schema): bool
     {

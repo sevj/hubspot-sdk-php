@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListSizeDataPoint.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: size, timestamp.
  */
 final class ListSizeDataPoint implements Model
 {
     public function __construct(
-        public readonly int $size,
-        public readonly \DateTimeImmutable $timestamp,
+        public readonly ?int $size = null,
+        public readonly ?\DateTimeImmutable $timestamp = null,
     ) {
     }
 

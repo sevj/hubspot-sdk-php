@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicImportMetadata.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: counters, fileIds, objectLists.
  */
 final class PublicImportMetadata implements Model
 {
     /**
-     * @param array<string, int|null> $counters
-     * @param list<string> $fileIds
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicObjectListRecord> $objectLists
+     * @param array<string, int|null>|null $counters
+     * @param list<string>|null $fileIds
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicObjectListRecord>|null $objectLists
      */
     public function __construct(
-        public readonly array $counters,
-        public readonly array $fileIds,
-        public readonly array $objectLists,
+        public readonly ?array $counters = null,
+        public readonly ?array $fileIds = null,
+        public readonly ?array $objectLists = null,
     ) {
     }
 

@@ -11,25 +11,27 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCrmObjectTag.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: color, createdAt, displayOrder, filterBranch, filterPipelineIds, name, objectTypeId, updatedAt.
  */
 final class PublicCrmObjectTag implements Model
 {
     /**
-     * @param list<string> $filterPipelineIds
+     * @param list<string>|null $filterPipelineIds
      */
     public function __construct(
-        public readonly string $color,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $displayOrder,
-        public readonly mixed $filterBranch,
-        public readonly array $filterPipelineIds,
         public readonly string $id,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?string $color = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?int $createdBy = null,
         public readonly ?string $description = null,
+        public readonly ?int $displayOrder = null,
+        public readonly mixed $filterBranch = null,
+        public readonly ?array $filterPipelineIds = null,
         public readonly ?int $lastModifiedBy = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -37,18 +39,18 @@ final class PublicCrmObjectTag implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 color: $data['color'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                createdBy: $data['createdBy'] ?? null,
+                description: $data['description'] ?? null,
                 displayOrder: $data['displayOrder'] ?? null,
                 filterBranch: $data['filterBranch'] ?? null,
                 filterPipelineIds: $data['filterPipelineIds'] ?? null,
-                id: $data['id'] ?? null,
+                lastModifiedBy: $data['lastModifiedBy'] ?? null,
                 name: $data['name'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                createdBy: $data['createdBy'] ?? null,
-                description: $data['description'] ?? null,
-                lastModifiedBy: $data['lastModifiedBy'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -58,18 +60,18 @@ final class PublicCrmObjectTag implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'color' => $this->color,
             'createdAt' => $this->createdAt,
+            'createdBy' => $this->createdBy,
+            'description' => $this->description,
             'displayOrder' => $this->displayOrder,
             'filterBranch' => $this->filterBranch,
             'filterPipelineIds' => $this->filterPipelineIds,
-            'id' => $this->id,
+            'lastModifiedBy' => $this->lastModifiedBy,
             'name' => $this->name,
             'objectTypeId' => $this->objectTypeId,
             'updatedAt' => $this->updatedAt,
-            'createdBy' => $this->createdBy,
-            'description' => $this->description,
-            'lastModifiedBy' => $this->lastModifiedBy,
         ]);
     }
 

@@ -11,35 +11,37 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyValue.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: dataSensitivity, isEncrypted, isLargeValue, maskedSubstrings, name, persistenceTimestamp, requestId, selectedByUser, selectedByUserTimestamp, source, sourceId, sourceLabel, sourceMetadata, sourceUpstreamDeployable, sourceVid, timestamp, unit, updatedByUserId, useTimestampAsPersistenceTimestamp, value.
  */
 final class PropertyValue implements Model
 {
     /**
-     * @param 'high'|'none'|'standard' $dataSensitivity
-     * @param 'ACADEMY'|'ACCEPTANCE_TEST'|'ACTIVITY_AUTO_ASSOCIATE'|'ACTIVITY_LOG_REVERT'|'ADS'|'AI_GROUP'|'ANALYTICS'|'API'|'APPROVALS'|'ASSISTS'|'ASSOCIATIONS'|'AUTO_ASSOCIATE_BY_DOMAIN'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM'|'AVATARS_SERVICE'|'BATCH_UPDATE'|'BCC_TO_CRM'|'BEHAVIORAL_EVENTS'|'BET_ASSIGNMENT'|'BET_CRM_CONNECTOR'|'BIDEN'|'BILLING'|'BOT'|'BREEZE_AGENT'|'CALCULATED'|'CENTRAL_EXCHANGE_RATES'|'CHATSPOT'|'CLONE_OBJECTS'|'COMMUNICATOR'|'COMPANIES'|'COMPANY_FAMILIES'|'COMPANY_INSIGHTS'|'CONNECTED_ACCOUNT'|'CONTACTS'|'CONTACTS_WEB'|'CONTENT_MEMBERSHIP'|'CONVERSATIONAL_ENRICHMENT'|'CONVERSATIONS'|'CRM_PROCESSES_PLATFORM'|'CRM_UI'|'CRM_UI_BULK_ACTION'|'CUSTOMER_AGENT'|'CUSTOMER_PORTAL'|'DATA_ENRICHMENT'|'DATA_QUALITY'|'DATASET'|'DEALS'|'DEFAULT'|'DELETE_OBJECTS'|'DI_WRITE_TO_CRM'|'EMAIL'|'EMAIL_INBOX_IMPORT'|'EMAIL_INTEGRATION'|'ENGAGEMENTS'|'EXTENSION'|'FILE_MANAGER'|'FLYWHEEL_PRODUCT_DATA_SYNC'|'FORECASTING'|'FORM'|'FORWARD_TO_CRM'|'GMAIL_INTEGRATION'|'GOALS'|'HEISENBERG'|'HELP_DESK'|'HELP_DESK_AI'|'IMPORT'|'INTEGRATION'|'INTEGRATIONS_PLATFORM'|'INTEGRATIONS_SYNC'|'INTENT'|'INTERNAL_PROCESSING'|'LEADIN'|'LEGAL_BASIS_REMEDIATION'|'MARKET_SOURCING'|'MARKETPLACE'|'MARKETS'|'MEETINGS'|'MERGE_COMPANIES'|'MERGE_CONTACTS'|'MERGE_OBJECTS'|'MERGE_REVERT_OBJECTS'|'MICROAPPS'|'MIGRATION'|'MOBILE_ANDROID'|'MOBILE_IOS'|'PAYMENTS'|'PIPELINE_SETTINGS'|'PLAYBOOKS'|'PORTAL_OBJECT_SYNC'|'PORTAL_USER_ASSOCIATOR'|'PRESENTATIONS'|'PRIMARY_AUTOMATION'|'PROPERTY_DEFAULT_VALUE'|'PROPERTY_RESTORE'|'PROPERTY_SETTINGS'|'PROSPECTING_AGENT'|'QUOTAS'|'QUOTES'|'RECYCLING_BIN'|'RESTORE_OBJECTS'|'REVENUE_PLATFORM'|'SALES'|'SALES_MESSAGES'|'SALESFORCE'|'SEQUENCES'|'SETTINGS'|'SIDEKICK'|'SIGNALS'|'SLACK_INTEGRATION'|'SMART_DATA_CAPTURE'|'SOCIAL'|'SUCCESS'|'TALLY'|'TASK'|'UNKNOWN'|'WAL_INCREMENTAL'|'WORK_UI'|'WORKFLOW_CONTACT_DELETE_ACTION'|'WORKFLOWS' $source
-     * @param list<int> $sourceVid
+     * @param 'high'|'none'|'standard'|null $dataSensitivity
+     * @param 'ACADEMY'|'ACCEPTANCE_TEST'|'ACTIVITY_AUTO_ASSOCIATE'|'ACTIVITY_LOG_REVERT'|'ADS'|'AI_GROUP'|'ANALYTICS'|'API'|'APPROVALS'|'ASSISTS'|'ASSOCIATIONS'|'AUTO_ASSOCIATE_BY_DOMAIN'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM'|'AVATARS_SERVICE'|'BATCH_UPDATE'|'BCC_TO_CRM'|'BEHAVIORAL_EVENTS'|'BET_ASSIGNMENT'|'BET_CRM_CONNECTOR'|'BIDEN'|'BILLING'|'BOT'|'BREEZE_AGENT'|'CALCULATED'|'CENTRAL_EXCHANGE_RATES'|'CHATSPOT'|'CLONE_OBJECTS'|'COMMUNICATOR'|'COMPANIES'|'COMPANY_FAMILIES'|'COMPANY_INSIGHTS'|'CONNECTED_ACCOUNT'|'CONTACTS'|'CONTACTS_WEB'|'CONTENT_MEMBERSHIP'|'CONVERSATIONAL_ENRICHMENT'|'CONVERSATIONS'|'CRM_PROCESSES_PLATFORM'|'CRM_UI'|'CRM_UI_BULK_ACTION'|'CUSTOMER_AGENT'|'CUSTOMER_PORTAL'|'DATA_ENRICHMENT'|'DATA_QUALITY'|'DATASET'|'DEALS'|'DEFAULT'|'DELETE_OBJECTS'|'DI_WRITE_TO_CRM'|'EMAIL'|'EMAIL_INBOX_IMPORT'|'EMAIL_INTEGRATION'|'ENGAGEMENTS'|'EXTENSION'|'FILE_MANAGER'|'FLYWHEEL_PRODUCT_DATA_SYNC'|'FORECASTING'|'FORM'|'FORWARD_TO_CRM'|'GMAIL_INTEGRATION'|'GOALS'|'HEISENBERG'|'HELP_DESK'|'HELP_DESK_AI'|'IMPORT'|'INTEGRATION'|'INTEGRATIONS_PLATFORM'|'INTEGRATIONS_SYNC'|'INTENT'|'INTERNAL_PROCESSING'|'LEADIN'|'LEGAL_BASIS_REMEDIATION'|'MARKET_SOURCING'|'MARKETPLACE'|'MARKETS'|'MEETINGS'|'MERGE_COMPANIES'|'MERGE_CONTACTS'|'MERGE_OBJECTS'|'MERGE_REVERT_OBJECTS'|'MICROAPPS'|'MIGRATION'|'MOBILE_ANDROID'|'MOBILE_IOS'|'PAYMENTS'|'PIPELINE_SETTINGS'|'PLAYBOOKS'|'PORTAL_OBJECT_SYNC'|'PORTAL_USER_ASSOCIATOR'|'PRESENTATIONS'|'PRIMARY_AUTOMATION'|'PROPERTY_DEFAULT_VALUE'|'PROPERTY_RESTORE'|'PROPERTY_SETTINGS'|'PROSPECTING_AGENT'|'QUOTAS'|'QUOTES'|'RECYCLING_BIN'|'RESTORE_OBJECTS'|'REVENUE_PLATFORM'|'SALES'|'SALES_MESSAGES'|'SALESFORCE'|'SEQUENCES'|'SETTINGS'|'SIDEKICK'|'SIGNALS'|'SLACK_INTEGRATION'|'SMART_DATA_CAPTURE'|'SOCIAL'|'SUCCESS'|'TALLY'|'TASK'|'UNKNOWN'|'WAL_INCREMENTAL'|'WORK_UI'|'WORKFLOW_CONTACT_DELETE_ACTION'|'WORKFLOWS'|null $source
+     * @param list<int>|null $sourceVid
      */
     public function __construct(
-        public readonly string $dataSensitivity,
-        public readonly bool $isEncrypted,
-        public readonly bool $isLargeValue,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstrings $maskedSubstrings,
-        public readonly string $name,
-        public readonly int $persistenceTimestamp,
-        public readonly string $requestId,
-        public readonly bool $selectedByUser,
-        public readonly int $selectedByUserTimestamp,
-        public readonly string $source,
-        public readonly string $sourceId,
-        public readonly string $sourceLabel,
-        public readonly string $sourceMetadata,
-        public readonly string $sourceUpstreamDeployable,
-        public readonly array $sourceVid,
-        public readonly int $timestamp,
-        public readonly string $unit,
-        public readonly int $updatedByUserId,
-        public readonly bool $useTimestampAsPersistenceTimestamp,
-        public readonly string $value,
+        public readonly ?string $dataSensitivity = null,
+        public readonly ?bool $isEncrypted = null,
+        public readonly ?bool $isLargeValue = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstrings $maskedSubstrings = null,
+        public readonly ?string $name = null,
+        public readonly ?int $persistenceTimestamp = null,
+        public readonly ?string $requestId = null,
+        public readonly ?bool $selectedByUser = null,
+        public readonly ?int $selectedByUserTimestamp = null,
+        public readonly ?string $source = null,
+        public readonly ?string $sourceId = null,
+        public readonly ?string $sourceLabel = null,
+        public readonly ?string $sourceMetadata = null,
+        public readonly ?string $sourceUpstreamDeployable = null,
+        public readonly ?array $sourceVid = null,
+        public readonly ?int $timestamp = null,
+        public readonly ?string $unit = null,
+        public readonly ?int $updatedByUserId = null,
+        public readonly ?bool $useTimestampAsPersistenceTimestamp = null,
+        public readonly ?string $value = null,
     ) {
     }
 

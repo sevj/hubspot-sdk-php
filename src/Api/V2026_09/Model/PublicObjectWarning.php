@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicObjectWarning.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, context, message.
  */
 final class PublicObjectWarning implements Model
 {
     /**
-     * @param array<string, string|null> $context
+     * @param array<string, string|null>|null $context
      */
     public function __construct(
-        public readonly string $category,
-        public readonly array $context,
-        public readonly string $message,
+        public readonly ?string $category = null,
+        public readonly ?array $context = null,
+        public readonly ?string $message = null,
     ) {
     }
 

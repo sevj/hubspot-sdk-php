@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CrmObjectSnapshotResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectId, objectTypeId, portalId, snapshotStatusId.
  */
 final class CrmObjectSnapshotResponse implements Model
 {
     public function __construct(
-        public readonly int $objectId,
-        public readonly string $objectTypeId,
-        public readonly int $portalId,
-        public readonly string $snapshotStatusId,
+        public readonly ?int $objectId = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?int $portalId = null,
+        public readonly ?string $snapshotStatusId = null,
     ) {
     }
 

@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RecordListMembership.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: firstAddedTimestamp, lastAddedTimestamp, listId, listVersion.
  */
 final class RecordListMembership implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $firstAddedTimestamp,
-        public readonly \DateTimeImmutable $lastAddedTimestamp,
-        public readonly string $listId,
-        public readonly int $listVersion,
+        public readonly ?\DateTimeImmutable $firstAddedTimestamp = null,
         public readonly ?bool $isPublicList = null,
+        public readonly ?\DateTimeImmutable $lastAddedTimestamp = null,
+        public readonly ?string $listId = null,
+        public readonly ?int $listVersion = null,
     ) {
     }
 
@@ -28,10 +30,10 @@ final class RecordListMembership implements Model
         try {
             return new self(
                 firstAddedTimestamp: Hydrator::dateTime($data['firstAddedTimestamp'] ?? null),
+                isPublicList: $data['isPublicList'] ?? null,
                 lastAddedTimestamp: Hydrator::dateTime($data['lastAddedTimestamp'] ?? null),
                 listId: $data['listId'] ?? null,
                 listVersion: $data['listVersion'] ?? null,
-                isPublicList: $data['isPublicList'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -42,10 +44,10 @@ final class RecordListMembership implements Model
     {
         return Hydrator::withoutNulls([
             'firstAddedTimestamp' => $this->firstAddedTimestamp,
+            'isPublicList' => $this->isPublicList,
             'lastAddedTimestamp' => $this->lastAddedTimestamp,
             'listId' => $this->listId,
             'listVersion' => $this->listVersion,
-            'isPublicList' => $this->isPublicList,
         ]);
     }
 

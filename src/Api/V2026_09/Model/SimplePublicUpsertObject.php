@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SimplePublicUpsertObject.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, new, properties, updatedAt.
  */
 final class SimplePublicUpsertObject implements Model
 {
     /**
-     * @param array<string, string|null> $properties
+     * @param array<string, string|null>|null $properties
      * @param array<string, list<\Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp>|null>|null $propertiesWithHistory
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning>|null $warnings
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly bool $new,
-        public readonly array $properties,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?bool $new = null,
         public readonly ?string $objectWriteTraceId = null,
+        public readonly ?array $properties = null,
         public readonly ?array $propertiesWithHistory = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?string $url = null,
         public readonly ?array $warnings = null,
     ) {
@@ -38,15 +40,15 @@ final class SimplePublicUpsertObject implements Model
     {
         try {
             return new self(
-                archived: $data['archived'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
-                new: $data['new'] ?? null,
-                properties: $data['properties'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
+                archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                new: $data['new'] ?? null,
                 objectWriteTraceId: $data['objectWriteTraceId'] ?? null,
+                properties: $data['properties'] ?? null,
                 propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::list($v, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class))),
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 url: $data['url'] ?? null,
                 warnings: Hydrator::list($data['warnings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning::class)),
             );
@@ -58,15 +60,15 @@ final class SimplePublicUpsertObject implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'archived' => $this->archived,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
-            'new' => $this->new,
-            'properties' => $this->properties,
-            'updatedAt' => $this->updatedAt,
+            'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
+            'createdAt' => $this->createdAt,
+            'new' => $this->new,
             'objectWriteTraceId' => $this->objectWriteTraceId,
+            'properties' => $this->properties,
             'propertiesWithHistory' => $this->propertiesWithHistory,
+            'updatedAt' => $this->updatedAt,
             'url' => $this->url,
             'warnings' => $this->warnings,
         ]);

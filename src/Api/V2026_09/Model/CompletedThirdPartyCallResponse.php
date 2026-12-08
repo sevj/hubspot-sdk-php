@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CompletedThirdPartyCallResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: callerIdMatches.
  */
 final class CompletedThirdPartyCallResponse implements Model
 {
     /**
-     * @param list<mixed> $callerIdMatches
+     * @param list<mixed>|null $callerIdMatches
      */
     public function __construct(
-        public readonly array $callerIdMatches,
+        public readonly ?array $callerIdMatches = null,
     ) {
     }
 

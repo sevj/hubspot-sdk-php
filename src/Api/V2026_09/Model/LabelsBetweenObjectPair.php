@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema LabelsBetweenObjectPair.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: fromObjectId, fromObjectTypeId, labels, toObjectId, toObjectTypeId.
  */
 final class LabelsBetweenObjectPair implements Model
 {
     /**
-     * @param list<string> $labels
+     * @param list<string>|null $labels
      */
     public function __construct(
-        public readonly string $fromObjectId,
-        public readonly string $fromObjectTypeId,
-        public readonly array $labels,
-        public readonly string $toObjectId,
-        public readonly string $toObjectTypeId,
+        public readonly ?string $fromObjectId = null,
+        public readonly ?string $fromObjectTypeId = null,
+        public readonly ?array $labels = null,
+        public readonly ?string $toObjectId = null,
+        public readonly ?string $toObjectTypeId = null,
     ) {
     }
 

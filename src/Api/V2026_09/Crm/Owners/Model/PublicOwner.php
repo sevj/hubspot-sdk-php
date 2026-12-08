@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicOwner.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, type, updatedAt.
  */
 final class PublicOwner implements Model
 {
     /**
-     * @param 'PERSON'|'QUEUE' $type
      * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicTeam>|null $teams
+     * @param 'PERSON'|'QUEUE'|null $type
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $type,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?bool $archived = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $email = null,
         public readonly ?string $firstName = null,
         public readonly ?string $lastName = null,
         public readonly ?array $teams = null,
+        public readonly ?string $type = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?int $userId = null,
         public readonly ?int $userIdIncludingInactive = null,
     ) {
@@ -37,15 +39,15 @@ final class PublicOwner implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
-                type: $data['type'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 email: $data['email'] ?? null,
                 firstName: $data['firstName'] ?? null,
                 lastName: $data['lastName'] ?? null,
                 teams: Hydrator::list($data['teams'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicTeam::class)),
+                type: $data['type'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 userId: $data['userId'] ?? null,
                 userIdIncludingInactive: $data['userIdIncludingInactive'] ?? null,
             );
@@ -57,15 +59,15 @@ final class PublicOwner implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'archived' => $this->archived,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
-            'type' => $this->type,
-            'updatedAt' => $this->updatedAt,
             'email' => $this->email,
             'firstName' => $this->firstName,
             'lastName' => $this->lastName,
             'teams' => $this->teams,
+            'type' => $this->type,
+            'updatedAt' => $this->updatedAt,
             'userId' => $this->userId,
             'userIdIncludingInactive' => $this->userIdIncludingInactive,
         ]);

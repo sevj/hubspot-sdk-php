@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicClient.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: clientType.
  */
 final class PublicClient implements Model
 {
     /**
-     * @param 'HUBSPOT'|'INTEGRATION'|'SYSTEM'|'UNKNOWN' $clientType
+     * @param 'HUBSPOT'|'INTEGRATION'|'SYSTEM'|'UNKNOWN'|null $clientType
      */
     public function __construct(
-        public readonly string $clientType,
+        public readonly ?string $clientType = null,
         public readonly ?int $integrationAppId = null,
     ) {
     }

@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BatchResponseMarketingEventPublicDefaultResponseV2.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: completedAt, results, startedAt, status.
  */
 final class BatchResponseMarketingEventPublicDefaultResponseV2 implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponseV2> $results
-     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING' $status
      * @param array<string, string|null>|null $links
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponseV2>|null $results
+     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING'|null $status
      */
     public function __construct(
-        public readonly \DateTimeImmutable $completedAt,
-        public readonly array $results,
-        public readonly \DateTimeImmutable $startedAt,
-        public readonly string $status,
+        public readonly ?\DateTimeImmutable $completedAt = null,
         public readonly ?array $links = null,
         public readonly ?\DateTimeImmutable $requestedAt = null,
+        public readonly ?array $results = null,
+        public readonly ?\DateTimeImmutable $startedAt = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -34,11 +36,11 @@ final class BatchResponseMarketingEventPublicDefaultResponseV2 implements Model
         try {
             return new self(
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
+                links: $data['links'] ?? null,
+                requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
                 results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponseV2::class)),
                 startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
                 status: $data['status'] ?? null,
-                links: $data['links'] ?? null,
-                requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -49,11 +51,11 @@ final class BatchResponseMarketingEventPublicDefaultResponseV2 implements Model
     {
         return Hydrator::withoutNulls([
             'completedAt' => $this->completedAt,
+            'links' => $this->links,
+            'requestedAt' => $this->requestedAt,
             'results' => $this->results,
             'startedAt' => $this->startedAt,
             'status' => $this->status,
-            'links' => $this->links,
-            'requestedAt' => $this->requestedAt,
         ]);
     }
 

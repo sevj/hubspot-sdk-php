@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RowMetaData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: cssClass, styles.
  */
 final class RowMetaData implements Model
 {
     public function __construct(
-        public readonly string $cssClass,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Styles $styles,
+        public readonly ?string $cssClass = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Styles $styles = null,
     ) {
     }
 

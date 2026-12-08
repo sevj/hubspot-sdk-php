@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FieldLevelPermission.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: accessLevel.
  */
 final class FieldLevelPermission implements Model
 {
     public function __construct(
-        public readonly string $accessLevel,
+        public readonly ?string $accessLevel = null,
     ) {
     }
 

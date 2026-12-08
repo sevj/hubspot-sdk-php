@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BulkIntegratorObjectCreationResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdObjects.
  */
 final class BulkIntegratorObjectCreationResponse implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse|null> $createdObjects
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse|null>|null $createdObjects
      */
     public function __construct(
-        public readonly array $createdObjects,
+        public readonly ?array $createdObjects = null,
     ) {
     }
 

@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectToken.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: value.
  */
 final class ObjectToken implements Model
 {
@@ -18,10 +20,10 @@ final class ObjectToken implements Model
      * @param 'BOOLEAN'|'CURRENCY'|'DATE'|'DATETIME'|'EMAIL'|'LINK'|'NUMERIC'|'STATUS'|'STRING'|null $dataType
      */
     public function __construct(
-        public readonly string $value,
         public readonly ?string $dataType = null,
         public readonly ?string $label = null,
         public readonly ?string $name = null,
+        public readonly ?string $value = null,
     ) {
     }
 
@@ -29,10 +31,10 @@ final class ObjectToken implements Model
     {
         try {
             return new self(
-                value: $data['value'] ?? null,
                 dataType: $data['dataType'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
+                value: $data['value'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -42,10 +44,10 @@ final class ObjectToken implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'value' => $this->value,
             'dataType' => $this->dataType,
             'label' => $this->label,
             'name' => $this->name,
+            'value' => $this->value,
         ]);
     }
 

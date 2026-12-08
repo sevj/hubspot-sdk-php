@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicListConversionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: listId.
  */
 final class PublicListConversionResponse implements Model
 {
     public function __construct(
-        public readonly string $listId,
         public readonly ?\DateTimeImmutable $convertedAt = null,
+        public readonly ?string $listId = null,
         public readonly mixed $requestedConversionTime = null,
     ) {
     }
@@ -25,8 +27,8 @@ final class PublicListConversionResponse implements Model
     {
         try {
             return new self(
-                listId: $data['listId'] ?? null,
                 convertedAt: Hydrator::dateTime($data['convertedAt'] ?? null),
+                listId: $data['listId'] ?? null,
                 requestedConversionTime: $data['requestedConversionTime'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -37,8 +39,8 @@ final class PublicListConversionResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'listId' => $this->listId,
             'convertedAt' => $this->convertedAt,
+            'listId' => $this->listId,
             'requestedConversionTime' => $this->requestedConversionTime,
         ]);
     }

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Padding.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: bottom, left, right, top.
  */
 final class Padding implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Size $bottom,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Size $left,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Size $right,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Size $top,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Size $bottom = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Size $left = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Size $right = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Size $top = null,
     ) {
     }
 

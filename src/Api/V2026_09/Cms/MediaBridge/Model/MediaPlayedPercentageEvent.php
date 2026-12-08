@@ -11,31 +11,33 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MediaPlayedPercentageEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: contactId, mediaBridgeId, mediaBridgeObjectCoordinates, mediaBridgeObjectTypeId, mediaName, mediaType, occurredTimestamp, playedPercent, portalId, providerId, sessionId.
  */
 final class MediaPlayedPercentageEvent implements Model
 {
     /**
-     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO' $mediaType
      * @param 'EMAIL'|'EXTERNAL_PAGE'|null $externalPlayContext
+     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO'|null $mediaType
      */
     public function __construct(
-        public readonly int $contactId,
-        public readonly int $mediaBridgeId,
-        public readonly string $mediaBridgeObjectCoordinates,
-        public readonly string $mediaBridgeObjectTypeId,
-        public readonly string $mediaName,
-        public readonly string $mediaType,
-        public readonly int $occurredTimestamp,
-        public readonly int $playedPercent,
-        public readonly int $portalId,
-        public readonly int $providerId,
-        public readonly string $sessionId,
+        public readonly ?int $contactId = null,
         public readonly ?string $externalPlayContext = null,
+        public readonly ?int $mediaBridgeId = null,
+        public readonly ?string $mediaBridgeObjectCoordinates = null,
+        public readonly ?string $mediaBridgeObjectTypeId = null,
+        public readonly ?string $mediaName = null,
+        public readonly ?string $mediaType = null,
         public readonly ?string $mediaUrl = null,
+        public readonly ?int $occurredTimestamp = null,
         public readonly ?int $pageId = null,
         public readonly ?string $pageName = null,
         public readonly ?string $pageObjectCoordinates = null,
         public readonly ?string $pageUrl = null,
+        public readonly ?int $playedPercent = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $providerId = null,
+        public readonly ?string $sessionId = null,
     ) {
     }
 
@@ -44,22 +46,22 @@ final class MediaPlayedPercentageEvent implements Model
         try {
             return new self(
                 contactId: $data['contactId'] ?? null,
+                externalPlayContext: $data['externalPlayContext'] ?? null,
                 mediaBridgeId: $data['mediaBridgeId'] ?? null,
                 mediaBridgeObjectCoordinates: $data['mediaBridgeObjectCoordinates'] ?? null,
                 mediaBridgeObjectTypeId: $data['mediaBridgeObjectTypeId'] ?? null,
                 mediaName: $data['mediaName'] ?? null,
                 mediaType: $data['mediaType'] ?? null,
-                occurredTimestamp: $data['occurredTimestamp'] ?? null,
-                playedPercent: $data['playedPercent'] ?? null,
-                portalId: $data['portalId'] ?? null,
-                providerId: $data['providerId'] ?? null,
-                sessionId: $data['sessionId'] ?? null,
-                externalPlayContext: $data['externalPlayContext'] ?? null,
                 mediaUrl: $data['mediaUrl'] ?? null,
+                occurredTimestamp: $data['occurredTimestamp'] ?? null,
                 pageId: $data['pageId'] ?? null,
                 pageName: $data['pageName'] ?? null,
                 pageObjectCoordinates: $data['pageObjectCoordinates'] ?? null,
                 pageUrl: $data['pageUrl'] ?? null,
+                playedPercent: $data['playedPercent'] ?? null,
+                portalId: $data['portalId'] ?? null,
+                providerId: $data['providerId'] ?? null,
+                sessionId: $data['sessionId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -70,22 +72,22 @@ final class MediaPlayedPercentageEvent implements Model
     {
         return Hydrator::withoutNulls([
             'contactId' => $this->contactId,
+            'externalPlayContext' => $this->externalPlayContext,
             'mediaBridgeId' => $this->mediaBridgeId,
             'mediaBridgeObjectCoordinates' => $this->mediaBridgeObjectCoordinates,
             'mediaBridgeObjectTypeId' => $this->mediaBridgeObjectTypeId,
             'mediaName' => $this->mediaName,
             'mediaType' => $this->mediaType,
-            'occurredTimestamp' => $this->occurredTimestamp,
-            'playedPercent' => $this->playedPercent,
-            'portalId' => $this->portalId,
-            'providerId' => $this->providerId,
-            'sessionId' => $this->sessionId,
-            'externalPlayContext' => $this->externalPlayContext,
             'mediaUrl' => $this->mediaUrl,
+            'occurredTimestamp' => $this->occurredTimestamp,
             'pageId' => $this->pageId,
             'pageName' => $this->pageName,
             'pageObjectCoordinates' => $this->pageObjectCoordinates,
             'pageUrl' => $this->pageUrl,
+            'playedPercent' => $this->playedPercent,
+            'portalId' => $this->portalId,
+            'providerId' => $this->providerId,
+            'sessionId' => $this->sessionId,
         ]);
     }
 

@@ -11,26 +11,28 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ForecastTypeSettingPublicResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: amountOrDatePropertyRestrictedForUser, amountProperty, createdAt, createdAtTimestamp, createdBy, dateProperty, defaultType, forecastName, forecastTypeId, objectTypeId, updatedAt, updatedBy, updatedTimestamp.
  */
 final class ForecastTypeSettingPublicResponse implements Model
 {
     public function __construct(
-        public readonly bool $amountOrDatePropertyRestrictedForUser,
-        public readonly string $amountProperty,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $createdAtTimestamp,
-        public readonly int $createdBy,
-        public readonly string $dateProperty,
-        public readonly bool $defaultType,
-        public readonly string $forecastName,
-        public readonly int $forecastTypeId,
-        public readonly string $id,
-        public readonly string $objectTypeId,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly int $updatedBy,
-        public readonly int $updatedTimestamp,
         public readonly ?string $amountInHomeCurrencyProperty = null,
+        public readonly ?bool $amountOrDatePropertyRestrictedForUser = null,
+        public readonly ?string $amountProperty = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?int $createdAtTimestamp = null,
+        public readonly ?int $createdBy = null,
+        public readonly ?string $dateProperty = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeDealSplitProperties $dealSplitProperties = null,
+        public readonly ?bool $defaultType = null,
+        public readonly ?string $forecastName = null,
+        public readonly ?int $forecastTypeId = null,
+        public readonly ?string $id = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?int $updatedBy = null,
+        public readonly ?int $updatedTimestamp = null,
         public readonly ?string $weightedAmountInHomeCurrencyProperty = null,
         public readonly ?string $weightedAmountProperty = null,
     ) {
@@ -40,12 +42,14 @@ final class ForecastTypeSettingPublicResponse implements Model
     {
         try {
             return new self(
+                amountInHomeCurrencyProperty: $data['amountInHomeCurrencyProperty'] ?? null,
                 amountOrDatePropertyRestrictedForUser: $data['amountOrDatePropertyRestrictedForUser'] ?? null,
                 amountProperty: $data['amountProperty'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdAtTimestamp: $data['createdAtTimestamp'] ?? null,
                 createdBy: $data['createdBy'] ?? null,
                 dateProperty: $data['dateProperty'] ?? null,
+                dealSplitProperties: Hydrator::model($data['dealSplitProperties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeDealSplitProperties::class),
                 defaultType: $data['defaultType'] ?? null,
                 forecastName: $data['forecastName'] ?? null,
                 forecastTypeId: $data['forecastTypeId'] ?? null,
@@ -54,8 +58,6 @@ final class ForecastTypeSettingPublicResponse implements Model
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedBy: $data['updatedBy'] ?? null,
                 updatedTimestamp: $data['updatedTimestamp'] ?? null,
-                amountInHomeCurrencyProperty: $data['amountInHomeCurrencyProperty'] ?? null,
-                dealSplitProperties: Hydrator::model($data['dealSplitProperties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeDealSplitProperties::class),
                 weightedAmountInHomeCurrencyProperty: $data['weightedAmountInHomeCurrencyProperty'] ?? null,
                 weightedAmountProperty: $data['weightedAmountProperty'] ?? null,
             );
@@ -67,12 +69,14 @@ final class ForecastTypeSettingPublicResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'amountInHomeCurrencyProperty' => $this->amountInHomeCurrencyProperty,
             'amountOrDatePropertyRestrictedForUser' => $this->amountOrDatePropertyRestrictedForUser,
             'amountProperty' => $this->amountProperty,
             'createdAt' => $this->createdAt,
             'createdAtTimestamp' => $this->createdAtTimestamp,
             'createdBy' => $this->createdBy,
             'dateProperty' => $this->dateProperty,
+            'dealSplitProperties' => $this->dealSplitProperties,
             'defaultType' => $this->defaultType,
             'forecastName' => $this->forecastName,
             'forecastTypeId' => $this->forecastTypeId,
@@ -81,8 +85,6 @@ final class ForecastTypeSettingPublicResponse implements Model
             'updatedAt' => $this->updatedAt,
             'updatedBy' => $this->updatedBy,
             'updatedTimestamp' => $this->updatedTimestamp,
-            'amountInHomeCurrencyProperty' => $this->amountInHomeCurrencyProperty,
-            'dealSplitProperties' => $this->dealSplitProperties,
             'weightedAmountInHomeCurrencyProperty' => $this->weightedAmountInHomeCurrencyProperty,
             'weightedAmountProperty' => $this->weightedAmountProperty,
         ]);

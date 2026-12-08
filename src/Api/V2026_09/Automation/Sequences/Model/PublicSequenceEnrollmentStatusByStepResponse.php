@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceEnrollmentStatusByStepResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: count, currentStepOrder, enrollmentStatus.
  */
 final class PublicSequenceEnrollmentStatusByStepResponse implements Model
 {
     public function __construct(
-        public readonly int $count,
-        public readonly int $currentStepOrder,
-        public readonly string $enrollmentStatus,
+        public readonly ?int $count = null,
+        public readonly ?int $currentStepOrder = null,
+        public readonly ?string $enrollmentStatus = null,
     ) {
     }
 

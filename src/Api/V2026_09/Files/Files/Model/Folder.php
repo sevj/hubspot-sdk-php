@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Folder.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, updatedAt.
  */
 final class Folder implements Model
 {
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $name = null,
         public readonly ?string $parentFolderId = null,
         public readonly ?string $path = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -30,14 +32,14 @@ final class Folder implements Model
     {
         try {
             return new self(
-                archived: $data['archived'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
+                archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 name: $data['name'] ?? null,
                 parentFolderId: $data['parentFolderId'] ?? null,
                 path: $data['path'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -47,14 +49,14 @@ final class Folder implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'archived' => $this->archived,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
-            'updatedAt' => $this->updatedAt,
+            'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
+            'createdAt' => $this->createdAt,
             'name' => $this->name,
             'parentFolderId' => $this->parentFolderId,
             'path' => $this->path,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

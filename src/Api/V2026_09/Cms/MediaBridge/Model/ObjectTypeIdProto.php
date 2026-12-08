@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectTypeIdProto.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: innerId, metaTypeId.
  */
 final class ObjectTypeIdProto implements Model
 {
     public function __construct(
-        public readonly int $innerId,
-        public readonly int $metaTypeId,
+        public readonly ?int $innerId = null,
+        public readonly ?int $metaTypeId = null,
     ) {
     }
 

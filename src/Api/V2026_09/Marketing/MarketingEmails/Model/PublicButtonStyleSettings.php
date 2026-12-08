@@ -14,11 +14,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
  */
 final class PublicButtonStyleSettings implements Model
 {
-    /**
-     * @param array<string, mixed>|null $backgroundColor
-     */
     public function __construct(
-        public readonly ?array $backgroundColor = null,
+        public readonly mixed $backgroundColor = null,
         public readonly ?int $cornerRadius = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicFontStyle $fontStyle = null,
     ) {

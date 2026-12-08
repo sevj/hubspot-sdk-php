@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema JoinTimeAndRecordId.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: membershipTimestamp, recordId.
  */
 final class JoinTimeAndRecordId implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $membershipTimestamp,
-        public readonly string $recordId,
+        public readonly ?\DateTimeImmutable $membershipTimestamp = null,
+        public readonly ?string $recordId = null,
     ) {
     }
 

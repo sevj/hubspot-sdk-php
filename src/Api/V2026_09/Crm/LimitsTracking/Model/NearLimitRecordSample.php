@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema NearLimitRecordSample.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, objectId, percentage, usage.
  */
 final class NearLimitRecordSample implements Model
 {
     public function __construct(
-        public readonly string $label,
-        public readonly int $objectId,
-        public readonly float $percentage,
-        public readonly int $usage,
+        public readonly ?string $label = null,
+        public readonly ?int $objectId = null,
+        public readonly ?float $percentage = null,
+        public readonly ?int $usage = null,
     ) {
     }
 

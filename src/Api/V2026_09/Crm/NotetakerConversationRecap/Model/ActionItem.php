@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ActionItem.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: title.
  */
 final class ActionItem implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $title,
         public readonly ?string $assignee = null,
         public readonly ?string $assigneeObjectId = null,
+        public readonly ?string $title = null,
     ) {
     }
 
@@ -27,9 +29,9 @@ final class ActionItem implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                title: $data['title'] ?? null,
                 assignee: $data['assignee'] ?? null,
                 assigneeObjectId: $data['assigneeObjectId'] ?? null,
+                title: $data['title'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -40,9 +42,9 @@ final class ActionItem implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'title' => $this->title,
             'assignee' => $this->assignee,
             'assigneeObjectId' => $this->assigneeObjectId,
+            'title' => $this->title,
         ]);
     }
 

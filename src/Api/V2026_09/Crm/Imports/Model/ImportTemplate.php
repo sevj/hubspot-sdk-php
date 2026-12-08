@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ImportTemplate.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: templateId, templateType.
  */
 final class ImportTemplate implements Model
 {
     /**
-     * @param 'admin_defined'|'previous_import'|'user_file' $templateType
+     * @param 'admin_defined'|'previous_import'|'user_file'|null $templateType
      */
     public function __construct(
-        public readonly int $templateId,
-        public readonly string $templateType,
+        public readonly ?int $templateId = null,
+        public readonly ?string $templateType = null,
     ) {
     }
 

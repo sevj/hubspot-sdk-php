@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicAuditInfo.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: action, identifier, portalId.
  */
 final class PublicAuditInfo implements Model
 {
@@ -18,11 +20,11 @@ final class PublicAuditInfo implements Model
      * @param array<string, mixed>|null $rawObject
      */
     public function __construct(
-        public readonly string $action,
-        public readonly string $identifier,
-        public readonly int $portalId,
+        public readonly ?string $action = null,
         public readonly ?int $fromUserId = null,
+        public readonly ?string $identifier = null,
         public readonly ?string $message = null,
+        public readonly ?int $portalId = null,
         public readonly ?array $rawObject = null,
         public readonly ?\DateTimeImmutable $timestamp = null,
     ) {
@@ -33,10 +35,10 @@ final class PublicAuditInfo implements Model
         try {
             return new self(
                 action: $data['action'] ?? null,
-                identifier: $data['identifier'] ?? null,
-                portalId: $data['portalId'] ?? null,
                 fromUserId: $data['fromUserId'] ?? null,
+                identifier: $data['identifier'] ?? null,
                 message: $data['message'] ?? null,
+                portalId: $data['portalId'] ?? null,
                 rawObject: $data['rawObject'] ?? null,
                 timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
             );
@@ -49,10 +51,10 @@ final class PublicAuditInfo implements Model
     {
         return Hydrator::withoutNulls([
             'action' => $this->action,
-            'identifier' => $this->identifier,
-            'portalId' => $this->portalId,
             'fromUserId' => $this->fromUserId,
+            'identifier' => $this->identifier,
             'message' => $this->message,
+            'portalId' => $this->portalId,
             'rawObject' => $this->rawObject,
             'timestamp' => $this->timestamp,
         ]);

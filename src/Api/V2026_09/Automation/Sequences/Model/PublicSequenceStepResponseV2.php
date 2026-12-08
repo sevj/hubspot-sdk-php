@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceStepResponseV2.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actionType, createdAt, delayMillis, stepOrder, updatedAt.
  */
 final class PublicSequenceStepResponseV2 implements Model
 {
     /**
-     * @param 'ADAPTIVE_CONTAINER'|'EMAIL'|'FINISH_ENROLLMENT'|'TASK' $actionType
+     * @param 'ADAPTIVE_CONTAINER'|'EMAIL'|'FINISH_ENROLLMENT'|'TASK'|null $actionType
      */
     public function __construct(
-        public readonly string $actionType,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $delayMillis,
         public readonly string $id,
-        public readonly int $stepOrder,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?string $actionType = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?int $delayMillis = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicEmailPatternResponse $emailPattern = null,
+        public readonly ?int $stepOrder = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicTaskPatternResponseV2 $taskPattern = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -33,14 +35,14 @@ final class PublicSequenceStepResponseV2 implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 actionType: $data['actionType'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 delayMillis: $data['delayMillis'] ?? null,
-                id: $data['id'] ?? null,
-                stepOrder: $data['stepOrder'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 emailPattern: Hydrator::model($data['emailPattern'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicEmailPatternResponse::class),
+                stepOrder: $data['stepOrder'] ?? null,
                 taskPattern: Hydrator::model($data['taskPattern'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicTaskPatternResponseV2::class),
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -50,14 +52,14 @@ final class PublicSequenceStepResponseV2 implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'actionType' => $this->actionType,
             'createdAt' => $this->createdAt,
             'delayMillis' => $this->delayMillis,
-            'id' => $this->id,
-            'stepOrder' => $this->stepOrder,
-            'updatedAt' => $this->updatedAt,
             'emailPattern' => $this->emailPattern,
+            'stepOrder' => $this->stepOrder,
             'taskPattern' => $this->taskPattern,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

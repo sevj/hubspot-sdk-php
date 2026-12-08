@@ -11,40 +11,42 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema UrlMapping.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: cdnPurgeEmbargoTime, contentGroupId, cosObjectType, created, createdById, deletedAt, destination, internallyCreated, isActive, isMatchFullUrl, isMatchQueryString, isOnlyAfterNotFound, isPattern, isProtocolAgnostic, isRegex, isTrailingSlashOptional, label, lastUsedAt, name, note, portalId, precedence, redirectStyle, routePrefix, updated, updatedById.
  */
 final class UrlMapping implements Model
 {
     /**
-     * @param 'ACCESS_GROUP_MEMBERSHIP'|'APP_PAGE'|'BLOCK'|'BLOG'|'BLOG_AUTHOR'|'BRAND_BUSINESS_UNIT'|'BRAND_SETTINGS'|'CONTACT_MEMBERSHIP'|'CONTENT'|'CONTENT_EMBED'|'CONTENT_FOLDER'|'CONTENT_GROUP'|'CRM_OBJECT'|'CRM_OBJECT_TYPE'|'CUSTOM_WIDGET'|'CUSTOMER_PORTAL'|'DATA_QUERY'|'DESIGN_FOLDER'|'DOMAIN'|'DOMAIN_SETTINGS'|'EMAIL_ADDRESS'|'EXTENSION_RESOURCE'|'FILE'|'FOLDER'|'FOLLOW_ME'|'FORM'|'GLOBAL_CONTENT'|'GLOBAL_STYLES_THEME'|'HUBDB_TABLE'|'HUBDB_TABLE_ROW'|'IMAGE'|'JS_PROJECT_COMPONENT'|'KNOWLEDGE_BASE'|'KNOWLEDGE_CATEGORY'|'KNOWLEDGE_CATEGORY_TRANSLATION'|'KNOWLEDGE_HOMEPAGE_CATEGORY'|'LAYOUT'|'LAYOUT_SECTION'|'LIST_MEMBERSHIP'|'MARKETPLACE_LISTING'|'PASSWORD_PROTECTED'|'PAYMENT'|'PERSONALIZATION_TOKEN'|'PLACEMENT'|'PROJECT'|'QUOTE_TEMPLATE'|'RAW_ASSET'|'REDIRECT_URL'|'SECTION'|'SERVERLESS_FUNCTION'|'SITE_MAP'|'SITE_MENU'|'SITE_SETTINGS'|'STAGED_CONTENT'|'SUBSCRIPTIONS_SETTINGS'|'TAG'|'THEME'|'THEME_SETTINGS'|'UNRESTRICTED_ACCESS'|'URL_MAPPING'|'VIDEO_PLAYER'|'WIDGET'|'WORKFLOW' $cosObjectType
+     * @param 'ACCESS_GROUP_MEMBERSHIP'|'APP_PAGE'|'BLOCK'|'BLOG'|'BLOG_AUTHOR'|'BRAND_BUSINESS_UNIT'|'BRAND_SETTINGS'|'CONTACT_MEMBERSHIP'|'CONTENT'|'CONTENT_EMBED'|'CONTENT_FOLDER'|'CONTENT_GROUP'|'CRM_OBJECT'|'CRM_OBJECT_TYPE'|'CUSTOM_WIDGET'|'CUSTOMER_PORTAL'|'DATA_QUERY'|'DESIGN_FOLDER'|'DOMAIN'|'DOMAIN_SETTINGS'|'EMAIL_ADDRESS'|'EXTENSION_RESOURCE'|'FILE'|'FOLDER'|'FOLLOW_ME'|'FORM'|'GLOBAL_CONTENT'|'GLOBAL_STYLES_THEME'|'HUBDB_TABLE'|'HUBDB_TABLE_ROW'|'IMAGE'|'JS_PROJECT_COMPONENT'|'KNOWLEDGE_BASE'|'KNOWLEDGE_CATEGORY'|'KNOWLEDGE_CATEGORY_TRANSLATION'|'KNOWLEDGE_HOMEPAGE_CATEGORY'|'LAYOUT'|'LAYOUT_SECTION'|'LIST_MEMBERSHIP'|'MARKETPLACE_LISTING'|'PASSWORD_PROTECTED'|'PAYMENT'|'PERSONALIZATION_TOKEN'|'PLACEMENT'|'PROJECT'|'QUOTE_TEMPLATE'|'RAW_ASSET'|'REDIRECT_URL'|'SECTION'|'SERVERLESS_FUNCTION'|'SITE_MAP'|'SITE_MENU'|'SITE_SETTINGS'|'STAGED_CONTENT'|'SUBSCRIPTIONS_SETTINGS'|'TAG'|'THEME'|'THEME_SETTINGS'|'UNRESTRICTED_ACCESS'|'URL_MAPPING'|'VIDEO_PLAYER'|'WIDGET'|'WORKFLOW'|null $cosObjectType
      */
     public function __construct(
-        public readonly int $cdnPurgeEmbargoTime,
-        public readonly int $contentGroupId,
-        public readonly string $cosObjectType,
-        public readonly int $created,
-        public readonly int $createdById,
-        public readonly int $deletedAt,
-        public readonly string $destination,
-        public readonly int $id,
-        public readonly bool $internallyCreated,
-        public readonly bool $isActive,
-        public readonly bool $isMatchFullUrl,
-        public readonly bool $isMatchQueryString,
-        public readonly bool $isOnlyAfterNotFound,
-        public readonly bool $isPattern,
-        public readonly bool $isProtocolAgnostic,
-        public readonly bool $isRegex,
-        public readonly bool $isTrailingSlashOptional,
-        public readonly string $label,
-        public readonly int $lastUsedAt,
-        public readonly string $name,
-        public readonly string $note,
-        public readonly int $portalId,
-        public readonly int $precedence,
-        public readonly int $redirectStyle,
-        public readonly string $routePrefix,
-        public readonly int $updated,
-        public readonly int $updatedById,
+        public readonly ?int $cdnPurgeEmbargoTime = null,
+        public readonly ?int $contentGroupId = null,
+        public readonly ?string $cosObjectType = null,
+        public readonly ?int $created = null,
+        public readonly ?int $createdById = null,
+        public readonly ?int $deletedAt = null,
+        public readonly ?string $destination = null,
+        public readonly ?int $id = null,
+        public readonly ?bool $internallyCreated = null,
+        public readonly ?bool $isActive = null,
+        public readonly ?bool $isMatchFullUrl = null,
+        public readonly ?bool $isMatchQueryString = null,
+        public readonly ?bool $isOnlyAfterNotFound = null,
+        public readonly ?bool $isPattern = null,
+        public readonly ?bool $isProtocolAgnostic = null,
+        public readonly ?bool $isRegex = null,
+        public readonly ?bool $isTrailingSlashOptional = null,
+        public readonly ?string $label = null,
+        public readonly ?int $lastUsedAt = null,
+        public readonly ?string $name = null,
+        public readonly ?string $note = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $precedence = null,
+        public readonly ?int $redirectStyle = null,
+        public readonly ?string $routePrefix = null,
+        public readonly ?int $updated = null,
+        public readonly ?int $updatedById = null,
     ) {
     }
 

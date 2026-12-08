@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ChannelConnectionSettingsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, isReady, updatedAt, url.
  */
 final class ChannelConnectionSettingsResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly bool $isReady,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly string $url,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?bool $isReady = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?string $url = null,
     ) {
     }
 

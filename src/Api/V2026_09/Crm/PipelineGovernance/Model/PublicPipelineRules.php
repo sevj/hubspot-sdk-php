@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicPipelineRules.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, governanceValidationRules, objectTypeId, pipelineId, updatedAt.
  */
 final class PublicPipelineRules implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicGovernanceValidationRules $governanceValidationRules,
         public readonly string $id,
-        public readonly string $objectTypeId,
-        public readonly string $pipelineId,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicApprovalStageRule $approvalStage = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicGovernanceValidationRules $governanceValidationRules = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $pipelineId = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -29,13 +31,13 @@ final class PublicPipelineRules implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
+                approvalStage: Hydrator::model($data['approvalStage'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicApprovalStageRule::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 governanceValidationRules: Hydrator::model($data['governanceValidationRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicGovernanceValidationRules::class),
-                id: $data['id'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
                 pipelineId: $data['pipelineId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                approvalStage: Hydrator::model($data['approvalStage'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicApprovalStageRule::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,13 +47,13 @@ final class PublicPipelineRules implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
+            'approvalStage' => $this->approvalStage,
             'createdAt' => $this->createdAt,
             'governanceValidationRules' => $this->governanceValidationRules,
-            'id' => $this->id,
             'objectTypeId' => $this->objectTypeId,
             'pipelineId' => $this->pipelineId,
             'updatedAt' => $this->updatedAt,
-            'approvalStage' => $this->approvalStage,
         ]);
     }
 

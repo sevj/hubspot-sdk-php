@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyModificationMetadata.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archivable, readOnlyDefinition, readOnlyValue.
  */
 final class PropertyModificationMetadata implements Model
 {
     public function __construct(
-        public readonly bool $archivable,
-        public readonly bool $readOnlyDefinition,
-        public readonly bool $readOnlyValue,
+        public readonly ?bool $archivable = null,
+        public readonly ?bool $readOnlyDefinition = null,
         public readonly ?bool $readOnlyOptions = null,
+        public readonly ?bool $readOnlyValue = null,
     ) {
     }
 
@@ -28,8 +30,8 @@ final class PropertyModificationMetadata implements Model
             return new self(
                 archivable: $data['archivable'] ?? null,
                 readOnlyDefinition: $data['readOnlyDefinition'] ?? null,
-                readOnlyValue: $data['readOnlyValue'] ?? null,
                 readOnlyOptions: $data['readOnlyOptions'] ?? null,
+                readOnlyValue: $data['readOnlyValue'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,8 +43,8 @@ final class PropertyModificationMetadata implements Model
         return Hydrator::withoutNulls([
             'archivable' => $this->archivable,
             'readOnlyDefinition' => $this->readOnlyDefinition,
-            'readOnlyValue' => $this->readOnlyValue,
             'readOnlyOptions' => $this->readOnlyOptions,
+            'readOnlyValue' => $this->readOnlyValue,
         ]);
     }
 

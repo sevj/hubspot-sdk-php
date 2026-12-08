@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Angle.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: units, value.
  */
 final class Angle implements Model
 {
     /**
-     * @param 'DEGREES'|'GRADIANS'|'RADIANS'|'TURNS' $units
+     * @param 'DEGREES'|'GRADIANS'|'RADIANS'|'TURNS'|null $units
      */
     public function __construct(
-        public readonly string $units,
-        public readonly float $value,
+        public readonly ?string $units = null,
+        public readonly ?float $value = null,
     ) {
     }
 

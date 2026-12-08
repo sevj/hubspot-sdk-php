@@ -11,37 +11,39 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicConversationsMessage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, attachments, channelAccountId, channelId, client, conversationsThreadId, createdAt, createdBy, direction, recipients, senders, text, truncationStatus, type.
  */
 final class PublicConversationsMessage implements Model
 {
     /**
-     * @param list<mixed> $attachments
-     * @param 'INCOMING'|'OUTGOING' $direction
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicRecipient> $recipients
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicSender> $senders
-     * @param 'NOT_TRUNCATED'|'TRUNCATED'|'TRUNCATED_TO_MOST_RECENT_REPLY' $truncationStatus
-     * @param 'MESSAGE' $type
+     * @param list<mixed>|null $attachments
+     * @param 'INCOMING'|'OUTGOING'|null $direction
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicRecipient>|null $recipients
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicSender>|null $senders
+     * @param 'NOT_TRUNCATED'|'TRUNCATED'|'TRUNCATED_TO_MOST_RECENT_REPLY'|null $truncationStatus
+     * @param 'MESSAGE'|null $type
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly array $attachments,
-        public readonly string $channelAccountId,
-        public readonly string $channelId,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\PublicClient $client,
-        public readonly string $conversationsThreadId,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $createdBy,
-        public readonly string $direction,
         public readonly string $id,
-        public readonly array $recipients,
-        public readonly array $senders,
-        public readonly string $text,
-        public readonly string $truncationStatus,
-        public readonly string $type,
+        public readonly ?bool $archived = null,
+        public readonly ?array $attachments = null,
+        public readonly ?string $channelAccountId = null,
+        public readonly ?string $channelId = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicClient $client = null,
+        public readonly ?string $conversationsThreadId = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $createdBy = null,
+        public readonly ?string $direction = null,
         public readonly ?string $inReplyToId = null,
+        public readonly ?array $recipients = null,
         public readonly ?string $richText = null,
+        public readonly ?array $senders = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicMessageStatus $status = null,
         public readonly ?string $subject = null,
+        public readonly ?string $text = null,
+        public readonly ?string $truncationStatus = null,
+        public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -50,6 +52,7 @@ final class PublicConversationsMessage implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
                 attachments: $data['attachments'] ?? null,
                 channelAccountId: $data['channelAccountId'] ?? null,
@@ -59,16 +62,15 @@ final class PublicConversationsMessage implements Model
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdBy: $data['createdBy'] ?? null,
                 direction: $data['direction'] ?? null,
-                id: $data['id'] ?? null,
+                inReplyToId: $data['inReplyToId'] ?? null,
                 recipients: Hydrator::list($data['recipients'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicRecipient::class)),
+                richText: $data['richText'] ?? null,
                 senders: Hydrator::list($data['senders'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicSender::class)),
+                status: Hydrator::model($data['status'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicMessageStatus::class),
+                subject: $data['subject'] ?? null,
                 text: $data['text'] ?? null,
                 truncationStatus: $data['truncationStatus'] ?? null,
                 type: $data['type'] ?? null,
-                inReplyToId: $data['inReplyToId'] ?? null,
-                richText: $data['richText'] ?? null,
-                status: Hydrator::model($data['status'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicMessageStatus::class),
-                subject: $data['subject'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -79,6 +81,7 @@ final class PublicConversationsMessage implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'archived' => $this->archived,
             'attachments' => $this->attachments,
             'channelAccountId' => $this->channelAccountId,
@@ -88,16 +91,15 @@ final class PublicConversationsMessage implements Model
             'createdAt' => $this->createdAt,
             'createdBy' => $this->createdBy,
             'direction' => $this->direction,
-            'id' => $this->id,
+            'inReplyToId' => $this->inReplyToId,
             'recipients' => $this->recipients,
+            'richText' => $this->richText,
             'senders' => $this->senders,
+            'status' => $this->status,
+            'subject' => $this->subject,
             'text' => $this->text,
             'truncationStatus' => $this->truncationStatus,
             'type' => $this->type,
-            'inReplyToId' => $this->inReplyToId,
-            'richText' => $this->richText,
-            'status' => $this->status,
-            'subject' => $this->subject,
             'updatedAt' => $this->updatedAt,
         ]);
     }

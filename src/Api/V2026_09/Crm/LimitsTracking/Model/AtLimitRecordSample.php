@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AtLimitRecordSample.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, objectId.
  */
 final class AtLimitRecordSample implements Model
 {
     public function __construct(
-        public readonly string $label,
-        public readonly int $objectId,
+        public readonly ?string $label = null,
+        public readonly ?int $objectId = null,
     ) {
     }
 

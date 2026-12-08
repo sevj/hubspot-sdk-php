@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ThrottlingSettings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: maxConcurrentRequests.
  */
 final class ThrottlingSettings implements Model
 {
     public function __construct(
-        public readonly int $maxConcurrentRequests,
+        public readonly ?int $maxConcurrentRequests = null,
     ) {
     }
 

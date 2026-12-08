@@ -11,29 +11,31 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectTypeDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: allowsSensitiveProperties, archived, fullyQualifiedName, labels, name, objectTypeId, requiredProperties, searchableProperties, secondaryDisplayProperties.
  */
 final class ObjectTypeDefinition implements Model
 {
     /**
-     * @param list<string> $requiredProperties
-     * @param list<string> $searchableProperties
-     * @param list<string> $secondaryDisplayProperties
+     * @param list<string>|null $requiredProperties
+     * @param list<string>|null $searchableProperties
+     * @param list<string>|null $secondaryDisplayProperties
      */
     public function __construct(
-        public readonly bool $allowsSensitiveProperties,
-        public readonly bool $archived,
-        public readonly string $fullyQualifiedName,
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels $labels,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly array $requiredProperties,
-        public readonly array $searchableProperties,
-        public readonly array $secondaryDisplayProperties,
+        public readonly ?bool $allowsSensitiveProperties = null,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $description = null,
+        public readonly ?string $fullyQualifiedName = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels $labels = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
         public readonly ?int $portalId = null,
         public readonly ?string $primaryDisplayProperty = null,
+        public readonly ?array $requiredProperties = null,
+        public readonly ?array $searchableProperties = null,
+        public readonly ?array $secondaryDisplayProperties = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -42,20 +44,20 @@ final class ObjectTypeDefinition implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 allowsSensitiveProperties: $data['allowsSensitiveProperties'] ?? null,
                 archived: $data['archived'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                description: $data['description'] ?? null,
                 fullyQualifiedName: $data['fullyQualifiedName'] ?? null,
-                id: $data['id'] ?? null,
                 labels: Hydrator::model($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels::class),
                 name: $data['name'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
+                portalId: $data['portalId'] ?? null,
+                primaryDisplayProperty: $data['primaryDisplayProperty'] ?? null,
                 requiredProperties: $data['requiredProperties'] ?? null,
                 searchableProperties: $data['searchableProperties'] ?? null,
                 secondaryDisplayProperties: $data['secondaryDisplayProperties'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                description: $data['description'] ?? null,
-                portalId: $data['portalId'] ?? null,
-                primaryDisplayProperty: $data['primaryDisplayProperty'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -66,20 +68,20 @@ final class ObjectTypeDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'allowsSensitiveProperties' => $this->allowsSensitiveProperties,
             'archived' => $this->archived,
+            'createdAt' => $this->createdAt,
+            'description' => $this->description,
             'fullyQualifiedName' => $this->fullyQualifiedName,
-            'id' => $this->id,
             'labels' => $this->labels,
             'name' => $this->name,
             'objectTypeId' => $this->objectTypeId,
+            'portalId' => $this->portalId,
+            'primaryDisplayProperty' => $this->primaryDisplayProperty,
             'requiredProperties' => $this->requiredProperties,
             'searchableProperties' => $this->searchableProperties,
             'secondaryDisplayProperties' => $this->secondaryDisplayProperties,
-            'createdAt' => $this->createdAt,
-            'description' => $this->description,
-            'portalId' => $this->portalId,
-            'primaryDisplayProperty' => $this->primaryDisplayProperty,
             'updatedAt' => $this->updatedAt,
         ]);
     }

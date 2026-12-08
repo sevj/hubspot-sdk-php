@@ -11,32 +11,34 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalCalendarMeetingEventResponseProperties.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hs_engagement_source, hs_engagement_source_id, hs_meeting_end_time, hs_meeting_outcome, hs_meeting_start_time, hs_meeting_title, hs_timestamp.
  */
 final class ExternalCalendarMeetingEventResponseProperties implements Model
 {
     /**
-     * @param 'ACADEMY'|'ACCEPTANCE_TEST'|'ACTIVITY_AUTO_ASSOCIATE'|'ACTIVITY_LOG_REVERT'|'ADS'|'AI_GROUP'|'ANALYTICS'|'API'|'APPROVALS'|'ASSISTS'|'ASSOCIATIONS'|'AUTO_ASSOCIATE_BY_DOMAIN'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM'|'AVATARS_SERVICE'|'BATCH_UPDATE'|'BCC_TO_CRM'|'BEHAVIORAL_EVENTS'|'BET_ASSIGNMENT'|'BET_CRM_CONNECTOR'|'BIDEN'|'BILLING'|'BOT'|'BREEZE_AGENT'|'CALCULATED'|'CENTRAL_EXCHANGE_RATES'|'CHATSPOT'|'CLONE_OBJECTS'|'COMMUNICATOR'|'COMPANIES'|'COMPANY_FAMILIES'|'COMPANY_INSIGHTS'|'CONNECTED_ACCOUNT'|'CONTACTS'|'CONTACTS_WEB'|'CONTENT_MEMBERSHIP'|'CONVERSATIONAL_ENRICHMENT'|'CONVERSATIONS'|'CRM_PROCESSES_PLATFORM'|'CRM_UI'|'CRM_UI_BULK_ACTION'|'CUSTOMER_AGENT'|'CUSTOMER_PORTAL'|'DATA_ENRICHMENT'|'DATA_QUALITY'|'DATASET'|'DEALS'|'DEFAULT'|'DELETE_OBJECTS'|'DI_WRITE_TO_CRM'|'EMAIL'|'EMAIL_INBOX_IMPORT'|'EMAIL_INTEGRATION'|'ENGAGEMENTS'|'EXTENSION'|'FILE_MANAGER'|'FLYWHEEL_PRODUCT_DATA_SYNC'|'FORECASTING'|'FORM'|'FORWARD_TO_CRM'|'GMAIL_INTEGRATION'|'GOALS'|'HEISENBERG'|'HELP_DESK'|'HELP_DESK_AI'|'IMPORT'|'INTEGRATION'|'INTEGRATIONS_PLATFORM'|'INTEGRATIONS_SYNC'|'INTENT'|'INTERNAL_PROCESSING'|'LEADIN'|'LEGAL_BASIS_REMEDIATION'|'MARKET_SOURCING'|'MARKETPLACE'|'MARKETS'|'MEETINGS'|'MERGE_COMPANIES'|'MERGE_CONTACTS'|'MERGE_OBJECTS'|'MERGE_REVERT_OBJECTS'|'MICROAPPS'|'MIGRATION'|'MOBILE_ANDROID'|'MOBILE_IOS'|'PAYMENTS'|'PIPELINE_SETTINGS'|'PLAYBOOKS'|'PORTAL_OBJECT_SYNC'|'PORTAL_USER_ASSOCIATOR'|'PRESENTATIONS'|'PRIMARY_AUTOMATION'|'PROPERTY_DEFAULT_VALUE'|'PROPERTY_RESTORE'|'PROPERTY_SETTINGS'|'PROSPECTING_AGENT'|'QUOTAS'|'QUOTES'|'RECYCLING_BIN'|'RESTORE_OBJECTS'|'REVENUE_PLATFORM'|'SALES'|'SALES_MESSAGES'|'SALESFORCE'|'SEQUENCES'|'SETTINGS'|'SIDEKICK'|'SIGNALS'|'SLACK_INTEGRATION'|'SMART_DATA_CAPTURE'|'SOCIAL'|'SUCCESS'|'TALLY'|'TASK'|'UNKNOWN'|'WAL_INCREMENTAL'|'WORK_UI'|'WORKFLOW_CONTACT_DELETE_ACTION'|'WORKFLOWS' $hsEngagementSource
      * @param list<string>|null $hsAttachmentIds
      * @param list<string>|null $hsAttendeeOwnerIds
+     * @param 'ACADEMY'|'ACCEPTANCE_TEST'|'ACTIVITY_AUTO_ASSOCIATE'|'ACTIVITY_LOG_REVERT'|'ADS'|'AI_GROUP'|'ANALYTICS'|'API'|'APPROVALS'|'ASSISTS'|'ASSOCIATIONS'|'AUTO_ASSOCIATE_BY_DOMAIN'|'AUTOMATION_JOURNEY'|'AUTOMATION_PLATFORM'|'AVATARS_SERVICE'|'BATCH_UPDATE'|'BCC_TO_CRM'|'BEHAVIORAL_EVENTS'|'BET_ASSIGNMENT'|'BET_CRM_CONNECTOR'|'BIDEN'|'BILLING'|'BOT'|'BREEZE_AGENT'|'CALCULATED'|'CENTRAL_EXCHANGE_RATES'|'CHATSPOT'|'CLONE_OBJECTS'|'COMMUNICATOR'|'COMPANIES'|'COMPANY_FAMILIES'|'COMPANY_INSIGHTS'|'CONNECTED_ACCOUNT'|'CONTACTS'|'CONTACTS_WEB'|'CONTENT_MEMBERSHIP'|'CONVERSATIONAL_ENRICHMENT'|'CONVERSATIONS'|'CRM_PROCESSES_PLATFORM'|'CRM_UI'|'CRM_UI_BULK_ACTION'|'CUSTOMER_AGENT'|'CUSTOMER_PORTAL'|'DATA_ENRICHMENT'|'DATA_QUALITY'|'DATASET'|'DEALS'|'DEFAULT'|'DELETE_OBJECTS'|'DI_WRITE_TO_CRM'|'EMAIL'|'EMAIL_INBOX_IMPORT'|'EMAIL_INTEGRATION'|'ENGAGEMENTS'|'EXTENSION'|'FILE_MANAGER'|'FLYWHEEL_PRODUCT_DATA_SYNC'|'FORECASTING'|'FORM'|'FORWARD_TO_CRM'|'GMAIL_INTEGRATION'|'GOALS'|'HEISENBERG'|'HELP_DESK'|'HELP_DESK_AI'|'IMPORT'|'INTEGRATION'|'INTEGRATIONS_PLATFORM'|'INTEGRATIONS_SYNC'|'INTENT'|'INTERNAL_PROCESSING'|'LEADIN'|'LEGAL_BASIS_REMEDIATION'|'MARKET_SOURCING'|'MARKETPLACE'|'MARKETS'|'MEETINGS'|'MERGE_COMPANIES'|'MERGE_CONTACTS'|'MERGE_OBJECTS'|'MERGE_REVERT_OBJECTS'|'MICROAPPS'|'MIGRATION'|'MOBILE_ANDROID'|'MOBILE_IOS'|'PAYMENTS'|'PIPELINE_SETTINGS'|'PLAYBOOKS'|'PORTAL_OBJECT_SYNC'|'PORTAL_USER_ASSOCIATOR'|'PRESENTATIONS'|'PRIMARY_AUTOMATION'|'PROPERTY_DEFAULT_VALUE'|'PROPERTY_RESTORE'|'PROPERTY_SETTINGS'|'PROSPECTING_AGENT'|'QUOTAS'|'QUOTES'|'RECYCLING_BIN'|'RESTORE_OBJECTS'|'REVENUE_PLATFORM'|'SALES'|'SALES_MESSAGES'|'SALESFORCE'|'SEQUENCES'|'SETTINGS'|'SIDEKICK'|'SIGNALS'|'SLACK_INTEGRATION'|'SMART_DATA_CAPTURE'|'SOCIAL'|'SUCCESS'|'TALLY'|'TASK'|'UNKNOWN'|'WAL_INCREMENTAL'|'WORK_UI'|'WORKFLOW_CONTACT_DELETE_ACTION'|'WORKFLOWS'|null $hsEngagementSource
      * @param 'ADDRESS'|'CUSTOM'|'PHONE'|null $hsMeetingLocationType
      */
     public function __construct(
-        public readonly string $hsEngagementSource,
-        public readonly string $hsEngagementSourceId,
-        public readonly \DateTimeImmutable $hsMeetingEndTime,
-        public readonly string $hsMeetingOutcome,
-        public readonly \DateTimeImmutable $hsMeetingStartTime,
-        public readonly string $hsMeetingTitle,
-        public readonly \DateTimeImmutable $hsTimestamp,
         public readonly ?string $hsActivityType = null,
         public readonly ?array $hsAttachmentIds = null,
         public readonly ?array $hsAttendeeOwnerIds = null,
+        public readonly ?string $hsEngagementSource = null,
+        public readonly ?string $hsEngagementSourceId = null,
         public readonly ?string $hsIncludeDescriptionInReminder = null,
         public readonly ?string $hsInternalMeetingNotes = null,
         public readonly ?string $hsMeetingBody = null,
+        public readonly ?\DateTimeImmutable $hsMeetingEndTime = null,
         public readonly ?string $hsMeetingExternalUrl = null,
         public readonly ?string $hsMeetingLocation = null,
         public readonly ?string $hsMeetingLocationType = null,
+        public readonly ?string $hsMeetingOutcome = null,
+        public readonly ?\DateTimeImmutable $hsMeetingStartTime = null,
+        public readonly ?string $hsMeetingTitle = null,
+        public readonly ?\DateTimeImmutable $hsTimestamp = null,
         public readonly ?string $hsUniqueId = null,
         public readonly ?string $hubspotOwnerId = null,
     ) {
@@ -46,22 +48,22 @@ final class ExternalCalendarMeetingEventResponseProperties implements Model
     {
         try {
             return new self(
+                hsActivityType: $data['hs_activity_type'] ?? null,
+                hsAttachmentIds: $data['hs_attachment_ids'] ?? null,
+                hsAttendeeOwnerIds: $data['hs_attendee_owner_ids'] ?? null,
                 hsEngagementSource: $data['hs_engagement_source'] ?? null,
                 hsEngagementSourceId: $data['hs_engagement_source_id'] ?? null,
+                hsIncludeDescriptionInReminder: $data['hs_include_description_in_reminder'] ?? null,
+                hsInternalMeetingNotes: $data['hs_internal_meeting_notes'] ?? null,
+                hsMeetingBody: $data['hs_meeting_body'] ?? null,
                 hsMeetingEndTime: Hydrator::dateTime($data['hs_meeting_end_time'] ?? null),
+                hsMeetingExternalUrl: $data['hs_meeting_external_url'] ?? null,
+                hsMeetingLocation: $data['hs_meeting_location'] ?? null,
+                hsMeetingLocationType: $data['hs_meeting_location_type'] ?? null,
                 hsMeetingOutcome: $data['hs_meeting_outcome'] ?? null,
                 hsMeetingStartTime: Hydrator::dateTime($data['hs_meeting_start_time'] ?? null),
                 hsMeetingTitle: $data['hs_meeting_title'] ?? null,
                 hsTimestamp: Hydrator::dateTime($data['hs_timestamp'] ?? null),
-                hsActivityType: $data['hs_activity_type'] ?? null,
-                hsAttachmentIds: $data['hs_attachment_ids'] ?? null,
-                hsAttendeeOwnerIds: $data['hs_attendee_owner_ids'] ?? null,
-                hsIncludeDescriptionInReminder: $data['hs_include_description_in_reminder'] ?? null,
-                hsInternalMeetingNotes: $data['hs_internal_meeting_notes'] ?? null,
-                hsMeetingBody: $data['hs_meeting_body'] ?? null,
-                hsMeetingExternalUrl: $data['hs_meeting_external_url'] ?? null,
-                hsMeetingLocation: $data['hs_meeting_location'] ?? null,
-                hsMeetingLocationType: $data['hs_meeting_location_type'] ?? null,
                 hsUniqueId: $data['hs_unique_id'] ?? null,
                 hubspotOwnerId: $data['hubspot_owner_id'] ?? null,
             );
@@ -73,22 +75,22 @@ final class ExternalCalendarMeetingEventResponseProperties implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'hs_activity_type' => $this->hsActivityType,
+            'hs_attachment_ids' => $this->hsAttachmentIds,
+            'hs_attendee_owner_ids' => $this->hsAttendeeOwnerIds,
             'hs_engagement_source' => $this->hsEngagementSource,
             'hs_engagement_source_id' => $this->hsEngagementSourceId,
+            'hs_include_description_in_reminder' => $this->hsIncludeDescriptionInReminder,
+            'hs_internal_meeting_notes' => $this->hsInternalMeetingNotes,
+            'hs_meeting_body' => $this->hsMeetingBody,
             'hs_meeting_end_time' => $this->hsMeetingEndTime,
+            'hs_meeting_external_url' => $this->hsMeetingExternalUrl,
+            'hs_meeting_location' => $this->hsMeetingLocation,
+            'hs_meeting_location_type' => $this->hsMeetingLocationType,
             'hs_meeting_outcome' => $this->hsMeetingOutcome,
             'hs_meeting_start_time' => $this->hsMeetingStartTime,
             'hs_meeting_title' => $this->hsMeetingTitle,
             'hs_timestamp' => $this->hsTimestamp,
-            'hs_activity_type' => $this->hsActivityType,
-            'hs_attachment_ids' => $this->hsAttachmentIds,
-            'hs_attendee_owner_ids' => $this->hsAttendeeOwnerIds,
-            'hs_include_description_in_reminder' => $this->hsIncludeDescriptionInReminder,
-            'hs_internal_meeting_notes' => $this->hsInternalMeetingNotes,
-            'hs_meeting_body' => $this->hsMeetingBody,
-            'hs_meeting_external_url' => $this->hsMeetingExternalUrl,
-            'hs_meeting_location' => $this->hsMeetingLocation,
-            'hs_meeting_location_type' => $this->hsMeetingLocationType,
             'hs_unique_id' => $this->hsUniqueId,
             'hubspot_owner_id' => $this->hubspotOwnerId,
         ]);

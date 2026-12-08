@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PageVersion.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: object, updatedAt, user.
  */
 final class PageVersion implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page $object,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\VersionUser $user,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page $object = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\VersionUser $user = null,
     ) {
     }
 

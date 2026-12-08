@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DealToDealSplits.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: splits.
  */
 final class DealToDealSplits implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\SimplePublicObject> $splits
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\SimplePublicObject>|null $splits
      */
     public function __construct(
         public readonly string $id,
-        public readonly array $splits,
+        public readonly ?array $splits = null,
     ) {
     }
 

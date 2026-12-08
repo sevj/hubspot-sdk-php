@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MediaPlayedEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: contactId, mediaBridgeId, mediaBridgeObjectCoordinates, mediaBridgeObjectTypeId, mediaName, mediaType, occurredTimestamp, portalId, providerId, sessionId, state.
  */
 final class MediaPlayedEvent implements Model
 {
     /**
-     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO' $mediaType
-     * @param 'STARTED'|'VIEWED' $state
      * @param 'EMAIL'|'EXTERNAL_PAGE'|null $externalPlayContext
+     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO'|null $mediaType
+     * @param 'STARTED'|'VIEWED'|null $state
      */
     public function __construct(
-        public readonly int $contactId,
-        public readonly int $mediaBridgeId,
-        public readonly string $mediaBridgeObjectCoordinates,
-        public readonly string $mediaBridgeObjectTypeId,
-        public readonly string $mediaName,
-        public readonly string $mediaType,
-        public readonly int $occurredTimestamp,
-        public readonly int $portalId,
-        public readonly int $providerId,
-        public readonly string $sessionId,
-        public readonly string $state,
+        public readonly ?int $contactId = null,
         public readonly ?string $externalPlayContext = null,
         public readonly ?string $iframeUrl = null,
+        public readonly ?int $mediaBridgeId = null,
+        public readonly ?string $mediaBridgeObjectCoordinates = null,
+        public readonly ?string $mediaBridgeObjectTypeId = null,
+        public readonly ?string $mediaName = null,
+        public readonly ?string $mediaType = null,
         public readonly ?string $mediaUrl = null,
+        public readonly ?int $occurredTimestamp = null,
         public readonly ?int $pageId = null,
         public readonly ?string $pageName = null,
         public readonly ?string $pageObjectCoordinates = null,
         public readonly ?string $pageUrl = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $providerId = null,
+        public readonly ?string $sessionId = null,
+        public readonly ?string $state = null,
     ) {
     }
 
@@ -46,23 +48,23 @@ final class MediaPlayedEvent implements Model
         try {
             return new self(
                 contactId: $data['contactId'] ?? null,
+                externalPlayContext: $data['externalPlayContext'] ?? null,
+                iframeUrl: $data['iframeUrl'] ?? null,
                 mediaBridgeId: $data['mediaBridgeId'] ?? null,
                 mediaBridgeObjectCoordinates: $data['mediaBridgeObjectCoordinates'] ?? null,
                 mediaBridgeObjectTypeId: $data['mediaBridgeObjectTypeId'] ?? null,
                 mediaName: $data['mediaName'] ?? null,
                 mediaType: $data['mediaType'] ?? null,
-                occurredTimestamp: $data['occurredTimestamp'] ?? null,
-                portalId: $data['portalId'] ?? null,
-                providerId: $data['providerId'] ?? null,
-                sessionId: $data['sessionId'] ?? null,
-                state: $data['state'] ?? null,
-                externalPlayContext: $data['externalPlayContext'] ?? null,
-                iframeUrl: $data['iframeUrl'] ?? null,
                 mediaUrl: $data['mediaUrl'] ?? null,
+                occurredTimestamp: $data['occurredTimestamp'] ?? null,
                 pageId: $data['pageId'] ?? null,
                 pageName: $data['pageName'] ?? null,
                 pageObjectCoordinates: $data['pageObjectCoordinates'] ?? null,
                 pageUrl: $data['pageUrl'] ?? null,
+                portalId: $data['portalId'] ?? null,
+                providerId: $data['providerId'] ?? null,
+                sessionId: $data['sessionId'] ?? null,
+                state: $data['state'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -73,23 +75,23 @@ final class MediaPlayedEvent implements Model
     {
         return Hydrator::withoutNulls([
             'contactId' => $this->contactId,
+            'externalPlayContext' => $this->externalPlayContext,
+            'iframeUrl' => $this->iframeUrl,
             'mediaBridgeId' => $this->mediaBridgeId,
             'mediaBridgeObjectCoordinates' => $this->mediaBridgeObjectCoordinates,
             'mediaBridgeObjectTypeId' => $this->mediaBridgeObjectTypeId,
             'mediaName' => $this->mediaName,
             'mediaType' => $this->mediaType,
-            'occurredTimestamp' => $this->occurredTimestamp,
-            'portalId' => $this->portalId,
-            'providerId' => $this->providerId,
-            'sessionId' => $this->sessionId,
-            'state' => $this->state,
-            'externalPlayContext' => $this->externalPlayContext,
-            'iframeUrl' => $this->iframeUrl,
             'mediaUrl' => $this->mediaUrl,
+            'occurredTimestamp' => $this->occurredTimestamp,
             'pageId' => $this->pageId,
             'pageName' => $this->pageName,
             'pageObjectCoordinates' => $this->pageObjectCoordinates,
             'pageUrl' => $this->pageUrl,
+            'portalId' => $this->portalId,
+            'providerId' => $this->providerId,
+            'sessionId' => $this->sessionId,
+            'state' => $this->state,
         ]);
     }
 

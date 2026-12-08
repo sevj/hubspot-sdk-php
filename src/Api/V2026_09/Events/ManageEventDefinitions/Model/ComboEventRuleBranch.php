@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ComboEventRuleBranch.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: composingRules, operationType, ruleBranches.
  */
 final class ComboEventRuleBranch implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRule> $composingRules
-     * @param 'AND'|'OR' $operationType
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch> $ruleBranches
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRule>|null $composingRules
+     * @param 'AND'|'OR'|null $operationType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch>|null $ruleBranches
      */
     public function __construct(
-        public readonly array $composingRules,
-        public readonly string $operationType,
-        public readonly array $ruleBranches,
+        public readonly ?array $composingRules = null,
+        public readonly ?string $operationType = null,
+        public readonly ?array $ruleBranches = null,
     ) {
     }
 

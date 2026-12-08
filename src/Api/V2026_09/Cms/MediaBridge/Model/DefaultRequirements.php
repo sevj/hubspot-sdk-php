@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DefaultRequirements.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: gates, operator, scopeNames, settings.
  */
 final class DefaultRequirements implements Model
 {
     /**
-     * @param list<string> $gates
-     * @param 'AND'|'OR' $operator
-     * @param list<string> $scopeNames
-     * @param list<string> $settings
+     * @param list<string>|null $gates
+     * @param 'AND'|'OR'|null $operator
+     * @param list<string>|null $scopeNames
+     * @param list<string>|null $settings
      */
     public function __construct(
-        public readonly array $gates,
-        public readonly string $operator,
-        public readonly array $scopeNames,
-        public readonly array $settings,
+        public readonly ?array $gates = null,
+        public readonly ?string $operator = null,
+        public readonly ?array $scopeNames = null,
+        public readonly ?array $settings = null,
     ) {
     }
 

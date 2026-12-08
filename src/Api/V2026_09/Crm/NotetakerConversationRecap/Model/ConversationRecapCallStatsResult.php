@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ConversationRecapCallStatsResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hasTranscript, status.
  */
 final class ConversationRecapCallStatsResult implements Model
 {
     /**
-     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED' $status
+     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED'|null $status
      */
     public function __construct(
-        public readonly bool $hasTranscript,
-        public readonly string $status,
         public readonly ?int $durationMs = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\StandardError $error = null,
+        public readonly ?bool $hasTranscript = null,
         public readonly ?string $ownerTalkTimePercentage = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -30,11 +32,11 @@ final class ConversationRecapCallStatsResult implements Model
     {
         try {
             return new self(
-                hasTranscript: $data['hasTranscript'] ?? null,
-                status: $data['status'] ?? null,
                 durationMs: $data['durationMs'] ?? null,
                 error: Hydrator::model($data['error'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
+                hasTranscript: $data['hasTranscript'] ?? null,
                 ownerTalkTimePercentage: $data['ownerTalkTimePercentage'] ?? null,
+                status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -44,11 +46,11 @@ final class ConversationRecapCallStatsResult implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'hasTranscript' => $this->hasTranscript,
-            'status' => $this->status,
             'durationMs' => $this->durationMs,
             'error' => $this->error,
+            'hasTranscript' => $this->hasTranscript,
             'ownerTalkTimePercentage' => $this->ownerTalkTimePercentage,
+            'status' => $this->status,
         ]);
     }
 

@@ -11,32 +11,34 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalBehavioralEventTypeDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, associations, fullyQualifiedName, labels, name, objectTypeId, properties.
  */
 final class ExternalBehavioralEventTypeDefinition implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\AssociationDefinition> $associations
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Property> $properties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\AssociationDefinition>|null $associations
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Property>|null $properties
      * @param 'APP_EVENT'|'AUTOCAPTURE_EVENT'|'CLICKED_ELEMENT'|'COMBO_EVENT'|'CUSTOM_SCRIPT'|'CUSTOM_SIGNAL'|'IMPORT'|'MANUAL'|'POLLING'|'PROPERTY_CHANGE'|'VISITED_URL'|'WEBHOOK'|null $trackingType
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly array $associations,
-        public readonly string $fullyQualifiedName,
         public readonly string $id,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\BehavioralEventTypeDefinitionLabels $labels,
-        public readonly string $name,
-        public readonly string $objectTypeId,
-        public readonly array $properties,
+        public readonly ?bool $archived = null,
+        public readonly ?array $associations = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch $comboEventRules = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?int $createdUserId = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalObjectResolutionMappingResponse $customMatchingId = null,
         public readonly ?string $description = null,
         public readonly ?string $detailTemplate = null,
+        public readonly ?string $fullyQualifiedName = null,
         public readonly ?string $headerTemplate = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\BehavioralEventTypeDefinitionLabels $labels = null,
+        public readonly ?string $name = null,
+        public readonly ?string $objectTypeId = null,
         public readonly ?string $primaryObject = null,
         public readonly ?string $primaryObjectId = null,
+        public readonly ?array $properties = null,
         public readonly ?string $trackingType = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?int $updatedUserId = null,
@@ -47,23 +49,23 @@ final class ExternalBehavioralEventTypeDefinition implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
                 associations: Hydrator::list($data['associations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\AssociationDefinition::class)),
-                fullyQualifiedName: $data['fullyQualifiedName'] ?? null,
-                id: $data['id'] ?? null,
-                labels: Hydrator::model($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\BehavioralEventTypeDefinitionLabels::class),
-                name: $data['name'] ?? null,
-                objectTypeId: $data['objectTypeId'] ?? null,
-                properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Property::class)),
                 comboEventRules: Hydrator::model($data['comboEventRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdUserId: $data['createdUserId'] ?? null,
                 customMatchingId: Hydrator::model($data['customMatchingId'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalObjectResolutionMappingResponse::class),
                 description: $data['description'] ?? null,
                 detailTemplate: $data['detailTemplate'] ?? null,
+                fullyQualifiedName: $data['fullyQualifiedName'] ?? null,
                 headerTemplate: $data['headerTemplate'] ?? null,
+                labels: Hydrator::model($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\BehavioralEventTypeDefinitionLabels::class),
+                name: $data['name'] ?? null,
+                objectTypeId: $data['objectTypeId'] ?? null,
                 primaryObject: $data['primaryObject'] ?? null,
                 primaryObjectId: $data['primaryObjectId'] ?? null,
+                properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Property::class)),
                 trackingType: $data['trackingType'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedUserId: $data['updatedUserId'] ?? null,
@@ -76,23 +78,23 @@ final class ExternalBehavioralEventTypeDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'archived' => $this->archived,
             'associations' => $this->associations,
-            'fullyQualifiedName' => $this->fullyQualifiedName,
-            'id' => $this->id,
-            'labels' => $this->labels,
-            'name' => $this->name,
-            'objectTypeId' => $this->objectTypeId,
-            'properties' => $this->properties,
             'comboEventRules' => $this->comboEventRules,
             'createdAt' => $this->createdAt,
             'createdUserId' => $this->createdUserId,
             'customMatchingId' => $this->customMatchingId,
             'description' => $this->description,
             'detailTemplate' => $this->detailTemplate,
+            'fullyQualifiedName' => $this->fullyQualifiedName,
             'headerTemplate' => $this->headerTemplate,
+            'labels' => $this->labels,
+            'name' => $this->name,
+            'objectTypeId' => $this->objectTypeId,
             'primaryObject' => $this->primaryObject,
             'primaryObjectId' => $this->primaryObjectId,
+            'properties' => $this->properties,
             'trackingType' => $this->trackingType,
             'updatedAt' => $this->updatedAt,
             'updatedUserId' => $this->updatedUserId,

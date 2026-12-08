@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ActionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: completedAt, startedAt, status.
  */
 final class ActionResponse implements Model
 {
     /**
-     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING' $status
      * @param array<string, string|null>|null $links
+     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING'|null $status
      */
     public function __construct(
-        public readonly \DateTimeImmutable $completedAt,
-        public readonly \DateTimeImmutable $startedAt,
-        public readonly string $status,
+        public readonly ?\DateTimeImmutable $completedAt = null,
         public readonly ?array $links = null,
         public readonly ?\DateTimeImmutable $requestedAt = null,
+        public readonly ?\DateTimeImmutable $startedAt = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -32,10 +34,10 @@ final class ActionResponse implements Model
         try {
             return new self(
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
-                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
-                status: $data['status'] ?? null,
                 links: $data['links'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
+                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
+                status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -46,10 +48,10 @@ final class ActionResponse implements Model
     {
         return Hydrator::withoutNulls([
             'completedAt' => $this->completedAt,
-            'startedAt' => $this->startedAt,
-            'status' => $this->status,
             'links' => $this->links,
             'requestedAt' => $this->requestedAt,
+            'startedAt' => $this->startedAt,
+            'status' => $this->status,
         ]);
     }
 

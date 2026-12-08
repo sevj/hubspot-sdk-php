@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListFetchResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: list.
  */
 final class ListFetchResponse implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectList $list,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectList $list = null,
     ) {
     }
 

@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceEnrollmentResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enrolledAt, enrolledBy, enrolledByEmail, sequenceId, sequenceName, toEmail, updatedAt.
  */
 final class PublicSequenceEnrollmentResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $enrolledAt,
-        public readonly string $enrolledBy,
-        public readonly string $enrolledByEmail,
         public readonly string $id,
-        public readonly string $sequenceId,
-        public readonly string $sequenceName,
-        public readonly string $toEmail,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $enrolledAt = null,
+        public readonly ?string $enrolledBy = null,
+        public readonly ?string $enrolledByEmail = null,
+        public readonly ?string $sequenceId = null,
+        public readonly ?string $sequenceName = null,
+        public readonly ?string $toEmail = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -30,10 +32,10 @@ final class PublicSequenceEnrollmentResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 enrolledAt: Hydrator::dateTime($data['enrolledAt'] ?? null),
                 enrolledBy: $data['enrolledBy'] ?? null,
                 enrolledByEmail: $data['enrolledByEmail'] ?? null,
-                id: $data['id'] ?? null,
                 sequenceId: $data['sequenceId'] ?? null,
                 sequenceName: $data['sequenceName'] ?? null,
                 toEmail: $data['toEmail'] ?? null,
@@ -47,10 +49,10 @@ final class PublicSequenceEnrollmentResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'enrolledAt' => $this->enrolledAt,
             'enrolledBy' => $this->enrolledBy,
             'enrolledByEmail' => $this->enrolledByEmail,
-            'id' => $this->id,
             'sequenceId' => $this->sequenceId,
             'sequenceName' => $this->sequenceName,
             'toEmail' => $this->toEmail,

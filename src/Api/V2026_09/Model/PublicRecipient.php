@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicRecipient.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: deliveryIdentifier.
  */
 final class PublicRecipient implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier $deliveryIdentifier,
         public readonly ?string $actorId = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier $deliveryIdentifier = null,
         public readonly ?string $name = null,
         public readonly ?string $recipientField = null,
     ) {
@@ -26,8 +28,8 @@ final class PublicRecipient implements Model
     {
         try {
             return new self(
-                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
                 actorId: $data['actorId'] ?? null,
+                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
                 name: $data['name'] ?? null,
                 recipientField: $data['recipientField'] ?? null,
             );
@@ -39,8 +41,8 @@ final class PublicRecipient implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'deliveryIdentifier' => $this->deliveryIdentifier,
             'actorId' => $this->actorId,
+            'deliveryIdentifier' => $this->deliveryIdentifier,
             'name' => $this->name,
             'recipientField' => $this->recipientField,
         ]);

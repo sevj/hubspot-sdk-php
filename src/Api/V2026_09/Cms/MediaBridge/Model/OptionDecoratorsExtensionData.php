@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema OptionDecoratorsExtensionData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: optionDecoratorStyle, optionDecorators.
  */
 final class OptionDecoratorsExtensionData implements Model
 {
     /**
-     * @param 'LABEL_ONLY'|'LABEL_WITH_BADGE'|'LABEL_WITH_COLOR' $optionDecoratorStyle
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations|null> $optionDecorators
+     * @param 'LABEL_ONLY'|'LABEL_WITH_BADGE'|'LABEL_WITH_COLOR'|null $optionDecoratorStyle
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations|null>|null $optionDecorators
      */
     public function __construct(
-        public readonly string $optionDecoratorStyle,
-        public readonly array $optionDecorators,
+        public readonly ?string $optionDecoratorStyle = null,
+        public readonly ?array $optionDecorators = null,
     ) {
     }
 

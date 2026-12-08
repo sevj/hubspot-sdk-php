@@ -11,30 +11,32 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Domain.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: correctCname, created, domain, isResolving, isSslEnabled, isSslOnly, isUsedForBlogPost, isUsedForEmail, isUsedForKnowledge, isUsedForLandingPage, isUsedForSitePage, manuallyMarkedAsResolving, primaryBlogPost, primaryEmail, primaryKnowledge, primaryLandingPage, primarySitePage, secondaryToDomain, updated.
  */
 final class Domain implements Model
 {
     public function __construct(
-        public readonly string $correctCname,
-        public readonly \DateTimeImmutable $created,
-        public readonly string $domain,
         public readonly string $id,
-        public readonly bool $isResolving,
-        public readonly bool $isSslEnabled,
-        public readonly bool $isSslOnly,
-        public readonly bool $isUsedForBlogPost,
-        public readonly bool $isUsedForEmail,
-        public readonly bool $isUsedForKnowledge,
-        public readonly bool $isUsedForLandingPage,
-        public readonly bool $isUsedForSitePage,
-        public readonly bool $manuallyMarkedAsResolving,
-        public readonly bool $primaryBlogPost,
-        public readonly bool $primaryEmail,
-        public readonly bool $primaryKnowledge,
-        public readonly bool $primaryLandingPage,
-        public readonly bool $primarySitePage,
-        public readonly string $secondaryToDomain,
-        public readonly \DateTimeImmutable $updated,
+        public readonly ?string $correctCname = null,
+        public readonly ?\DateTimeImmutable $created = null,
+        public readonly ?string $domain = null,
+        public readonly ?bool $isResolving = null,
+        public readonly ?bool $isSslEnabled = null,
+        public readonly ?bool $isSslOnly = null,
+        public readonly ?bool $isUsedForBlogPost = null,
+        public readonly ?bool $isUsedForEmail = null,
+        public readonly ?bool $isUsedForKnowledge = null,
+        public readonly ?bool $isUsedForLandingPage = null,
+        public readonly ?bool $isUsedForSitePage = null,
+        public readonly ?bool $manuallyMarkedAsResolving = null,
+        public readonly ?bool $primaryBlogPost = null,
+        public readonly ?bool $primaryEmail = null,
+        public readonly ?bool $primaryKnowledge = null,
+        public readonly ?bool $primaryLandingPage = null,
+        public readonly ?bool $primarySitePage = null,
+        public readonly ?string $secondaryToDomain = null,
+        public readonly ?\DateTimeImmutable $updated = null,
     ) {
     }
 
@@ -42,10 +44,10 @@ final class Domain implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 correctCname: $data['correctCname'] ?? null,
                 created: Hydrator::dateTime($data['created'] ?? null),
                 domain: $data['domain'] ?? null,
-                id: $data['id'] ?? null,
                 isResolving: $data['isResolving'] ?? null,
                 isSslEnabled: $data['isSslEnabled'] ?? null,
                 isSslOnly: $data['isSslOnly'] ?? null,
@@ -71,10 +73,10 @@ final class Domain implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'correctCname' => $this->correctCname,
             'created' => $this->created,
             'domain' => $this->domain,
-            'id' => $this->id,
             'isResolving' => $this->isResolving,
             'isSslEnabled' => $this->isSslEnabled,
             'isSslOnly' => $this->isSslOnly,

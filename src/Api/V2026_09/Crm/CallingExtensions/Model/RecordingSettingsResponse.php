@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RecordingSettingsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: urlToRetrieveAuthedRecording.
  */
 final class RecordingSettingsResponse implements Model
 {
     public function __construct(
-        public readonly string $urlToRetrieveAuthedRecording,
+        public readonly ?string $urlToRetrieveAuthedRecording = null,
     ) {
     }
 

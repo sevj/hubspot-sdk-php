@@ -11,26 +11,28 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalLegalConsentOptions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: communicationConsentCheckboxes, communicationConsentText, isLegitimateInterest, legitimateInterestSubscriptionTypes, privacyPolicyText, processingConsentCheckboxLabel, processingConsentFooterText, processingConsentText, processingConsentType.
  */
 final class ExternalLegalConsentOptions implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCommunicationConsentCheckbox> $communicationConsentCheckboxes
-     * @param list<int> $legitimateInterestSubscriptionTypes
-     * @param 'IMPLICIT'|'REQUIRED_CHECKBOX' $processingConsentType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCommunicationConsentCheckbox>|null $communicationConsentCheckboxes
      * @param 'CONSENT_WITH_NOTICE'|'LEGITIMATE_INTEREST_CLIENT'|'LEGITIMATE_INTEREST_OTHER'|'LEGITIMATE_INTEREST_PQL'|'NON_GDPR'|'PERFORMANCE_OF_CONTRACT'|'PROCESS_AND_STORE'|null $legitimateInterestLegalBasis
+     * @param list<int>|null $legitimateInterestSubscriptionTypes
+     * @param 'IMPLICIT'|'REQUIRED_CHECKBOX'|null $processingConsentType
      */
     public function __construct(
-        public readonly array $communicationConsentCheckboxes,
-        public readonly string $communicationConsentText,
-        public readonly bool $isLegitimateInterest,
-        public readonly array $legitimateInterestSubscriptionTypes,
-        public readonly string $privacyPolicyText,
-        public readonly string $processingConsentCheckboxLabel,
-        public readonly string $processingConsentFooterText,
-        public readonly string $processingConsentText,
-        public readonly string $processingConsentType,
+        public readonly ?array $communicationConsentCheckboxes = null,
+        public readonly ?string $communicationConsentText = null,
+        public readonly ?bool $isLegitimateInterest = null,
         public readonly ?string $legitimateInterestLegalBasis = null,
+        public readonly ?array $legitimateInterestSubscriptionTypes = null,
+        public readonly ?string $privacyPolicyText = null,
+        public readonly ?string $processingConsentCheckboxLabel = null,
+        public readonly ?string $processingConsentFooterText = null,
+        public readonly ?string $processingConsentText = null,
+        public readonly ?string $processingConsentType = null,
     ) {
     }
 
@@ -41,13 +43,13 @@ final class ExternalLegalConsentOptions implements Model
                 communicationConsentCheckboxes: Hydrator::list($data['communicationConsentCheckboxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCommunicationConsentCheckbox::class)),
                 communicationConsentText: $data['communicationConsentText'] ?? null,
                 isLegitimateInterest: $data['isLegitimateInterest'] ?? null,
+                legitimateInterestLegalBasis: $data['legitimateInterestLegalBasis'] ?? null,
                 legitimateInterestSubscriptionTypes: $data['legitimateInterestSubscriptionTypes'] ?? null,
                 privacyPolicyText: $data['privacyPolicyText'] ?? null,
                 processingConsentCheckboxLabel: $data['processingConsentCheckboxLabel'] ?? null,
                 processingConsentFooterText: $data['processingConsentFooterText'] ?? null,
                 processingConsentText: $data['processingConsentText'] ?? null,
                 processingConsentType: $data['processingConsentType'] ?? null,
-                legitimateInterestLegalBasis: $data['legitimateInterestLegalBasis'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -60,13 +62,13 @@ final class ExternalLegalConsentOptions implements Model
             'communicationConsentCheckboxes' => $this->communicationConsentCheckboxes,
             'communicationConsentText' => $this->communicationConsentText,
             'isLegitimateInterest' => $this->isLegitimateInterest,
+            'legitimateInterestLegalBasis' => $this->legitimateInterestLegalBasis,
             'legitimateInterestSubscriptionTypes' => $this->legitimateInterestSubscriptionTypes,
             'privacyPolicyText' => $this->privacyPolicyText,
             'processingConsentCheckboxLabel' => $this->processingConsentCheckboxLabel,
             'processingConsentFooterText' => $this->processingConsentFooterText,
             'processingConsentText' => $this->processingConsentText,
             'processingConsentType' => $this->processingConsentType,
-            'legitimateInterestLegalBasis' => $this->legitimateInterestLegalBasis,
         ]);
     }
 

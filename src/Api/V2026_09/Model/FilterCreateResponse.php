@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FilterCreateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: filterId.
  */
 final class FilterCreateResponse implements Model
 {
     public function __construct(
-        public readonly int $filterId,
+        public readonly ?int $filterId = null,
     ) {
     }
 

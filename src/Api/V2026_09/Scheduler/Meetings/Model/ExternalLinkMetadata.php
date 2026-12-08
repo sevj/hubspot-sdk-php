@@ -11,25 +11,27 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalLinkMetadata.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, defaultLink, link, organizerUserId, slug, type, userIdsOfLinkMembers.
  */
 final class ExternalLinkMetadata implements Model
 {
     /**
-     * @param 'GROUP_CALENDAR'|'PERSONAL_LINK'|'ROUND_ROBIN_CALENDAR' $type
-     * @param list<string> $userIdsOfLinkMembers
+     * @param 'GROUP_CALENDAR'|'PERSONAL_LINK'|'ROUND_ROBIN_CALENDAR'|null $type
+     * @param list<string>|null $userIdsOfLinkMembers
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly bool $defaultLink,
         public readonly string $id,
-        public readonly string $link,
-        public readonly string $organizerUserId,
-        public readonly string $slug,
-        public readonly string $type,
-        public readonly array $userIdsOfLinkMembers,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?bool $defaultLink = null,
+        public readonly ?string $link = null,
         public readonly ?string $name = null,
+        public readonly ?string $organizerUserId = null,
         public readonly ?string $paymentLinkId = null,
+        public readonly ?string $slug = null,
+        public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?array $userIdsOfLinkMembers = null,
     ) {
     }
 
@@ -37,17 +39,17 @@ final class ExternalLinkMetadata implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 defaultLink: $data['defaultLink'] ?? null,
-                id: $data['id'] ?? null,
                 link: $data['link'] ?? null,
+                name: $data['name'] ?? null,
                 organizerUserId: $data['organizerUserId'] ?? null,
+                paymentLinkId: $data['paymentLinkId'] ?? null,
                 slug: $data['slug'] ?? null,
                 type: $data['type'] ?? null,
-                userIdsOfLinkMembers: $data['userIdsOfLinkMembers'] ?? null,
-                name: $data['name'] ?? null,
-                paymentLinkId: $data['paymentLinkId'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
+                userIdsOfLinkMembers: $data['userIdsOfLinkMembers'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -57,17 +59,17 @@ final class ExternalLinkMetadata implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'defaultLink' => $this->defaultLink,
-            'id' => $this->id,
             'link' => $this->link,
+            'name' => $this->name,
             'organizerUserId' => $this->organizerUserId,
+            'paymentLinkId' => $this->paymentLinkId,
             'slug' => $this->slug,
             'type' => $this->type,
-            'userIdsOfLinkMembers' => $this->userIdsOfLinkMembers,
-            'name' => $this->name,
-            'paymentLinkId' => $this->paymentLinkId,
             'updatedAt' => $this->updatedAt,
+            'userIdsOfLinkMembers' => $this->userIdsOfLinkMembers,
         ]);
     }
 

@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CentralExchangeRatesInformation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: centralExchangeRatesEnabled.
  */
 final class CentralExchangeRatesInformation implements Model
 {
     public function __construct(
-        public readonly bool $centralExchangeRatesEnabled,
+        public readonly ?bool $centralExchangeRatesEnabled = null,
     ) {
     }
 

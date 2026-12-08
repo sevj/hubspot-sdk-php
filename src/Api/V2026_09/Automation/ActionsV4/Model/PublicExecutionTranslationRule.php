@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicExecutionTranslationRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: conditions, labelName.
  */
 final class PublicExecutionTranslationRule implements Model
 {
     /**
-     * @param array<string, array<string, mixed>|null> $conditions
+     * @param array<string, array<string, mixed>|null>|null $conditions
      */
     public function __construct(
-        public readonly array $conditions,
-        public readonly string $labelName,
+        public readonly ?array $conditions = null,
+        public readonly ?string $labelName = null,
     ) {
     }
 

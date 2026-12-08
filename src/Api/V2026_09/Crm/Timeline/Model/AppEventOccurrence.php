@@ -11,22 +11,24 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AppEventOccurrence.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: eventTypeName, properties.
  */
 final class AppEventOccurrence implements Model
 {
     /**
-     * @param array<string, string|null> $properties
      * @param array<string, mixed>|null $extraData
+     * @param array<string, string|null>|null $properties
      */
     public function __construct(
-        public readonly string $eventTypeName,
         public readonly string $id,
-        public readonly array $properties,
         public readonly ?string $domain = null,
         public readonly ?string $email = null,
+        public readonly ?string $eventTypeName = null,
         public readonly ?array $extraData = null,
         public readonly ?string $objectId = null,
         public readonly ?string $objectTypeFullyQualifiedName = null,
+        public readonly ?array $properties = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\TimelineEventIframe $timelineIframe = null,
         public readonly ?\DateTimeImmutable $timestamp = null,
         public readonly ?string $utk = null,
@@ -37,14 +39,14 @@ final class AppEventOccurrence implements Model
     {
         try {
             return new self(
-                eventTypeName: $data['eventTypeName'] ?? null,
                 id: $data['id'] ?? null,
-                properties: $data['properties'] ?? null,
                 domain: $data['domain'] ?? null,
                 email: $data['email'] ?? null,
+                eventTypeName: $data['eventTypeName'] ?? null,
                 extraData: $data['extraData'] ?? null,
                 objectId: $data['objectId'] ?? null,
                 objectTypeFullyQualifiedName: $data['objectTypeFullyQualifiedName'] ?? null,
+                properties: $data['properties'] ?? null,
                 timelineIframe: Hydrator::model($data['timelineIFrame'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\TimelineEventIframe::class),
                 timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
                 utk: $data['utk'] ?? null,
@@ -57,14 +59,14 @@ final class AppEventOccurrence implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'eventTypeName' => $this->eventTypeName,
             'id' => $this->id,
-            'properties' => $this->properties,
             'domain' => $this->domain,
             'email' => $this->email,
+            'eventTypeName' => $this->eventTypeName,
             'extraData' => $this->extraData,
             'objectId' => $this->objectId,
             'objectTypeFullyQualifiedName' => $this->objectTypeFullyQualifiedName,
+            'properties' => $this->properties,
             'timelineIFrame' => $this->timelineIframe,
             'timestamp' => $this->timestamp,
             'utk' => $this->utk,

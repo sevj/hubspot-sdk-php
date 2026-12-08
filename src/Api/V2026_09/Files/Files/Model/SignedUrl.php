@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SignedUrl.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: expiresAt, url.
  */
 final class SignedUrl implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $expiresAt,
-        public readonly string $url,
+        public readonly ?\DateTimeImmutable $expiresAt = null,
         public readonly ?string $extension = null,
         public readonly ?int $height = null,
         public readonly ?string $name = null,
         public readonly ?int $size = null,
         public readonly ?string $type = null,
+        public readonly ?string $url = null,
         public readonly ?int $width = null,
     ) {
     }
@@ -31,12 +33,12 @@ final class SignedUrl implements Model
         try {
             return new self(
                 expiresAt: Hydrator::dateTime($data['expiresAt'] ?? null),
-                url: $data['url'] ?? null,
                 extension: $data['extension'] ?? null,
                 height: $data['height'] ?? null,
                 name: $data['name'] ?? null,
                 size: $data['size'] ?? null,
                 type: $data['type'] ?? null,
+                url: $data['url'] ?? null,
                 width: $data['width'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -48,12 +50,12 @@ final class SignedUrl implements Model
     {
         return Hydrator::withoutNulls([
             'expiresAt' => $this->expiresAt,
-            'url' => $this->url,
             'extension' => $this->extension,
             'height' => $this->height,
             'name' => $this->name,
             'size' => $this->size,
             'type' => $this->type,
+            'url' => $this->url,
             'width' => $this->width,
         ]);
     }

@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ColorStop.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: color.
  */
 final class ColorStop implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor $color,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor $color = null,
     ) {
     }
 

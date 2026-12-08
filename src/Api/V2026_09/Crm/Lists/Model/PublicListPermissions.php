@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicListPermissions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: teamsWithEditAccess, usersWithEditAccess.
  */
 final class PublicListPermissions implements Model
 {
     /**
-     * @param list<int> $teamsWithEditAccess
-     * @param list<int> $usersWithEditAccess
+     * @param list<int>|null $teamsWithEditAccess
+     * @param list<int>|null $usersWithEditAccess
      */
     public function __construct(
-        public readonly array $teamsWithEditAccess,
-        public readonly array $usersWithEditAccess,
+        public readonly ?array $teamsWithEditAccess = null,
+        public readonly ?array $usersWithEditAccess = null,
     ) {
     }
 

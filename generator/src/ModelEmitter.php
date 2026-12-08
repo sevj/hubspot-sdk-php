@@ -6,9 +6,16 @@ namespace Sevj\HubSpot\Generator;
 
 final class ModelEmitter
 {
-    /** @param array<string, array{optional?: list<string>}> $overrides schema name => corrections */
-    public function __construct(private readonly TypeMapper $types, private readonly string $version, private readonly array $overrides = [])
-    {
+    /**
+     * @param array<string, array{optional?: list<string>, mixed?: list<string>}> $overrides schema name => corrections
+     * @param array<string, true> $responseModels fqcns of models read from responses
+     */
+    public function __construct(
+        private readonly TypeMapper $types,
+        private readonly string $version,
+        private readonly array $overrides = [],
+        private readonly array $responseModels = [],
+    ) {
     }
 
     /** @param array<string, mixed> $schema */
@@ -16,7 +23,11 @@ final class ModelEmitter
     {
         $ns = substr($fqcn, 0, strrpos($fqcn, '\\'));
         $class = substr($fqcn, strrpos($fqcn, '\\') + 1);
-        $required = array_diff($schema['required'] ?? [], $this->overrides[$schemaName]['optional'] ?? []);
+        $specRequired = array_values(array_diff($schema['required'] ?? [], $this->overrides[$schemaName]['optional'] ?? []));
+        $isResponse = isset($this->responseModels[$fqcn]);
+        // In responses only "id" is trusted to be present: HubSpot omits other "required" fields.
+        $required = $isResponse ? array_intersect($specRequired, ['id']) : $specRequired;
+        $mixed = $this->overrides[$schemaName]['mixed'] ?? [];
         $source = str_ends_with($ns, '\\' . Names::versionNamespace($this->version) . '\\Model')
             ? "a schema shared by several HubSpot API specs ({$this->version})"
             : "HubSpot's \"{$spec->name}\" API spec ({$this->version})";
@@ -32,7 +43,7 @@ final class ModelEmitter
             $props[] = [
                 'json' => (string) $json,
                 'php' => $php,
-                'type' => $this->types->map($propSchema, $spec),
+                'type' => in_array($json, $mixed, true) ? new Type('mixed', 'mixed') : $this->types->map($propSchema, $spec),
                 'required' => in_array($json, $required, true) && empty($propSchema['nullable']),
                 'deprecated' => !empty($propSchema['deprecated']),
             ];
@@ -61,6 +72,9 @@ final class ModelEmitter
             $serialize[] = '            ' . Names::export($p['json']) . " => \$this->{$p['php']},";
         }
 
+        $relaxed = $isResponse ? array_diff($specRequired, $required) : [];
+        $requiredNote = $relaxed === [] ? '' : "\n *\n * Required by HubSpot's spec but typed nullable, since responses may omit them: "
+            . implode(', ', $relaxed) . '.';
         $doc = $docs === [] ? '' : "    /**\n" . implode("\n", $docs) . "\n     */\n";
         $params = implode("\n", $params);
         $hydrate = implode("\n", $hydrate);
@@ -79,7 +93,7 @@ final class ModelEmitter
             use Sevj\\HubSpot\\Runtime\\Model\\Model;
 
             /**
-             * HubSpot schema {$schemaName}.
+             * HubSpot schema {$schemaName}.{$requiredNote}
              */
             final class {$class} implements Model
             {

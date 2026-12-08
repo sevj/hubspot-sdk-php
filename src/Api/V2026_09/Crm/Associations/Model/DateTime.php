@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DateTime.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: dateOnly, timeZoneShift, value.
  */
 final class DateTime implements Model
 {
     public function __construct(
-        public readonly bool $dateOnly,
-        public readonly int $timeZoneShift,
-        public readonly int $value,
+        public readonly ?bool $dateOnly = null,
+        public readonly ?int $timeZoneShift = null,
+        public readonly ?int $value = null,
     ) {
     }
 

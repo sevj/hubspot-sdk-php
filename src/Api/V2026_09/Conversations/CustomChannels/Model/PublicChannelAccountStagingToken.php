@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicChannelAccountStagingToken.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: accountToken, createdAt, genericChannelId, inboxId, userId.
  */
 final class PublicChannelAccountStagingToken implements Model
 {
     public function __construct(
-        public readonly string $accountToken,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $genericChannelId,
-        public readonly int $inboxId,
-        public readonly int $userId,
         public readonly ?string $accountName = null,
+        public readonly ?string $accountToken = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier $deliveryIdentifier = null,
+        public readonly ?int $genericChannelId = null,
+        public readonly ?int $inboxId = null,
+        public readonly ?int $userId = null,
     ) {
     }
 
@@ -29,13 +31,13 @@ final class PublicChannelAccountStagingToken implements Model
     {
         try {
             return new self(
+                accountName: $data['accountName'] ?? null,
                 accountToken: $data['accountToken'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
                 genericChannelId: $data['genericChannelId'] ?? null,
                 inboxId: $data['inboxId'] ?? null,
                 userId: $data['userId'] ?? null,
-                accountName: $data['accountName'] ?? null,
-                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,13 +47,13 @@ final class PublicChannelAccountStagingToken implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'accountName' => $this->accountName,
             'accountToken' => $this->accountToken,
             'createdAt' => $this->createdAt,
+            'deliveryIdentifier' => $this->deliveryIdentifier,
             'genericChannelId' => $this->genericChannelId,
             'inboxId' => $this->inboxId,
             'userId' => $this->userId,
-            'accountName' => $this->accountName,
-            'deliveryIdentifier' => $this->deliveryIdentifier,
         ]);
     }
 

@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AttentionSpanEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: contactId, mediaBridgeId, mediaBridgeObjectCoordinates, mediaBridgeObjectTypeId, mediaName, mediaType, occurredTimestamp, percentRange, portalId, providerId, sessionId, totalPercentPlayed.
  */
 final class AttentionSpanEvent implements Model
 {
     /**
-     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO' $mediaType
      * @param 'EMAIL'|'EXTERNAL_PAGE'|null $externalPlayContext
+     * @param 'AUDIO'|'DOCUMENT'|'IMAGE'|'OTHER'|'VIDEO'|null $mediaType
      */
     public function __construct(
-        public readonly int $contactId,
-        public readonly int $mediaBridgeId,
-        public readonly string $mediaBridgeObjectCoordinates,
-        public readonly string $mediaBridgeObjectTypeId,
-        public readonly string $mediaName,
-        public readonly string $mediaType,
-        public readonly int $occurredTimestamp,
-        public readonly string $percentRange,
-        public readonly int $portalId,
-        public readonly int $providerId,
-        public readonly string $sessionId,
-        public readonly float $totalPercentPlayed,
+        public readonly ?int $contactId = null,
         public readonly ?string $externalPlayContext = null,
+        public readonly ?int $mediaBridgeId = null,
+        public readonly ?string $mediaBridgeObjectCoordinates = null,
+        public readonly ?string $mediaBridgeObjectTypeId = null,
+        public readonly ?string $mediaName = null,
+        public readonly ?string $mediaType = null,
         public readonly ?string $mediaUrl = null,
+        public readonly ?int $occurredTimestamp = null,
         public readonly ?int $pageId = null,
         public readonly ?string $pageName = null,
         public readonly ?string $pageObjectCoordinates = null,
         public readonly ?string $pageUrl = null,
+        public readonly ?string $percentRange = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $providerId = null,
         public readonly ?string $rawData = null,
+        public readonly ?string $sessionId = null,
+        public readonly ?float $totalPercentPlayed = null,
         public readonly ?int $totalSecondsPlayed = null,
     ) {
     }
@@ -47,24 +49,24 @@ final class AttentionSpanEvent implements Model
         try {
             return new self(
                 contactId: $data['contactId'] ?? null,
+                externalPlayContext: $data['externalPlayContext'] ?? null,
                 mediaBridgeId: $data['mediaBridgeId'] ?? null,
                 mediaBridgeObjectCoordinates: $data['mediaBridgeObjectCoordinates'] ?? null,
                 mediaBridgeObjectTypeId: $data['mediaBridgeObjectTypeId'] ?? null,
                 mediaName: $data['mediaName'] ?? null,
                 mediaType: $data['mediaType'] ?? null,
-                occurredTimestamp: $data['occurredTimestamp'] ?? null,
-                percentRange: $data['percentRange'] ?? null,
-                portalId: $data['portalId'] ?? null,
-                providerId: $data['providerId'] ?? null,
-                sessionId: $data['sessionId'] ?? null,
-                totalPercentPlayed: Hydrator::float($data['totalPercentPlayed'] ?? null),
-                externalPlayContext: $data['externalPlayContext'] ?? null,
                 mediaUrl: $data['mediaUrl'] ?? null,
+                occurredTimestamp: $data['occurredTimestamp'] ?? null,
                 pageId: $data['pageId'] ?? null,
                 pageName: $data['pageName'] ?? null,
                 pageObjectCoordinates: $data['pageObjectCoordinates'] ?? null,
                 pageUrl: $data['pageUrl'] ?? null,
+                percentRange: $data['percentRange'] ?? null,
+                portalId: $data['portalId'] ?? null,
+                providerId: $data['providerId'] ?? null,
                 rawData: $data['rawData'] ?? null,
+                sessionId: $data['sessionId'] ?? null,
+                totalPercentPlayed: Hydrator::float($data['totalPercentPlayed'] ?? null),
                 totalSecondsPlayed: $data['totalSecondsPlayed'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -76,24 +78,24 @@ final class AttentionSpanEvent implements Model
     {
         return Hydrator::withoutNulls([
             'contactId' => $this->contactId,
+            'externalPlayContext' => $this->externalPlayContext,
             'mediaBridgeId' => $this->mediaBridgeId,
             'mediaBridgeObjectCoordinates' => $this->mediaBridgeObjectCoordinates,
             'mediaBridgeObjectTypeId' => $this->mediaBridgeObjectTypeId,
             'mediaName' => $this->mediaName,
             'mediaType' => $this->mediaType,
-            'occurredTimestamp' => $this->occurredTimestamp,
-            'percentRange' => $this->percentRange,
-            'portalId' => $this->portalId,
-            'providerId' => $this->providerId,
-            'sessionId' => $this->sessionId,
-            'totalPercentPlayed' => $this->totalPercentPlayed,
-            'externalPlayContext' => $this->externalPlayContext,
             'mediaUrl' => $this->mediaUrl,
+            'occurredTimestamp' => $this->occurredTimestamp,
             'pageId' => $this->pageId,
             'pageName' => $this->pageName,
             'pageObjectCoordinates' => $this->pageObjectCoordinates,
             'pageUrl' => $this->pageUrl,
+            'percentRange' => $this->percentRange,
+            'portalId' => $this->portalId,
+            'providerId' => $this->providerId,
             'rawData' => $this->rawData,
+            'sessionId' => $this->sessionId,
+            'totalPercentPlayed' => $this->totalPercentPlayed,
             'totalSecondsPlayed' => $this->totalSecondsPlayed,
         ]);
     }

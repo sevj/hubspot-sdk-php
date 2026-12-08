@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema WebhookSubscription.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: appId, createdAt, portalId, updatedAt, webhookUrl.
  */
 final class WebhookSubscription implements Model
 {
     public function __construct(
-        public readonly int $appId,
-        public readonly int $createdAt,
         public readonly int $id,
-        public readonly int $portalId,
-        public readonly int $updatedAt,
-        public readonly string $webhookUrl,
+        public readonly ?int $appId = null,
+        public readonly ?int $createdAt = null,
         public readonly ?int $createdByUserId = null,
+        public readonly ?int $portalId = null,
+        public readonly ?int $updatedAt = null,
+        public readonly ?string $webhookUrl = null,
     ) {
     }
 
@@ -29,13 +31,13 @@ final class WebhookSubscription implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 appId: $data['appId'] ?? null,
                 createdAt: $data['createdAt'] ?? null,
-                id: $data['id'] ?? null,
+                createdByUserId: $data['createdByUserId'] ?? null,
                 portalId: $data['portalId'] ?? null,
                 updatedAt: $data['updatedAt'] ?? null,
                 webhookUrl: $data['webhookUrl'] ?? null,
-                createdByUserId: $data['createdByUserId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,13 +47,13 @@ final class WebhookSubscription implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'appId' => $this->appId,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
+            'createdByUserId' => $this->createdByUserId,
             'portalId' => $this->portalId,
             'updatedAt' => $this->updatedAt,
             'webhookUrl' => $this->webhookUrl,
-            'createdByUserId' => $this->createdByUserId,
         ]);
     }
 

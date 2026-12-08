@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Error.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, correlationId, message.
  */
 final class Error implements Model
 {
@@ -20,12 +22,12 @@ final class Error implements Model
      * @param array<string, string|null>|null $links
      */
     public function __construct(
-        public readonly string $category,
-        public readonly string $correlationId,
-        public readonly string $message,
+        public readonly ?string $category = null,
         public readonly ?array $context = null,
+        public readonly ?string $correlationId = null,
         public readonly ?array $errors = null,
         public readonly ?array $links = null,
+        public readonly ?string $message = null,
         public readonly ?string $subCategory = null,
     ) {
     }
@@ -35,11 +37,11 @@ final class Error implements Model
         try {
             return new self(
                 category: $data['category'] ?? null,
-                correlationId: $data['correlationId'] ?? null,
-                message: $data['message'] ?? null,
                 context: $data['context'] ?? null,
+                correlationId: $data['correlationId'] ?? null,
                 errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail::class)),
                 links: $data['links'] ?? null,
+                message: $data['message'] ?? null,
                 subCategory: $data['subCategory'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -51,11 +53,11 @@ final class Error implements Model
     {
         return Hydrator::withoutNulls([
             'category' => $this->category,
-            'correlationId' => $this->correlationId,
-            'message' => $this->message,
             'context' => $this->context,
+            'correlationId' => $this->correlationId,
             'errors' => $this->errors,
             'links' => $this->links,
+            'message' => $this->message,
             'subCategory' => $this->subCategory,
         ]);
     }

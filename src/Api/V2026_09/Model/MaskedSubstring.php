@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MaskedSubstring.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: end, label, start.
  */
 final class MaskedSubstring implements Model
 {
     public function __construct(
-        public readonly int $end,
-        public readonly string $label,
-        public readonly int $start,
+        public readonly ?int $end = null,
+        public readonly ?string $label = null,
+        public readonly ?int $start = null,
     ) {
     }
 

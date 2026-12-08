@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PriceBookValidateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: errors, isValid.
  */
 final class PriceBookValidateResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail> $errors
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail>|null $errors
      */
     public function __construct(
-        public readonly array $errors,
-        public readonly bool $isValid,
+        public readonly ?array $errors = null,
+        public readonly ?bool $isValid = null,
     ) {
     }
 

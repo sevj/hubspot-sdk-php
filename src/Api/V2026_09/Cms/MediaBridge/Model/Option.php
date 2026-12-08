@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Option.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: description, displayOrder, doubleData, hidden, label, readOnly, value.
  */
 final class Option implements Model
 {
     public function __construct(
-        public readonly string $description,
-        public readonly int $displayOrder,
-        public readonly float $doubleData,
-        public readonly bool $hidden,
-        public readonly string $label,
-        public readonly bool $readOnly,
-        public readonly string $value,
+        public readonly ?string $description = null,
+        public readonly ?int $displayOrder = null,
+        public readonly ?float $doubleData = null,
+        public readonly ?bool $hidden = null,
+        public readonly ?string $label = null,
+        public readonly ?bool $readOnly = null,
+        public readonly ?string $value = null,
     ) {
     }
 

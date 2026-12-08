@@ -11,51 +11,53 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PaymentLinkResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: acceptedPaymentMethods, additionalFormFields, archived, automatedSalesTaxEnabled, checkoutFeeIds, collectFullBillingAddress, collectShippingAddress, completedPurchaseCount, createContractOnPurchase, currencyCode, discountCodeEnabled, discounts, fees, formGuid, includeEmailInSuccessRedirect, isOneTimeUseEnabled, lineItems, paymentLinkName, paymentLinkUrl, state, storePaymentMethodAtCheckout, taxes.
  */
 final class PaymentLinkResponse implements Model
 {
     /**
-     * @param list<'CREDIT_OR_DEBIT_CARD'|'ACH'|'SEPA'|'BACS'|'PADS'|'AFFIRM'|'KLARNA'> $acceptedPaymentMethods
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField> $additionalFormFields
-     * @param list<string> $checkoutFeeIds
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DiscountResponse> $discounts
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeResponse> $fees
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\LineItem> $lineItems
-     * @param 'OFF'|'ON' $state
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxResponse> $taxes
+     * @param list<'CREDIT_OR_DEBIT_CARD'|'ACH'|'SEPA'|'BACS'|'PADS'|'AFFIRM'|'KLARNA'>|null $acceptedPaymentMethods
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField>|null $additionalFormFields
+     * @param list<string>|null $checkoutFeeIds
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DiscountResponse>|null $discounts
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeResponse>|null $fees
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\LineItem>|null $lineItems
+     * @param 'OFF'|'ON'|null $state
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxResponse>|null $taxes
      */
     public function __construct(
-        public readonly array $acceptedPaymentMethods,
-        public readonly array $additionalFormFields,
-        public readonly bool $archived,
-        public readonly bool $automatedSalesTaxEnabled,
-        public readonly array $checkoutFeeIds,
-        public readonly bool $collectFullBillingAddress,
-        public readonly bool $collectShippingAddress,
-        public readonly int $completedPurchaseCount,
-        public readonly bool $createContractOnPurchase,
-        public readonly string $currencyCode,
-        public readonly bool $discountCodeEnabled,
-        public readonly array $discounts,
-        public readonly array $fees,
-        public readonly string $formGuid,
         public readonly string $id,
-        public readonly bool $includeEmailInSuccessRedirect,
-        public readonly bool $isOneTimeUseEnabled,
-        public readonly array $lineItems,
-        public readonly string $paymentLinkName,
-        public readonly string $paymentLinkUrl,
-        public readonly string $state,
-        public readonly bool $storePaymentMethodAtCheckout,
-        public readonly array $taxes,
+        public readonly ?array $acceptedPaymentMethods = null,
+        public readonly ?array $additionalFormFields = null,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?bool $automatedSalesTaxEnabled = null,
         public readonly ?string $businessUnitId = null,
+        public readonly ?array $checkoutFeeIds = null,
+        public readonly ?bool $collectFullBillingAddress = null,
+        public readonly ?bool $collectShippingAddress = null,
+        public readonly ?int $completedPurchaseCount = null,
+        public readonly ?bool $createContractOnPurchase = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $currencyCode = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DealConfigurations $dealConfigurations = null,
         public readonly ?string $descriptionHtml = null,
+        public readonly ?bool $discountCodeEnabled = null,
+        public readonly ?array $discounts = null,
         public readonly ?string $domainId = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\ExpirationSettings $expirationSettings = null,
+        public readonly ?array $fees = null,
+        public readonly ?string $formGuid = null,
+        public readonly ?bool $includeEmailInSuccessRedirect = null,
+        public readonly ?bool $isOneTimeUseEnabled = null,
+        public readonly ?array $lineItems = null,
+        public readonly ?string $paymentLinkName = null,
+        public readonly ?string $paymentLinkUrl = null,
+        public readonly ?string $state = null,
+        public readonly ?bool $storePaymentMethodAtCheckout = null,
         public readonly ?string $successUrl = null,
+        public readonly ?array $taxes = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -64,21 +66,28 @@ final class PaymentLinkResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 acceptedPaymentMethods: $data['acceptedPaymentMethods'] ?? null,
                 additionalFormFields: Hydrator::list($data['additionalFormFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField::class)),
                 archived: $data['archived'] ?? null,
+                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
                 automatedSalesTaxEnabled: $data['automatedSalesTaxEnabled'] ?? null,
+                businessUnitId: $data['businessUnitId'] ?? null,
                 checkoutFeeIds: $data['checkoutFeeIds'] ?? null,
                 collectFullBillingAddress: $data['collectFullBillingAddress'] ?? null,
                 collectShippingAddress: $data['collectShippingAddress'] ?? null,
                 completedPurchaseCount: $data['completedPurchaseCount'] ?? null,
                 createContractOnPurchase: $data['createContractOnPurchase'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 currencyCode: $data['currencyCode'] ?? null,
+                dealConfigurations: Hydrator::model($data['dealConfigurations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DealConfigurations::class),
+                descriptionHtml: $data['descriptionHtml'] ?? null,
                 discountCodeEnabled: $data['discountCodeEnabled'] ?? null,
                 discounts: Hydrator::list($data['discounts'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DiscountResponse::class)),
+                domainId: $data['domainId'] ?? null,
+                expirationSettings: Hydrator::model($data['expirationSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\ExpirationSettings::class),
                 fees: Hydrator::list($data['fees'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeResponse::class)),
                 formGuid: $data['formGuid'] ?? null,
-                id: $data['id'] ?? null,
                 includeEmailInSuccessRedirect: $data['includeEmailInSuccessRedirect'] ?? null,
                 isOneTimeUseEnabled: $data['isOneTimeUseEnabled'] ?? null,
                 lineItems: Hydrator::list($data['lineItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\LineItem::class)),
@@ -86,15 +95,8 @@ final class PaymentLinkResponse implements Model
                 paymentLinkUrl: $data['paymentLinkUrl'] ?? null,
                 state: $data['state'] ?? null,
                 storePaymentMethodAtCheckout: $data['storePaymentMethodAtCheckout'] ?? null,
-                taxes: Hydrator::list($data['taxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxResponse::class)),
-                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
-                businessUnitId: $data['businessUnitId'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                dealConfigurations: Hydrator::model($data['dealConfigurations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DealConfigurations::class),
-                descriptionHtml: $data['descriptionHtml'] ?? null,
-                domainId: $data['domainId'] ?? null,
-                expirationSettings: Hydrator::model($data['expirationSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\ExpirationSettings::class),
                 successUrl: $data['successUrl'] ?? null,
+                taxes: Hydrator::list($data['taxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxResponse::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -105,21 +107,28 @@ final class PaymentLinkResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'acceptedPaymentMethods' => $this->acceptedPaymentMethods,
             'additionalFormFields' => $this->additionalFormFields,
             'archived' => $this->archived,
+            'archivedAt' => $this->archivedAt,
             'automatedSalesTaxEnabled' => $this->automatedSalesTaxEnabled,
+            'businessUnitId' => $this->businessUnitId,
             'checkoutFeeIds' => $this->checkoutFeeIds,
             'collectFullBillingAddress' => $this->collectFullBillingAddress,
             'collectShippingAddress' => $this->collectShippingAddress,
             'completedPurchaseCount' => $this->completedPurchaseCount,
             'createContractOnPurchase' => $this->createContractOnPurchase,
+            'createdAt' => $this->createdAt,
             'currencyCode' => $this->currencyCode,
+            'dealConfigurations' => $this->dealConfigurations,
+            'descriptionHtml' => $this->descriptionHtml,
             'discountCodeEnabled' => $this->discountCodeEnabled,
             'discounts' => $this->discounts,
+            'domainId' => $this->domainId,
+            'expirationSettings' => $this->expirationSettings,
             'fees' => $this->fees,
             'formGuid' => $this->formGuid,
-            'id' => $this->id,
             'includeEmailInSuccessRedirect' => $this->includeEmailInSuccessRedirect,
             'isOneTimeUseEnabled' => $this->isOneTimeUseEnabled,
             'lineItems' => $this->lineItems,
@@ -127,15 +136,8 @@ final class PaymentLinkResponse implements Model
             'paymentLinkUrl' => $this->paymentLinkUrl,
             'state' => $this->state,
             'storePaymentMethodAtCheckout' => $this->storePaymentMethodAtCheckout,
-            'taxes' => $this->taxes,
-            'archivedAt' => $this->archivedAt,
-            'businessUnitId' => $this->businessUnitId,
-            'createdAt' => $this->createdAt,
-            'dealConfigurations' => $this->dealConfigurations,
-            'descriptionHtml' => $this->descriptionHtml,
-            'domainId' => $this->domainId,
-            'expirationSettings' => $this->expirationSettings,
             'successUrl' => $this->successUrl,
+            'taxes' => $this->taxes,
             'updatedAt' => $this->updatedAt,
         ]);
     }

@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicPropertyValidationRuleMap.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: propertyName, propertyValidationRules.
  */
 final class PublicPropertyValidationRuleMap implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule> $propertyValidationRules
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule>|null $propertyValidationRules
      */
     public function __construct(
-        public readonly string $propertyName,
-        public readonly array $propertyValidationRules,
+        public readonly ?string $propertyName = null,
+        public readonly ?array $propertyValidationRules = null,
     ) {
     }
 

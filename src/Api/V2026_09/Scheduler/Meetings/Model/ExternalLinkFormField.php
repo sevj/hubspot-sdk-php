@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalLinkFormField.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: fieldType, isCustom, isRequired, label, name, options, type.
  */
 final class ExternalLinkFormField implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalOption> $options
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalOption>|null $options
      */
     public function __construct(
-        public readonly string $fieldType,
-        public readonly bool $isCustom,
-        public readonly bool $isRequired,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly array $options,
-        public readonly string $type,
+        public readonly ?string $fieldType = null,
+        public readonly ?bool $isCustom = null,
+        public readonly ?bool $isRequired = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?array $options = null,
+        public readonly ?string $type = null,
     ) {
     }
 

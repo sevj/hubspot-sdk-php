@@ -11,25 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Property.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: description, fieldType, groupName, label, name, options, type.
  */
 final class Property implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Option> $options
      * @param 'highly_sensitive'|'non_sensitive'|'sensitive'|null $dataSensitivity
      * @param 'absolute'|'absolute_with_relative'|'time_since'|'time_until'|null $dateDisplayHint
      * @param 'currency'|'duration'|'formatted'|'percentage'|'probability'|'unformatted'|null $numberDisplayHint
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Option>|null $options
      * @param list<string>|null $sensitiveDataCategories
      * @param 'domain_name'|'email'|'ip_address'|'multi_line'|'phone_number'|'physical_address'|'postal_code'|'unformatted_single_line'|null $textDisplayHint
      */
     public function __construct(
-        public readonly string $description,
-        public readonly string $fieldType,
-        public readonly string $groupName,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly array $options,
-        public readonly string $type,
         public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
         public readonly ?bool $calculated = null,
@@ -39,18 +34,25 @@ final class Property implements Model
         public readonly ?string $currencyPropertyName = null,
         public readonly ?string $dataSensitivity = null,
         public readonly ?string $dateDisplayHint = null,
+        public readonly ?string $description = null,
         public readonly ?int $displayOrder = null,
         public readonly ?bool $externalOptions = null,
+        public readonly ?string $fieldType = null,
         public readonly ?bool $formField = null,
+        public readonly ?string $groupName = null,
         public readonly ?bool $hasUniqueValue = null,
         public readonly ?bool $hidden = null,
         public readonly ?bool $hubspotDefined = null,
+        public readonly ?string $label = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PropertyModificationMetadata $modificationMetadata = null,
+        public readonly ?string $name = null,
         public readonly ?string $numberDisplayHint = null,
+        public readonly ?array $options = null,
         public readonly ?string $referencedObjectType = null,
         public readonly ?array $sensitiveDataCategories = null,
         public readonly ?bool $showCurrencySymbol = null,
         public readonly ?string $textDisplayHint = null,
+        public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?string $updatedUserId = null,
     ) {
@@ -60,13 +62,6 @@ final class Property implements Model
     {
         try {
             return new self(
-                description: $data['description'] ?? null,
-                fieldType: $data['fieldType'] ?? null,
-                groupName: $data['groupName'] ?? null,
-                label: $data['label'] ?? null,
-                name: $data['name'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Option::class)),
-                type: $data['type'] ?? null,
                 archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
                 calculated: $data['calculated'] ?? null,
@@ -76,18 +71,25 @@ final class Property implements Model
                 currencyPropertyName: $data['currencyPropertyName'] ?? null,
                 dataSensitivity: $data['dataSensitivity'] ?? null,
                 dateDisplayHint: $data['dateDisplayHint'] ?? null,
+                description: $data['description'] ?? null,
                 displayOrder: $data['displayOrder'] ?? null,
                 externalOptions: $data['externalOptions'] ?? null,
+                fieldType: $data['fieldType'] ?? null,
                 formField: $data['formField'] ?? null,
+                groupName: $data['groupName'] ?? null,
                 hasUniqueValue: $data['hasUniqueValue'] ?? null,
                 hidden: $data['hidden'] ?? null,
                 hubspotDefined: $data['hubspotDefined'] ?? null,
+                label: $data['label'] ?? null,
                 modificationMetadata: Hydrator::model($data['modificationMetadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PropertyModificationMetadata::class),
+                name: $data['name'] ?? null,
                 numberDisplayHint: $data['numberDisplayHint'] ?? null,
+                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Option::class)),
                 referencedObjectType: $data['referencedObjectType'] ?? null,
                 sensitiveDataCategories: $data['sensitiveDataCategories'] ?? null,
                 showCurrencySymbol: $data['showCurrencySymbol'] ?? null,
                 textDisplayHint: $data['textDisplayHint'] ?? null,
+                type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedUserId: $data['updatedUserId'] ?? null,
             );
@@ -99,13 +101,6 @@ final class Property implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'description' => $this->description,
-            'fieldType' => $this->fieldType,
-            'groupName' => $this->groupName,
-            'label' => $this->label,
-            'name' => $this->name,
-            'options' => $this->options,
-            'type' => $this->type,
             'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
             'calculated' => $this->calculated,
@@ -115,18 +110,25 @@ final class Property implements Model
             'currencyPropertyName' => $this->currencyPropertyName,
             'dataSensitivity' => $this->dataSensitivity,
             'dateDisplayHint' => $this->dateDisplayHint,
+            'description' => $this->description,
             'displayOrder' => $this->displayOrder,
             'externalOptions' => $this->externalOptions,
+            'fieldType' => $this->fieldType,
             'formField' => $this->formField,
+            'groupName' => $this->groupName,
             'hasUniqueValue' => $this->hasUniqueValue,
             'hidden' => $this->hidden,
             'hubspotDefined' => $this->hubspotDefined,
+            'label' => $this->label,
             'modificationMetadata' => $this->modificationMetadata,
+            'name' => $this->name,
             'numberDisplayHint' => $this->numberDisplayHint,
+            'options' => $this->options,
             'referencedObjectType' => $this->referencedObjectType,
             'sensitiveDataCategories' => $this->sensitiveDataCategories,
             'showCurrencySymbol' => $this->showCurrencySymbol,
             'textDisplayHint' => $this->textDisplayHint,
+            'type' => $this->type,
             'updatedAt' => $this->updatedAt,
             'updatedUserId' => $this->updatedUserId,
         ]);

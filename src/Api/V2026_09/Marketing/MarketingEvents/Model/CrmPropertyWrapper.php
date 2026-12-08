@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CrmPropertyWrapper.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, value.
  */
 final class CrmPropertyWrapper implements Model
 {
     public function __construct(
-        public readonly string $name,
-        public readonly string $value,
+        public readonly ?string $name = null,
+        public readonly ?string $value = null,
     ) {
     }
 

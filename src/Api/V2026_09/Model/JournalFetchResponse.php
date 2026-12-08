@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema JournalFetchResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: currentOffset, expiresAt, url.
  */
 final class JournalFetchResponse implements Model
 {
     public function __construct(
-        public readonly string $currentOffset,
-        public readonly \DateTimeImmutable $expiresAt,
-        public readonly string $url,
+        public readonly ?string $currentOffset = null,
+        public readonly ?\DateTimeImmutable $expiresAt = null,
+        public readonly ?string $url = null,
     ) {
     }
 

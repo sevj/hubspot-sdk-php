@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardDisplayProperty.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: dataType, label, name, options.
  */
 final class CardDisplayProperty implements Model
 {
     /**
-     * @param 'BOOLEAN'|'CURRENCY'|'DATE'|'DATETIME'|'EMAIL'|'LINK'|'NUMERIC'|'STATUS'|'STRING' $dataType
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\DisplayOption> $options
+     * @param 'BOOLEAN'|'CURRENCY'|'DATE'|'DATETIME'|'EMAIL'|'LINK'|'NUMERIC'|'STATUS'|'STRING'|null $dataType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\DisplayOption>|null $options
      */
     public function __construct(
-        public readonly string $dataType,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly array $options,
+        public readonly ?string $dataType = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?array $options = null,
     ) {
     }
 

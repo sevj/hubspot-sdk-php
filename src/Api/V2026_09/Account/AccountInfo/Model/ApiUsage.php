@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ApiUsage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: collectedAt, currentUsage, fetchStatus, name, usageLimit.
  */
 final class ApiUsage implements Model
 {
     /**
-     * @param 'CACHED'|'FAILURE'|'NOTFOUND'|'SUCCESS'|'TIMEOUT' $fetchStatus
+     * @param 'CACHED'|'FAILURE'|'NOTFOUND'|'SUCCESS'|'TIMEOUT'|null $fetchStatus
      */
     public function __construct(
-        public readonly \DateTimeImmutable $collectedAt,
-        public readonly int $currentUsage,
-        public readonly string $fetchStatus,
-        public readonly string $name,
-        public readonly int $usageLimit,
+        public readonly ?\DateTimeImmutable $collectedAt = null,
+        public readonly ?int $currentUsage = null,
+        public readonly ?string $fetchStatus = null,
+        public readonly ?string $name = null,
         public readonly ?\DateTimeImmutable $resetsAt = null,
+        public readonly ?int $usageLimit = null,
     ) {
     }
 
@@ -35,8 +37,8 @@ final class ApiUsage implements Model
                 currentUsage: $data['currentUsage'] ?? null,
                 fetchStatus: $data['fetchStatus'] ?? null,
                 name: $data['name'] ?? null,
-                usageLimit: $data['usageLimit'] ?? null,
                 resetsAt: Hydrator::dateTime($data['resetsAt'] ?? null),
+                usageLimit: $data['usageLimit'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -50,8 +52,8 @@ final class ApiUsage implements Model
             'currentUsage' => $this->currentUsage,
             'fetchStatus' => $this->fetchStatus,
             'name' => $this->name,
-            'usageLimit' => $this->usageLimit,
             'resetsAt' => $this->resetsAt,
+            'usageLimit' => $this->usageLimit,
         ]);
     }
 

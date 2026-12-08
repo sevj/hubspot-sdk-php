@@ -11,33 +11,35 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PriceBookItemResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: customProperties, productId.
  */
 final class PriceBookItemResponse implements Model
 {
     /**
-     * @param array<string, string|null> $customProperties
      * @param 'ANNUALLY'|'BIWEEKLY'|'MONTHLY'|'PER_FIVE_YEARS'|'PER_FOUR_YEARS'|'PER_SIX_MONTHS'|'PER_THREE_YEARS'|'PER_TWO_YEARS'|'QUARTERLY'|'WEEKLY'|null $billingFrequency
+     * @param array<string, string|null>|null $customProperties
      * @param 'BUNDLE'|'STANDALONE'|'VARIANT'|null $productClassification
      * @param 'INVENTORY'|'NON_INVENTORY'|'SERVICE'|null $productType
      * @param 'AUTOMATICALLY_RENEW'|'FIXED'|null $recurringBillingTerms
      * @param 'active'|'inactive'|null $status
      */
     public function __construct(
-        public readonly array $customProperties,
         public readonly string $id,
-        public readonly string $productId,
         public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
         public readonly ?string $billingFrequency = null,
         public readonly ?string $billingPeriod = null,
         public readonly ?string $costOfGoodsSold = null,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $customProperties = null,
         public readonly ?string $description = null,
         public readonly ?string $images = null,
         public readonly ?string $name = null,
         public readonly ?string $priceBookId = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Pricing $pricing = null,
         public readonly ?string $productClassification = null,
+        public readonly ?string $productId = null,
         public readonly ?string $productType = null,
         public readonly ?string $recurringBillingTerms = null,
         public readonly ?string $sku = null,
@@ -52,21 +54,21 @@ final class PriceBookItemResponse implements Model
     {
         try {
             return new self(
-                customProperties: $data['customProperties'] ?? null,
                 id: $data['id'] ?? null,
-                productId: $data['productId'] ?? null,
                 archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
                 billingFrequency: $data['billingFrequency'] ?? null,
                 billingPeriod: $data['billingPeriod'] ?? null,
                 costOfGoodsSold: $data['costOfGoodsSold'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                customProperties: $data['customProperties'] ?? null,
                 description: $data['description'] ?? null,
                 images: $data['images'] ?? null,
                 name: $data['name'] ?? null,
                 priceBookId: $data['priceBookId'] ?? null,
                 pricing: Hydrator::model($data['pricing'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Pricing::class),
                 productClassification: $data['productClassification'] ?? null,
+                productId: $data['productId'] ?? null,
                 productType: $data['productType'] ?? null,
                 recurringBillingTerms: $data['recurringBillingTerms'] ?? null,
                 sku: $data['sku'] ?? null,
@@ -83,21 +85,21 @@ final class PriceBookItemResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'customProperties' => $this->customProperties,
             'id' => $this->id,
-            'productId' => $this->productId,
             'archived' => $this->archived,
             'archivedAt' => $this->archivedAt,
             'billingFrequency' => $this->billingFrequency,
             'billingPeriod' => $this->billingPeriod,
             'costOfGoodsSold' => $this->costOfGoodsSold,
             'createdAt' => $this->createdAt,
+            'customProperties' => $this->customProperties,
             'description' => $this->description,
             'images' => $this->images,
             'name' => $this->name,
             'priceBookId' => $this->priceBookId,
             'pricing' => $this->pricing,
             'productClassification' => $this->productClassification,
+            'productId' => $this->productId,
             'productType' => $this->productType,
             'recurringBillingTerms' => $this->recurringBillingTerms,
             'sku' => $this->sku,

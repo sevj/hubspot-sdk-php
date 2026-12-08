@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema DealConfigurations.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createNewDealOnPurchase.
  */
 final class DealConfigurations implements Model
 {
     public function __construct(
-        public readonly bool $createNewDealOnPurchase,
+        public readonly ?bool $createNewDealOnPurchase = null,
         public readonly ?string $pipelineStageId = null,
     ) {
     }

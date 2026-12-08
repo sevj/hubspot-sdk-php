@@ -77,9 +77,19 @@ final class ErrorsAndRateLimitTest extends TestCase
         self::assertSame([42, 41], $seen);
     }
 
-    public function testUnexpectedResponseShapeRaisesHydrationException(): void
+    public function testResponseFieldsOtherThanIdMayBeMissing(): void
     {
         $this->queue(200, ['id' => '1']);
+
+        $contact = $this->hubspot->v2026_09()->crm()->contacts()->get('1');
+
+        self::assertSame('1', $contact->id);
+        self::assertNull($contact->createdAt, 'required by the spec, but HubSpot omits such fields: typed nullable');
+    }
+
+    public function testResponseWithoutIdRaisesHydrationException(): void
+    {
+        $this->queue(200, ['properties' => []]);
 
         $this->expectException(HydrationException::class);
         $this->hubspot->v2026_09()->crm()->contacts()->get('1');

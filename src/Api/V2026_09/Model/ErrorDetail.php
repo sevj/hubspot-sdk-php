@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ErrorDetail.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: message.
  */
 final class ErrorDetail implements Model
 {
@@ -18,10 +20,10 @@ final class ErrorDetail implements Model
      * @param array<string, list<string>|null>|null $context
      */
     public function __construct(
-        public readonly string $message,
         public readonly ?string $code = null,
         public readonly ?array $context = null,
         public readonly ?string $in = null,
+        public readonly ?string $message = null,
         public readonly ?string $subCategory = null,
     ) {
     }
@@ -30,10 +32,10 @@ final class ErrorDetail implements Model
     {
         try {
             return new self(
-                message: $data['message'] ?? null,
                 code: $data['code'] ?? null,
                 context: $data['context'] ?? null,
                 in: $data['in'] ?? null,
+                message: $data['message'] ?? null,
                 subCategory: $data['subCategory'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -44,10 +46,10 @@ final class ErrorDetail implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'message' => $this->message,
             'code' => $this->code,
             'context' => $this->context,
             'in' => $this->in,
+            'message' => $this->message,
             'subCategory' => $this->subCategory,
         ]);
     }

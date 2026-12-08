@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicActionLabels.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actionName.
  */
 final class PublicActionLabels implements Model
 {
@@ -22,9 +24,9 @@ final class PublicActionLabels implements Model
      * @param array<string, string|null>|null $outputFieldLabels
      */
     public function __construct(
-        public readonly string $actionName,
         public readonly ?string $actionCardContent = null,
         public readonly ?string $actionDescription = null,
+        public readonly ?string $actionName = null,
         public readonly ?string $appDisplayName = null,
         public readonly ?array $executionRules = null,
         public readonly ?array $inputFieldDescriptions = null,
@@ -38,9 +40,9 @@ final class PublicActionLabels implements Model
     {
         try {
             return new self(
-                actionName: $data['actionName'] ?? null,
                 actionCardContent: $data['actionCardContent'] ?? null,
                 actionDescription: $data['actionDescription'] ?? null,
+                actionName: $data['actionName'] ?? null,
                 appDisplayName: $data['appDisplayName'] ?? null,
                 executionRules: $data['executionRules'] ?? null,
                 inputFieldDescriptions: $data['inputFieldDescriptions'] ?? null,
@@ -56,9 +58,9 @@ final class PublicActionLabels implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'actionName' => $this->actionName,
             'actionCardContent' => $this->actionCardContent,
             'actionDescription' => $this->actionDescription,
+            'actionName' => $this->actionName,
             'appDisplayName' => $this->appDisplayName,
             'executionRules' => $this->executionRules,
             'inputFieldDescriptions' => $this->inputFieldDescriptions,

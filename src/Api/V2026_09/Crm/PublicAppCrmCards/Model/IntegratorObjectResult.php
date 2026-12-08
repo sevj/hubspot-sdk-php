@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IntegratorObjectResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actions, title, tokens.
  */
 final class IntegratorObjectResult implements Model
 {
     /**
-     * @param list<mixed> $actions
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\ObjectToken> $tokens
+     * @param list<mixed>|null $actions
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\ObjectToken>|null $tokens
      */
     public function __construct(
-        public readonly array $actions,
         public readonly string $id,
-        public readonly string $title,
-        public readonly array $tokens,
+        public readonly ?array $actions = null,
         public readonly ?string $linkUrl = null,
+        public readonly ?string $title = null,
+        public readonly ?array $tokens = null,
     ) {
     }
 
@@ -31,11 +33,11 @@ final class IntegratorObjectResult implements Model
     {
         try {
             return new self(
-                actions: $data['actions'] ?? null,
                 id: $data['id'] ?? null,
+                actions: $data['actions'] ?? null,
+                linkUrl: $data['linkUrl'] ?? null,
                 title: $data['title'] ?? null,
                 tokens: Hydrator::list($data['tokens'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\ObjectToken::class)),
-                linkUrl: $data['linkUrl'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,11 +47,11 @@ final class IntegratorObjectResult implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'actions' => $this->actions,
             'id' => $this->id,
+            'actions' => $this->actions,
+            'linkUrl' => $this->linkUrl,
             'title' => $this->title,
             'tokens' => $this->tokens,
-            'linkUrl' => $this->linkUrl,
         ]);
     }
 

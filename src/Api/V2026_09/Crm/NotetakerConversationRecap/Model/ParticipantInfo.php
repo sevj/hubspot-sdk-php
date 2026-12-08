@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ParticipantInfo.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isHost, name.
  */
 final class ParticipantInfo implements Model
 {
     public function __construct(
-        public readonly bool $isHost,
-        public readonly string $name,
         public readonly ?string $email = null,
+        public readonly ?bool $isHost = null,
+        public readonly ?string $name = null,
         public readonly ?string $phoneNumber = null,
     ) {
     }
@@ -26,9 +28,9 @@ final class ParticipantInfo implements Model
     {
         try {
             return new self(
+                email: $data['email'] ?? null,
                 isHost: $data['isHost'] ?? null,
                 name: $data['name'] ?? null,
-                email: $data['email'] ?? null,
                 phoneNumber: $data['phoneNumber'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -39,9 +41,9 @@ final class ParticipantInfo implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'email' => $this->email,
             'isHost' => $this->isHost,
             'name' => $this->name,
-            'email' => $this->email,
             'phoneNumber' => $this->phoneNumber,
         ]);
     }

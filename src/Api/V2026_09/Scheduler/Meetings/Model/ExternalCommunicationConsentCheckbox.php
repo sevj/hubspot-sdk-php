@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalCommunicationConsentCheckbox.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: communicationTypeId, label, required.
  */
 final class ExternalCommunicationConsentCheckbox implements Model
 {
     public function __construct(
-        public readonly string $communicationTypeId,
-        public readonly string $label,
-        public readonly bool $required,
+        public readonly ?string $communicationTypeId = null,
+        public readonly ?string $label = null,
+        public readonly ?bool $required = null,
     ) {
     }
 

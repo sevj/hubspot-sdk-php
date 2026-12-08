@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema LimitAndUsageForObjectType.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: limit, objectTypeId, percentage, pluralLabel, singularLabel, usage.
  */
 final class LimitAndUsageForObjectType implements Model
 {
     public function __construct(
-        public readonly int $limit,
-        public readonly string $objectTypeId,
-        public readonly float $percentage,
-        public readonly string $pluralLabel,
-        public readonly string $singularLabel,
-        public readonly int $usage,
+        public readonly ?int $limit = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?float $percentage = null,
+        public readonly ?string $pluralLabel = null,
+        public readonly ?string $singularLabel = null,
+        public readonly ?int $usage = null,
     ) {
     }
 

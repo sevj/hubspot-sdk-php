@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationRecordLimitResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: atLimitFromRecordSamples, limit, nearLimitFromRecordSamples, totalRecordsAtLimit, totalRecordsNearLimit.
  */
 final class AssociationRecordLimitResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AtLimitRecordSample> $atLimitFromRecordSamples
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\NearLimitRecordSample> $nearLimitFromRecordSamples
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AtLimitRecordSample>|null $atLimitFromRecordSamples
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\NearLimitRecordSample>|null $nearLimitFromRecordSamples
      */
     public function __construct(
-        public readonly array $atLimitFromRecordSamples,
-        public readonly int $limit,
-        public readonly array $nearLimitFromRecordSamples,
-        public readonly int $totalRecordsAtLimit,
-        public readonly int $totalRecordsNearLimit,
+        public readonly ?array $atLimitFromRecordSamples = null,
+        public readonly ?int $limit = null,
+        public readonly ?array $nearLimitFromRecordSamples = null,
+        public readonly ?int $totalRecordsAtLimit = null,
+        public readonly ?int $totalRecordsNearLimit = null,
     ) {
     }
 

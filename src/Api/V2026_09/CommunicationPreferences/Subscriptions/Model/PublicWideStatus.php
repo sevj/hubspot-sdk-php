@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicWideStatus.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: channel, status, subscriberIdString, timestamp, wideStatusType.
  */
 final class PublicWideStatus implements Model
 {
     /**
-     * @param 'EMAIL' $channel
-     * @param 'NOT_SPECIFIED'|'SUBSCRIBED'|'UNSUBSCRIBED' $status
-     * @param 'BUSINESS_UNIT_WIDE'|'PORTAL_WIDE' $wideStatusType
+     * @param 'EMAIL'|null $channel
+     * @param 'NOT_SPECIFIED'|'SUBSCRIBED'|'UNSUBSCRIBED'|null $status
+     * @param 'BUSINESS_UNIT_WIDE'|'PORTAL_WIDE'|null $wideStatusType
      */
     public function __construct(
-        public readonly string $channel,
-        public readonly string $status,
-        public readonly string $subscriberIdString,
-        public readonly \DateTimeImmutable $timestamp,
-        public readonly string $wideStatusType,
         public readonly ?int $businessUnitId = null,
+        public readonly ?string $channel = null,
+        public readonly ?string $status = null,
+        public readonly ?string $subscriberIdString = null,
+        public readonly ?\DateTimeImmutable $timestamp = null,
+        public readonly ?string $wideStatusType = null,
     ) {
     }
 
@@ -33,12 +35,12 @@ final class PublicWideStatus implements Model
     {
         try {
             return new self(
+                businessUnitId: $data['businessUnitId'] ?? null,
                 channel: $data['channel'] ?? null,
                 status: $data['status'] ?? null,
                 subscriberIdString: $data['subscriberIdString'] ?? null,
                 timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
                 wideStatusType: $data['wideStatusType'] ?? null,
-                businessUnitId: $data['businessUnitId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,12 +50,12 @@ final class PublicWideStatus implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'businessUnitId' => $this->businessUnitId,
             'channel' => $this->channel,
             'status' => $this->status,
             'subscriberIdString' => $this->subscriberIdString,
             'timestamp' => $this->timestamp,
             'wideStatusType' => $this->wideStatusType,
-            'businessUnitId' => $this->businessUnitId,
         ]);
     }
 

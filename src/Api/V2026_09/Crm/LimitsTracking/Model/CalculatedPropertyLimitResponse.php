@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CalculatedPropertyLimitResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: byObjectType, overallLimit, overallPercentage, overallUsage.
  */
 final class CalculatedPropertyLimitResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\UsageForObjectType> $byObjectType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\UsageForObjectType>|null $byObjectType
      */
     public function __construct(
-        public readonly array $byObjectType,
-        public readonly int $overallLimit,
-        public readonly float $overallPercentage,
-        public readonly int $overallUsage,
+        public readonly ?array $byObjectType = null,
+        public readonly ?int $overallLimit = null,
+        public readonly ?float $overallPercentage = null,
+        public readonly ?int $overallUsage = null,
     ) {
     }
 

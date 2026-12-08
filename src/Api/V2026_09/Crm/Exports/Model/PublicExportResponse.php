@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicExportResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, exportState, exportType, objectProperties, objectType, updatedAt.
  */
 final class PublicExportResponse implements Model
 {
     /**
-     * @param 'CANCELED'|'CONFLICT'|'DEFERRED'|'DELETED'|'DONE'|'ENQUEUED'|'FAILED'|'PENDING_APPROVAL'|'PROCESSING' $exportState
-     * @param 'LIST'|'VIEW' $exportType
-     * @param list<string> $objectProperties
+     * @param 'CANCELED'|'CONFLICT'|'DEFERRED'|'DELETED'|'DONE'|'ENQUEUED'|'FAILED'|'PENDING_APPROVAL'|'PROCESSING'|null $exportState
+     * @param 'LIST'|'VIEW'|null $exportType
+     * @param list<string>|null $objectProperties
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $exportState,
-        public readonly string $exportType,
         public readonly string $id,
-        public readonly array $objectProperties,
-        public readonly string $objectType,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $exportName = null,
+        public readonly ?string $exportState = null,
+        public readonly ?string $exportType = null,
+        public readonly ?array $objectProperties = null,
+        public readonly ?string $objectType = null,
         public readonly ?int $recordCount = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -36,15 +38,15 @@ final class PublicExportResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                exportName: $data['exportName'] ?? null,
                 exportState: $data['exportState'] ?? null,
                 exportType: $data['exportType'] ?? null,
-                id: $data['id'] ?? null,
                 objectProperties: $data['objectProperties'] ?? null,
                 objectType: $data['objectType'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                exportName: $data['exportName'] ?? null,
                 recordCount: $data['recordCount'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -54,15 +56,15 @@ final class PublicExportResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
+            'exportName' => $this->exportName,
             'exportState' => $this->exportState,
             'exportType' => $this->exportType,
-            'id' => $this->id,
             'objectProperties' => $this->objectProperties,
             'objectType' => $this->objectType,
-            'updatedAt' => $this->updatedAt,
-            'exportName' => $this->exportName,
             'recordCount' => $this->recordCount,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

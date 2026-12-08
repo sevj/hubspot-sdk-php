@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AssociationSpec.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associationCategory, associationTypeId.
  */
 final class AssociationSpec implements Model
 {
     /**
-     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK' $associationCategory
+     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK'|null $associationCategory
      */
     public function __construct(
-        public readonly string $associationCategory,
-        public readonly int $associationTypeId,
+        public readonly ?string $associationCategory = null,
+        public readonly ?int $associationTypeId = null,
     ) {
     }
 

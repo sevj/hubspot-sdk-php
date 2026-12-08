@@ -43,7 +43,19 @@ final class Generator
         $files += (new ClientEmitter($version, $versionNs))->emit($apis);
 
         // Models: everything reachable from the operations, transitively.
-        $modelEmitter = new ModelEmitter($types, $version, $this->overrides['schemas'] ?? []);
+        // Models reachable from a response get nullable fields: HubSpot often omits "required" ones.
+        $responseModels = $apiEmitter->responseModels;
+        $queue = array_keys($responseModels);
+        while ($queue !== []) {
+            [$spec, $name] = $registry->origin(array_pop($queue));
+            foreach ($types->referencedModels($spec->schema($name) ?? [], $spec) as $child) {
+                if (!isset($responseModels[$child])) {
+                    $responseModels[$child] = true;
+                    $queue[] = $child;
+                }
+            }
+        }
+        $modelEmitter = new ModelEmitter($types, $version, $this->overrides['schemas'] ?? [], $responseModels);
         $done = [];
         while ($pending = array_diff_key($types->models, $done)) {
             foreach (array_keys($pending) as $fqcn) {

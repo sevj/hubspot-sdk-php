@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicPropertyValidationRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: ruleArguments, ruleType.
  */
 final class PublicPropertyValidationRule implements Model
 {
     /**
-     * @param list<string> $ruleArguments
-     * @param 'AFTER_DATETIME_DURATION'|'AFTER_DURATION'|'ALPHANUMERIC'|'BEFORE_DATETIME_DURATION'|'BEFORE_DURATION'|'DAYS_OF_WEEK'|'DECIMAL'|'DOMAIN'|'EMAIL'|'EMAIL_ALLOWED_DOMAINS'|'EMAIL_BLOCKED_DOMAINS'|'END_DATE'|'END_DATETIME'|'FORMAT'|'MAX_LENGTH'|'MAX_NUMBER'|'MIN_LENGTH'|'MIN_NUMBER'|'PHONE_NUMBER_WITH_EXPLICIT_COUNTRY_CODE'|'REGEX'|'SPECIAL_CHARACTERS'|'START_DATE'|'START_DATETIME'|'URL'|'URL_ALLOWED_DOMAINS'|'URL_BLOCKED_DOMAINS'|'WHITESPACE' $ruleType
+     * @param list<string>|null $ruleArguments
+     * @param 'AFTER_DATETIME_DURATION'|'AFTER_DURATION'|'ALPHANUMERIC'|'BEFORE_DATETIME_DURATION'|'BEFORE_DURATION'|'DAYS_OF_WEEK'|'DECIMAL'|'DOMAIN'|'EMAIL'|'EMAIL_ALLOWED_DOMAINS'|'EMAIL_BLOCKED_DOMAINS'|'END_DATE'|'END_DATETIME'|'FORMAT'|'MAX_LENGTH'|'MAX_NUMBER'|'MIN_LENGTH'|'MIN_NUMBER'|'PHONE_NUMBER_WITH_EXPLICIT_COUNTRY_CODE'|'REGEX'|'SPECIAL_CHARACTERS'|'START_DATE'|'START_DATETIME'|'URL'|'URL_ALLOWED_DOMAINS'|'URL_BLOCKED_DOMAINS'|'WHITESPACE'|null $ruleType
      */
     public function __construct(
-        public readonly array $ruleArguments,
-        public readonly string $ruleType,
+        public readonly ?array $ruleArguments = null,
+        public readonly ?string $ruleType = null,
         public readonly ?bool $shouldApplyNormalization = null,
     ) {
     }

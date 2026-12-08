@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicTaskSeriesResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: properties, series.
  */
 final class PublicTaskSeriesResponse implements Model
 {
     /**
-     * @param array<string, string|null> $properties
+     * @param array<string, string|null>|null $properties
      */
     public function __construct(
         public readonly string $id,
-        public readonly array $properties,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeries $series,
         public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $properties = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeries $series = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
@@ -31,9 +33,9 @@ final class PublicTaskSeriesResponse implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 properties: $data['properties'] ?? null,
                 series: Hydrator::model($data['series'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeries::class),
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -45,9 +47,9 @@ final class PublicTaskSeriesResponse implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
             'properties' => $this->properties,
             'series' => $this->series,
-            'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,
         ]);
     }

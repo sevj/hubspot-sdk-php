@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicEmail.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isAb.
  */
 final class PublicEmail implements Model
 {
@@ -25,7 +27,6 @@ final class PublicEmail implements Model
      * @param list<string>|null $workflowNames
      */
     public function __construct(
-        public readonly bool $isAb,
         public readonly ?string $activeDomain = null,
         public readonly ?array $allEmailCampaignIds = null,
         public readonly ?bool $archived = null,
@@ -45,6 +46,7 @@ final class PublicEmail implements Model
         public readonly ?int $folderIdV2 = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmailFromDetails $from = null,
         public readonly ?string $id = null,
+        public readonly ?bool $isAb = null,
         public readonly ?bool $isPublished = null,
         public readonly ?bool $isTransactional = null,
         public readonly ?bool $jitterSendTime = null,
@@ -81,7 +83,6 @@ final class PublicEmail implements Model
     {
         try {
             return new self(
-                isAb: $data['isAb'] ?? null,
                 activeDomain: $data['activeDomain'] ?? null,
                 allEmailCampaignIds: $data['allEmailCampaignIds'] ?? null,
                 archived: $data['archived'] ?? null,
@@ -101,6 +102,7 @@ final class PublicEmail implements Model
                 folderIdV2: $data['folderIdV2'] ?? null,
                 from: Hydrator::model($data['from'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmailFromDetails::class),
                 id: $data['id'] ?? null,
+                isAb: $data['isAb'] ?? null,
                 isPublished: $data['isPublished'] ?? null,
                 isTransactional: $data['isTransactional'] ?? null,
                 jitterSendTime: $data['jitterSendTime'] ?? null,
@@ -139,7 +141,6 @@ final class PublicEmail implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'isAb' => $this->isAb,
             'activeDomain' => $this->activeDomain,
             'allEmailCampaignIds' => $this->allEmailCampaignIds,
             'archived' => $this->archived,
@@ -159,6 +160,7 @@ final class PublicEmail implements Model
             'folderIdV2' => $this->folderIdV2,
             'from' => $this->from,
             'id' => $this->id,
+            'isAb' => $this->isAb,
             'isPublished' => $this->isPublished,
             'isTransactional' => $this->isTransactional,
             'jitterSendTime' => $this->jitterSendTime,

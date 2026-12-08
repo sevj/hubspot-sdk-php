@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SubscriberEmailResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: email, vid.
  */
 final class SubscriberEmailResponse implements Model
 {
     public function __construct(
-        public readonly string $email,
-        public readonly int $vid,
+        public readonly ?string $email = null,
+        public readonly ?int $vid = null,
     ) {
     }
 

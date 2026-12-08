@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FilterResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, filter.
  */
 final class FilterResponse implements Model
 {
     public function __construct(
-        public readonly int $createdAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\Filter $filter,
         public readonly int $id,
+        public readonly ?int $createdAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\Filter $filter = null,
     ) {
     }
 
@@ -25,9 +27,9 @@ final class FilterResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: $data['createdAt'] ?? null,
                 filter: Hydrator::model($data['filter'] ?? null, \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\Filter::class),
-                id: $data['id'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -37,9 +39,9 @@ final class FilterResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'filter' => $this->filter,
-            'id' => $this->id,
         ]);
     }
 

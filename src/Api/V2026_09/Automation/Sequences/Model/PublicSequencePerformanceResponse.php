@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequencePerformanceResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: sequenceId, statusByStep, steps, summary, timeline.
  */
 final class PublicSequencePerformanceResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentStatusByStepResponse> $statusByStep
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepPerformanceResponse> $steps
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceTimelinePointResponse> $timeline
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentStatusByStepResponse>|null $statusByStep
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepPerformanceResponse>|null $steps
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceTimelinePointResponse>|null $timeline
      */
     public function __construct(
-        public readonly string $sequenceId,
-        public readonly array $statusByStep,
-        public readonly array $steps,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceSummaryResponse $summary,
-        public readonly array $timeline,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceCompanyMetricsResponse $companyMetrics = null,
+        public readonly ?string $sequenceId = null,
+        public readonly ?array $statusByStep = null,
+        public readonly ?array $steps = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceSummaryResponse $summary = null,
+        public readonly ?array $timeline = null,
     ) {
     }
 
@@ -33,12 +35,12 @@ final class PublicSequencePerformanceResponse implements Model
     {
         try {
             return new self(
+                companyMetrics: Hydrator::model($data['companyMetrics'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceCompanyMetricsResponse::class),
                 sequenceId: $data['sequenceId'] ?? null,
                 statusByStep: Hydrator::list($data['statusByStep'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentStatusByStepResponse::class)),
                 steps: Hydrator::list($data['steps'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepPerformanceResponse::class)),
                 summary: Hydrator::model($data['summary'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceSummaryResponse::class),
                 timeline: Hydrator::list($data['timeline'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceTimelinePointResponse::class)),
-                companyMetrics: Hydrator::model($data['companyMetrics'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceCompanyMetricsResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,12 +50,12 @@ final class PublicSequencePerformanceResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'companyMetrics' => $this->companyMetrics,
             'sequenceId' => $this->sequenceId,
             'statusByStep' => $this->statusByStep,
             'steps' => $this->steps,
             'summary' => $this->summary,
             'timeline' => $this->timeline,
-            'companyMetrics' => $this->companyMetrics,
         ]);
     }
 

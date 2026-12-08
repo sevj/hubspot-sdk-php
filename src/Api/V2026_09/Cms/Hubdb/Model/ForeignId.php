@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ForeignId.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, type.
  */
 final class ForeignId implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
-        public readonly string $type,
+        public readonly ?string $name = null,
+        public readonly ?string $type = null,
     ) {
     }
 

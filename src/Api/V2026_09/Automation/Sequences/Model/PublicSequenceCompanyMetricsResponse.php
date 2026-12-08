@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceCompanyMetricsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: companiesEngaged, companiesEnrolled, companiesScheduledMeeting, contactsEnrolledWithCompanyId.
  */
 final class PublicSequenceCompanyMetricsResponse implements Model
 {
     public function __construct(
-        public readonly int $companiesEngaged,
-        public readonly int $companiesEnrolled,
-        public readonly int $companiesScheduledMeeting,
-        public readonly int $contactsEnrolledWithCompanyId,
+        public readonly ?int $companiesEngaged = null,
+        public readonly ?int $companiesEnrolled = null,
+        public readonly ?int $companiesScheduledMeeting = null,
+        public readonly ?int $contactsEnrolledWithCompanyId = null,
     ) {
     }
 

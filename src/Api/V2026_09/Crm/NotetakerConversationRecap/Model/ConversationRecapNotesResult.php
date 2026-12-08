@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ConversationRecapNotesResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: status.
  */
 final class ConversationRecapNotesResult implements Model
 {
     /**
-     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED' $status
+     * @param 'FAILED'|'IN_PROGRESS'|'NOT_FOUND'|'NOT_SUPPORTED'|'SUCCEEDED'|null $status
      */
     public function __construct(
-        public readonly string $status,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\StandardError $error = null,
+        public readonly ?string $status = null,
         public readonly ?string $value = null,
     ) {
     }
@@ -28,8 +30,8 @@ final class ConversationRecapNotesResult implements Model
     {
         try {
             return new self(
-                status: $data['status'] ?? null,
                 error: Hydrator::model($data['error'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
+                status: $data['status'] ?? null,
                 value: $data['value'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -40,8 +42,8 @@ final class ConversationRecapNotesResult implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'status' => $this->status,
             'error' => $this->error,
+            'status' => $this->status,
             'value' => $this->value,
         ]);
     }

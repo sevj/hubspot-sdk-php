@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicGovernanceValidationRules.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: noBackwardsMovementRule, noSkippingStagesRule, objectCreationRule.
  */
 final class PublicGovernanceValidationRules implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicSequenceValidationRule $noBackwardsMovementRule,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicSequenceValidationRule $noSkippingStagesRule,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectCreationRule $objectCreationRule,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicSequenceValidationRule $noBackwardsMovementRule = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicSequenceValidationRule $noSkippingStagesRule = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectCreationRule $objectCreationRule = null,
     ) {
     }
 

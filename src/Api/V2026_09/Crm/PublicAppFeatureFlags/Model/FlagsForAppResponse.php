@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FlagsForAppResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: flagsForApp.
  */
 final class FlagsForAppResponse implements Model
 {
     /**
-     * @param list<string> $flagsForApp
+     * @param list<string>|null $flagsForApp
      */
     public function __construct(
-        public readonly array $flagsForApp,
+        public readonly ?array $flagsForApp = null,
     ) {
     }
 

@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CollectionResponseWithTotalPublicChannel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: results, total.
  */
 final class CollectionResponseWithTotalPublicChannel implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel> $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel>|null $results
      */
     public function __construct(
-        public readonly array $results,
-        public readonly int $total,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Paging $paging = null,
+        public readonly ?array $results = null,
+        public readonly ?int $total = null,
     ) {
     }
 
@@ -28,9 +30,9 @@ final class CollectionResponseWithTotalPublicChannel implements Model
     {
         try {
             return new self(
+                paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Paging::class),
                 results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel::class)),
                 total: $data['total'] ?? null,
-                paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Paging::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -40,9 +42,9 @@ final class CollectionResponseWithTotalPublicChannel implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'paging' => $this->paging,
             'results' => $this->results,
             'total' => $this->total,
-            'paging' => $this->paging,
         ]);
     }
 

@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EventVisibilityResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, visibilitySettings.
  */
 final class EventVisibilityResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange> $visibilitySettings
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange>|null $visibilitySettings
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly array $visibilitySettings,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $visibilitySettings = null,
     ) {
     }
 

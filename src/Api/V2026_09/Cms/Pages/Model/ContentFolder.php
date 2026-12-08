@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ContentFolder.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, created, deletedAt, name, parentFolderId, updated.
  */
 final class ContentFolder implements Model
 {
     public function __construct(
-        public readonly int $category,
-        public readonly \DateTimeImmutable $created,
-        public readonly \DateTimeImmutable $deletedAt,
         public readonly string $id,
-        public readonly string $name,
-        public readonly int $parentFolderId,
-        public readonly \DateTimeImmutable $updated,
+        public readonly ?int $category = null,
+        public readonly ?\DateTimeImmutable $created = null,
+        public readonly ?\DateTimeImmutable $deletedAt = null,
+        public readonly ?string $name = null,
+        public readonly ?int $parentFolderId = null,
+        public readonly ?\DateTimeImmutable $updated = null,
     ) {
     }
 
@@ -29,10 +31,10 @@ final class ContentFolder implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 category: $data['category'] ?? null,
                 created: Hydrator::dateTime($data['created'] ?? null),
                 deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
-                id: $data['id'] ?? null,
                 name: $data['name'] ?? null,
                 parentFolderId: $data['parentFolderId'] ?? null,
                 updated: Hydrator::dateTime($data['updated'] ?? null),
@@ -45,10 +47,10 @@ final class ContentFolder implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'category' => $this->category,
             'created' => $this->created,
             'deletedAt' => $this->deletedAt,
-            'id' => $this->id,
             'name' => $this->name,
             'parentFolderId' => $this->parentFolderId,
             'updated' => $this->updated,

@@ -11,27 +11,29 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicImportResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, mappedObjectTypeIds, metadata, optOutImport, state, updatedAt.
  */
 final class PublicImportResponse implements Model
 {
     /**
-     * @param list<string> $mappedObjectTypeIds
-     * @param 'CANCELED'|'DEFERRED'|'DONE'|'FAILED'|'PROCESSING'|'REVERTED'|'STARTED' $state
      * @param array<string, mixed>|null $importRequestJson
      * @param 'API'|'CRM_UI'|'IMPORT'|'MOBILE_ANDROID'|'MOBILE_IOS'|'SALESFORCE'|null $importSource
+     * @param list<string>|null $mappedObjectTypeIds
+     * @param 'CANCELED'|'DEFERRED'|'DONE'|'FAILED'|'PROCESSING'|'REVERTED'|'STARTED'|null $state
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly array $mappedObjectTypeIds,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportMetadata $metadata,
-        public readonly bool $optOutImport,
-        public readonly string $state,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?string $importName = null,
         public readonly ?array $importRequestJson = null,
         public readonly ?string $importSource = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\ImportTemplate $importTemplate = null,
+        public readonly ?array $mappedObjectTypeIds = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportMetadata $metadata = null,
+        public readonly ?bool $optOutImport = null,
+        public readonly ?string $state = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -39,17 +41,17 @@ final class PublicImportResponse implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
+                importName: $data['importName'] ?? null,
+                importRequestJson: $data['importRequestJson'] ?? null,
+                importSource: $data['importSource'] ?? null,
+                importTemplate: Hydrator::model($data['importTemplate'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\ImportTemplate::class),
                 mappedObjectTypeIds: $data['mappedObjectTypeIds'] ?? null,
                 metadata: Hydrator::model($data['metadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportMetadata::class),
                 optOutImport: $data['optOutImport'] ?? null,
                 state: $data['state'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                importName: $data['importName'] ?? null,
-                importRequestJson: $data['importRequestJson'] ?? null,
-                importSource: $data['importSource'] ?? null,
-                importTemplate: Hydrator::model($data['importTemplate'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\ImportTemplate::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -59,17 +61,17 @@ final class PublicImportResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
+            'importName' => $this->importName,
+            'importRequestJson' => $this->importRequestJson,
+            'importSource' => $this->importSource,
+            'importTemplate' => $this->importTemplate,
             'mappedObjectTypeIds' => $this->mappedObjectTypeIds,
             'metadata' => $this->metadata,
             'optOutImport' => $this->optOutImport,
             'state' => $this->state,
             'updatedAt' => $this->updatedAt,
-            'importName' => $this->importName,
-            'importRequestJson' => $this->importRequestJson,
-            'importSource' => $this->importSource,
-            'importTemplate' => $this->importTemplate,
         ]);
     }
 

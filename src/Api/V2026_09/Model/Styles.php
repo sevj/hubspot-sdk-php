@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Styles.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: backgroundColor, backgroundGradient, backgroundImage, flexboxPositioning, forceFullWidthSection, maxWidthSectionCentering, verticalAlignment.
  */
 final class Styles implements Model
 {
     /**
-     * @param 'BOTTOM_CENTER'|'BOTTOM_LEFT'|'BOTTOM_RIGHT'|'MIDDLE_CENTER'|'MIDDLE_LEFT'|'MIDDLE_RIGHT'|'TOP_CENTER'|'TOP_LEFT'|'TOP_RIGHT' $flexboxPositioning
-     * @param 'BOTTOM'|'MIDDLE'|'TOP' $verticalAlignment
      * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles|null>|null $breakpointStyles
+     * @param 'BOTTOM_CENTER'|'BOTTOM_LEFT'|'BOTTOM_RIGHT'|'MIDDLE_CENTER'|'MIDDLE_LEFT'|'MIDDLE_RIGHT'|'TOP_CENTER'|'TOP_LEFT'|'TOP_RIGHT'|null $flexboxPositioning
+     * @param 'BOTTOM'|'MIDDLE'|'TOP'|null $verticalAlignment
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor $backgroundColor,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Gradient $backgroundGradient,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\BackgroundImage $backgroundImage,
-        public readonly string $flexboxPositioning,
-        public readonly bool $forceFullWidthSection,
-        public readonly int $maxWidthSectionCentering,
-        public readonly string $verticalAlignment,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor $backgroundColor = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Gradient $backgroundGradient = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\BackgroundImage $backgroundImage = null,
         public readonly ?array $breakpointStyles = null,
+        public readonly ?string $flexboxPositioning = null,
+        public readonly ?bool $forceFullWidthSection = null,
+        public readonly ?int $maxWidthSectionCentering = null,
+        public readonly ?string $verticalAlignment = null,
     ) {
     }
 
@@ -38,11 +40,11 @@ final class Styles implements Model
                 backgroundColor: Hydrator::model($data['backgroundColor'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor::class),
                 backgroundGradient: Hydrator::model($data['backgroundGradient'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Gradient::class),
                 backgroundImage: Hydrator::model($data['backgroundImage'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\BackgroundImage::class),
+                breakpointStyles: Hydrator::map($data['breakpointStyles'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles::class)),
                 flexboxPositioning: $data['flexboxPositioning'] ?? null,
                 forceFullWidthSection: $data['forceFullWidthSection'] ?? null,
                 maxWidthSectionCentering: $data['maxWidthSectionCentering'] ?? null,
                 verticalAlignment: $data['verticalAlignment'] ?? null,
-                breakpointStyles: Hydrator::map($data['breakpointStyles'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles::class)),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -55,11 +57,11 @@ final class Styles implements Model
             'backgroundColor' => $this->backgroundColor,
             'backgroundGradient' => $this->backgroundGradient,
             'backgroundImage' => $this->backgroundImage,
+            'breakpointStyles' => $this->breakpointStyles,
             'flexboxPositioning' => $this->flexboxPositioning,
             'forceFullWidthSection' => $this->forceFullWidthSection,
             'maxWidthSectionCentering' => $this->maxWidthSectionCentering,
             'verticalAlignment' => $this->verticalAlignment,
-            'breakpointStyles' => $this->breakpointStyles,
         ]);
     }
 

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema VisibleExternalEventTypeNames.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: eventTypes.
  */
 final class VisibleExternalEventTypeNames implements Model
 {
     /**
-     * @param list<string> $eventTypes
+     * @param list<string>|null $eventTypes
      */
     public function __construct(
-        public readonly array $eventTypes,
+        public readonly ?array $eventTypes = null,
     ) {
     }
 

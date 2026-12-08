@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicApiUserActionEvent.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actingUser, action, category, occurredAt.
  */
 final class PublicApiUserActionEvent implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\ActingUser $actingUser,
-        public readonly string $action,
-        public readonly string $category,
         public readonly string $id,
-        public readonly \DateTimeImmutable $occurredAt,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\ActingUser $actingUser = null,
+        public readonly ?string $action = null,
+        public readonly ?string $category = null,
+        public readonly ?\DateTimeImmutable $occurredAt = null,
         public readonly ?string $subCategory = null,
         public readonly ?string $targetObjectId = null,
     ) {
@@ -29,10 +31,10 @@ final class PublicApiUserActionEvent implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 actingUser: Hydrator::model($data['actingUser'] ?? null, \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\ActingUser::class),
                 action: $data['action'] ?? null,
                 category: $data['category'] ?? null,
-                id: $data['id'] ?? null,
                 occurredAt: Hydrator::dateTime($data['occurredAt'] ?? null),
                 subCategory: $data['subCategory'] ?? null,
                 targetObjectId: $data['targetObjectId'] ?? null,
@@ -45,10 +47,10 @@ final class PublicApiUserActionEvent implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'actingUser' => $this->actingUser,
             'action' => $this->action,
             'category' => $this->category,
-            'id' => $this->id,
             'occurredAt' => $this->occurredAt,
             'subCategory' => $this->subCategory,
             'targetObjectId' => $this->targetObjectId,

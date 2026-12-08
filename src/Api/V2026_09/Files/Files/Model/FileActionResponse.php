@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FileActionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: completedAt, startedAt, status, taskId.
  */
 final class FileActionResponse implements Model
 {
     /**
-     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING' $status
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\StandardError>|null $errors
      * @param array<string, string|null>|null $links
+     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING'|null $status
      */
     public function __construct(
-        public readonly \DateTimeImmutable $completedAt,
-        public readonly \DateTimeImmutable $startedAt,
-        public readonly string $status,
-        public readonly string $taskId,
+        public readonly ?\DateTimeImmutable $completedAt = null,
         public readonly ?array $errors = null,
         public readonly ?array $links = null,
         public readonly ?int $numErrors = null,
         public readonly ?\DateTimeImmutable $requestedAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File $result = null,
+        public readonly ?\DateTimeImmutable $startedAt = null,
+        public readonly ?string $status = null,
+        public readonly ?string $taskId = null,
     ) {
     }
 
@@ -37,14 +39,14 @@ final class FileActionResponse implements Model
         try {
             return new self(
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
-                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
-                status: $data['status'] ?? null,
-                taskId: $data['taskId'] ?? null,
                 errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class)),
                 links: $data['links'] ?? null,
                 numErrors: $data['numErrors'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
                 result: Hydrator::model($data['result'] ?? null, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::class),
+                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
+                status: $data['status'] ?? null,
+                taskId: $data['taskId'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -55,14 +57,14 @@ final class FileActionResponse implements Model
     {
         return Hydrator::withoutNulls([
             'completedAt' => $this->completedAt,
-            'startedAt' => $this->startedAt,
-            'status' => $this->status,
-            'taskId' => $this->taskId,
             'errors' => $this->errors,
             'links' => $this->links,
             'numErrors' => $this->numErrors,
             'requestedAt' => $this->requestedAt,
             'result' => $this->result,
+            'startedAt' => $this->startedAt,
+            'status' => $this->status,
+            'taskId' => $this->taskId,
         ]);
     }
 

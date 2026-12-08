@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalMeetingAvailability.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: endMillisUtc, startMillisUtc.
  */
 final class ExternalMeetingAvailability implements Model
 {
     public function __construct(
-        public readonly int $endMillisUtc,
-        public readonly int $startMillisUtc,
+        public readonly ?int $endMillisUtc = null,
+        public readonly ?int $startMillisUtc = null,
     ) {
     }
 

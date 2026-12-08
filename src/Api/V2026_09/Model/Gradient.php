@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Gradient.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: angle, colors, sideOrCorner.
  */
 final class Gradient implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ColorStop> $colors
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\ColorStop>|null $colors
      */
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Angle $angle,
-        public readonly array $colors,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\SideOrCorner $sideOrCorner,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Angle $angle = null,
+        public readonly ?array $colors = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\SideOrCorner $sideOrCorner = null,
     ) {
     }
 

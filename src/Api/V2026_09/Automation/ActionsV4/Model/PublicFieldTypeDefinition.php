@@ -11,25 +11,27 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicFieldTypeDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, options, type.
  */
 final class PublicFieldTypeDefinition implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicOption> $options
-     * @param 'bool'|'date'|'datetime'|'enumeration'|'json'|'number'|'object_coordinates'|'phone_number'|'string' $type
      * @param 'booleancheckbox'|'calculation_equation'|'checkbox'|'date'|'file'|'html'|'number'|'phonenumber'|'radio'|'select'|'text'|'textarea'|null $fieldType
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicOption>|null $options
      * @param 'OWNER'|null $referencedObjectType
+     * @param 'bool'|'date'|'datetime'|'enumeration'|'json'|'number'|'object_coordinates'|'phone_number'|'string'|null $type
      */
     public function __construct(
-        public readonly string $name,
-        public readonly array $options,
-        public readonly string $type,
         public readonly ?string $description = null,
         public readonly ?string $fieldType = null,
         public readonly ?string $helpText = null,
         public readonly ?string $label = null,
+        public readonly ?string $name = null,
+        public readonly ?array $options = null,
         public readonly ?string $optionsUrl = null,
         public readonly ?string $referencedObjectType = null,
+        public readonly ?string $type = null,
     ) {
     }
 
@@ -37,15 +39,15 @@ final class PublicFieldTypeDefinition implements Model
     {
         try {
             return new self(
-                name: $data['name'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicOption::class)),
-                type: $data['type'] ?? null,
                 description: $data['description'] ?? null,
                 fieldType: $data['fieldType'] ?? null,
                 helpText: $data['helpText'] ?? null,
                 label: $data['label'] ?? null,
+                name: $data['name'] ?? null,
+                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicOption::class)),
                 optionsUrl: $data['optionsUrl'] ?? null,
                 referencedObjectType: $data['referencedObjectType'] ?? null,
+                type: $data['type'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -55,15 +57,15 @@ final class PublicFieldTypeDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'name' => $this->name,
-            'options' => $this->options,
-            'type' => $this->type,
             'description' => $this->description,
             'fieldType' => $this->fieldType,
             'helpText' => $this->helpText,
             'label' => $this->label,
+            'name' => $this->name,
+            'options' => $this->options,
             'optionsUrl' => $this->optionsUrl,
             'referencedObjectType' => $this->referencedObjectType,
+            'type' => $this->type,
         ]);
     }
 

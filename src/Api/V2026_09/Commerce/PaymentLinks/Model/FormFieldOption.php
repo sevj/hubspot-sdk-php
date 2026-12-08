@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema FormFieldOption.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, value.
  */
 final class FormFieldOption implements Model
 {
     public function __construct(
-        public readonly string $label,
-        public readonly string $value,
         public readonly ?string $description = null,
+        public readonly ?string $label = null,
+        public readonly ?string $value = null,
     ) {
     }
 
@@ -25,9 +27,9 @@ final class FormFieldOption implements Model
     {
         try {
             return new self(
+                description: $data['description'] ?? null,
                 label: $data['label'] ?? null,
                 value: $data['value'] ?? null,
-                description: $data['description'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -37,9 +39,9 @@ final class FormFieldOption implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'description' => $this->description,
             'label' => $this->label,
             'value' => $this->value,
-            'description' => $this->description,
         ]);
     }
 

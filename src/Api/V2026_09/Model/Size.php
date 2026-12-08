@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Size.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: units, value.
  */
 final class Size implements Model
 {
     /**
-     * @param 'CH'|'CM'|'EM'|'EX'|'IN'|'LH'|'MM'|'PC'|'PERCENTAGE'|'PT'|'PX'|'Q'|'REM'|'VH'|'VMAX'|'VMIN'|'VW' $units
+     * @param 'CH'|'CM'|'EM'|'EX'|'IN'|'LH'|'MM'|'PC'|'PERCENTAGE'|'PT'|'PX'|'Q'|'REM'|'VH'|'VMAX'|'VMIN'|'VW'|null $units
      */
     public function __construct(
-        public readonly string $units,
-        public readonly float $value,
+        public readonly ?string $units = null,
+        public readonly ?float $value = null,
     ) {
     }
 

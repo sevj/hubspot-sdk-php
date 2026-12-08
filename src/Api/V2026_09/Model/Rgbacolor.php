@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema RGBAColor.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: a, b, g, r.
  */
 final class Rgbacolor implements Model
 {
     public function __construct(
-        public readonly float $a,
-        public readonly int $b,
-        public readonly int $g,
-        public readonly int $r,
+        public readonly ?float $a = null,
+        public readonly ?int $b = null,
+        public readonly ?int $g = null,
+        public readonly ?int $r = null,
     ) {
     }
 

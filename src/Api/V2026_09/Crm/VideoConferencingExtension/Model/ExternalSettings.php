@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalSettings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createMeetingUrl.
  */
 final class ExternalSettings implements Model
 {
     public function __construct(
-        public readonly string $createMeetingUrl,
+        public readonly ?string $createMeetingUrl = null,
         public readonly ?string $deleteMeetingUrl = null,
         public readonly ?string $fetchAccountsUri = null,
         public readonly ?string $updateMeetingUrl = null,

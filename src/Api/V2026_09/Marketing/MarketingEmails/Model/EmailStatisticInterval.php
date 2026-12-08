@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EmailStatisticInterval.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: aggregations, interval.
  */
 final class EmailStatisticInterval implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData $aggregations,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\Interval $interval,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData $aggregations = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\Interval $interval = null,
     ) {
     }
 

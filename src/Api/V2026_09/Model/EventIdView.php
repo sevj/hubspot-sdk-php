@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EventIdView.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: created.
  */
 final class EventIdView implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $created,
         public readonly string $id,
+        public readonly ?\DateTimeImmutable $created = null,
     ) {
     }
 
@@ -24,8 +26,8 @@ final class EventIdView implements Model
     {
         try {
             return new self(
-                created: Hydrator::dateTime($data['created'] ?? null),
                 id: $data['id'] ?? null,
+                created: Hydrator::dateTime($data['created'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -35,8 +37,8 @@ final class EventIdView implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'created' => $this->created,
             'id' => $this->id,
+            'created' => $this->created,
         ]);
     }
 

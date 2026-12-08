@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ValueWithTimestamp.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: sourceType, timestamp, value.
  */
 final class ValueWithTimestamp implements Model
 {
     public function __construct(
-        public readonly string $sourceType,
-        public readonly \DateTimeImmutable $timestamp,
-        public readonly string $value,
         public readonly ?string $sourceId = null,
         public readonly ?string $sourceLabel = null,
+        public readonly ?string $sourceType = null,
+        public readonly ?\DateTimeImmutable $timestamp = null,
         public readonly ?int $updatedByUserId = null,
+        public readonly ?string $value = null,
     ) {
     }
 
@@ -28,12 +30,12 @@ final class ValueWithTimestamp implements Model
     {
         try {
             return new self(
-                sourceType: $data['sourceType'] ?? null,
-                timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
-                value: $data['value'] ?? null,
                 sourceId: $data['sourceId'] ?? null,
                 sourceLabel: $data['sourceLabel'] ?? null,
+                sourceType: $data['sourceType'] ?? null,
+                timestamp: Hydrator::dateTime($data['timestamp'] ?? null),
                 updatedByUserId: $data['updatedByUserId'] ?? null,
+                value: $data['value'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -43,12 +45,12 @@ final class ValueWithTimestamp implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'sourceType' => $this->sourceType,
-            'timestamp' => $this->timestamp,
-            'value' => $this->value,
             'sourceId' => $this->sourceId,
             'sourceLabel' => $this->sourceLabel,
+            'sourceType' => $this->sourceType,
+            'timestamp' => $this->timestamp,
             'updatedByUserId' => $this->updatedByUserId,
+            'value' => $this->value,
         ]);
     }
 

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicActionRevision.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, definition, revisionId.
  */
 final class PublicActionRevision implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition $definition,
         public readonly string $id,
-        public readonly string $revisionId,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition $definition = null,
+        public readonly ?string $revisionId = null,
     ) {
     }
 
@@ -26,9 +28,9 @@ final class PublicActionRevision implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 definition: Hydrator::model($data['definition'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition::class),
-                id: $data['id'] ?? null,
                 revisionId: $data['revisionId'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -39,9 +41,9 @@ final class PublicActionRevision implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'createdAt' => $this->createdAt,
             'definition' => $this->definition,
-            'id' => $this->id,
             'revisionId' => $this->revisionId,
         ]);
     }

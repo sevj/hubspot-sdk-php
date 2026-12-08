@@ -11,12 +11,12 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypeId, property.
  */
 final class PropertyDefinition implements Model
 {
     public function __construct(
-        public readonly string $objectTypeId,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property $property,
         public readonly mixed $calculationExpression = null,
         public readonly ?string $calculationFormula = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinitionSource $definitionSource = null,
@@ -26,7 +26,9 @@ final class PropertyDefinition implements Model
         public readonly ?int $fulcrumTimestamp = null,
         public readonly ?string $janusGroup = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\LookupAssociationSpec $lookupAssociationSpec = null,
+        public readonly ?string $objectTypeId = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\FieldLevelPermission $permission = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property $property = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\DefinitionSource $propertyDefinitionSource = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\DefaultRequirements $propertyRequirements = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\RollupExpression $rollupExpression = null,
@@ -37,8 +39,6 @@ final class PropertyDefinition implements Model
     {
         try {
             return new self(
-                objectTypeId: $data['objectTypeId'] ?? null,
-                property: Hydrator::model($data['property'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property::class),
                 calculationExpression: $data['calculationExpression'] ?? null,
                 calculationFormula: $data['calculationFormula'] ?? null,
                 definitionSource: Hydrator::model($data['definitionSource'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinitionSource::class),
@@ -48,7 +48,9 @@ final class PropertyDefinition implements Model
                 fulcrumTimestamp: $data['fulcrumTimestamp'] ?? null,
                 janusGroup: $data['janusGroup'] ?? null,
                 lookupAssociationSpec: Hydrator::model($data['lookupAssociationSpec'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\LookupAssociationSpec::class),
+                objectTypeId: $data['objectTypeId'] ?? null,
                 permission: Hydrator::model($data['permission'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\FieldLevelPermission::class),
+                property: Hydrator::model($data['property'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property::class),
                 propertyDefinitionSource: Hydrator::model($data['propertyDefinitionSource'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\DefinitionSource::class),
                 propertyRequirements: Hydrator::model($data['propertyRequirements'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\DefaultRequirements::class),
                 rollupExpression: Hydrator::model($data['rollupExpression'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\RollupExpression::class),
@@ -61,8 +63,6 @@ final class PropertyDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'objectTypeId' => $this->objectTypeId,
-            'property' => $this->property,
             'calculationExpression' => $this->calculationExpression,
             'calculationFormula' => $this->calculationFormula,
             'definitionSource' => $this->definitionSource,
@@ -72,7 +72,9 @@ final class PropertyDefinition implements Model
             'fulcrumTimestamp' => $this->fulcrumTimestamp,
             'janusGroup' => $this->janusGroup,
             'lookupAssociationSpec' => $this->lookupAssociationSpec,
+            'objectTypeId' => $this->objectTypeId,
             'permission' => $this->permission,
+            'property' => $this->property,
             'propertyDefinitionSource' => $this->propertyDefinitionSource,
             'propertyRequirements' => $this->propertyRequirements,
             'rollupExpression' => $this->rollupExpression,

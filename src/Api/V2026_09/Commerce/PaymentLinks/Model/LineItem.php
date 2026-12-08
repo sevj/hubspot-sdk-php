@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema LineItem.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name, pricing, quantity.
  */
 final class LineItem implements Model
 {
@@ -22,9 +24,6 @@ final class LineItem implements Model
      */
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\Pricing $pricing,
-        public readonly float $quantity,
         public readonly ?float $acv = null,
         public readonly ?bool $allowBuyerSelectedQuantity = null,
         public readonly ?float $amount = null,
@@ -51,15 +50,18 @@ final class LineItem implements Model
         public readonly ?bool $isParent = null,
         public readonly ?string $lineItemCurrencyCode = null,
         public readonly ?float $mrr = null,
+        public readonly ?string $name = null,
         public readonly ?string $parentLineItemId = null,
         public readonly ?int $positionOnQuote = null,
         public readonly ?float $postTaxAmount = null,
         public readonly ?float $preDiscountAmount = null,
         public readonly ?float $price = null,
         public readonly ?string $priceBookId = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\Pricing $pricing = null,
         public readonly ?string $pricingModel = null,
         public readonly ?string $productId = null,
         public readonly ?string $productType = null,
+        public readonly ?float $quantity = null,
         public readonly ?string $rampKey = null,
         public readonly ?int $recurringBillingDayOfMonth = null,
         public readonly ?string $recurringBillingEndDate = null,
@@ -88,9 +90,6 @@ final class LineItem implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                name: $data['name'] ?? null,
-                pricing: Hydrator::model($data['pricing'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Pricing::class),
-                quantity: Hydrator::float($data['quantity'] ?? null),
                 acv: Hydrator::float($data['acv'] ?? null),
                 allowBuyerSelectedQuantity: $data['allowBuyerSelectedQuantity'] ?? null,
                 amount: Hydrator::float($data['amount'] ?? null),
@@ -117,15 +116,18 @@ final class LineItem implements Model
                 isParent: $data['isParent'] ?? null,
                 lineItemCurrencyCode: $data['lineItemCurrencyCode'] ?? null,
                 mrr: Hydrator::float($data['mrr'] ?? null),
+                name: $data['name'] ?? null,
                 parentLineItemId: $data['parentLineItemId'] ?? null,
                 positionOnQuote: $data['positionOnQuote'] ?? null,
                 postTaxAmount: Hydrator::float($data['postTaxAmount'] ?? null),
                 preDiscountAmount: Hydrator::float($data['preDiscountAmount'] ?? null),
                 price: Hydrator::float($data['price'] ?? null),
                 priceBookId: $data['priceBookId'] ?? null,
+                pricing: Hydrator::model($data['pricing'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Pricing::class),
                 pricingModel: $data['pricingModel'] ?? null,
                 productId: $data['productId'] ?? null,
                 productType: $data['productType'] ?? null,
+                quantity: Hydrator::float($data['quantity'] ?? null),
                 rampKey: $data['rampKey'] ?? null,
                 recurringBillingDayOfMonth: $data['recurringBillingDayOfMonth'] ?? null,
                 recurringBillingEndDate: $data['recurringBillingEndDate'] ?? null,
@@ -156,9 +158,6 @@ final class LineItem implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'name' => $this->name,
-            'pricing' => $this->pricing,
-            'quantity' => $this->quantity,
             'acv' => $this->acv,
             'allowBuyerSelectedQuantity' => $this->allowBuyerSelectedQuantity,
             'amount' => $this->amount,
@@ -185,15 +184,18 @@ final class LineItem implements Model
             'isParent' => $this->isParent,
             'lineItemCurrencyCode' => $this->lineItemCurrencyCode,
             'mrr' => $this->mrr,
+            'name' => $this->name,
             'parentLineItemId' => $this->parentLineItemId,
             'positionOnQuote' => $this->positionOnQuote,
             'postTaxAmount' => $this->postTaxAmount,
             'preDiscountAmount' => $this->preDiscountAmount,
             'price' => $this->price,
             'priceBookId' => $this->priceBookId,
+            'pricing' => $this->pricing,
             'pricingModel' => $this->pricingModel,
             'productId' => $this->productId,
             'productType' => $this->productType,
+            'quantity' => $this->quantity,
             'rampKey' => $this->rampKey,
             'recurringBillingDayOfMonth' => $this->recurringBillingDayOfMonth,
             'recurringBillingEndDate' => $this->recurringBillingEndDate,

@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CompanyCurrency.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt.
  */
 final class CompanyCurrency implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
+        public readonly ?\DateTimeImmutable $createdAt = null,
     ) {
     }
 
@@ -24,8 +26,8 @@ final class CompanyCurrency implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -35,8 +37,8 @@ final class CompanyCurrency implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
         ]);
     }
 

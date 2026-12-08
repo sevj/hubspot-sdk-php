@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MultiAssociatedObjectWithLabel.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associationTypes, toObjectId.
  */
 final class MultiAssociatedObjectWithLabel implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpecWithLabel> $associationTypes
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpecWithLabel>|null $associationTypes
      */
     public function __construct(
-        public readonly array $associationTypes,
-        public readonly string $toObjectId,
+        public readonly ?array $associationTypes = null,
+        public readonly ?string $toObjectId = null,
     ) {
     }
 

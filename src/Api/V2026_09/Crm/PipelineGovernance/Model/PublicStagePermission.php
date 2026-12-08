@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicStagePermission.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: label, permissionMode, pipelineStageId, superAdmin, teamIds, userIds.
  */
 final class PublicStagePermission implements Model
 {
     /**
-     * @param 'OPEN'|'RESTRICTED' $permissionMode
-     * @param list<string> $teamIds
-     * @param list<string> $userIds
+     * @param 'OPEN'|'RESTRICTED'|null $permissionMode
+     * @param list<string>|null $teamIds
+     * @param list<string>|null $userIds
      */
     public function __construct(
-        public readonly string $label,
-        public readonly string $permissionMode,
-        public readonly string $pipelineStageId,
-        public readonly bool $superAdmin,
-        public readonly array $teamIds,
-        public readonly array $userIds,
+        public readonly ?string $label = null,
+        public readonly ?string $permissionMode = null,
+        public readonly ?string $pipelineStageId = null,
+        public readonly ?bool $superAdmin = null,
+        public readonly ?array $teamIds = null,
+        public readonly ?array $userIds = null,
     ) {
     }
 

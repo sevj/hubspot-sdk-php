@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema QuestionAndAnswer.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: question.
  */
 final class QuestionAndAnswer implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement $question,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement $answer = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement $question = null,
     ) {
     }
 
@@ -24,8 +26,8 @@ final class QuestionAndAnswer implements Model
     {
         try {
             return new self(
-                question: Hydrator::model($data['question'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement::class),
                 answer: Hydrator::model($data['answer'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement::class),
+                question: Hydrator::model($data['question'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\SpeakerStatement::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -35,8 +37,8 @@ final class QuestionAndAnswer implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'question' => $this->question,
             'answer' => $this->answer,
+            'question' => $this->question,
         ]);
     }
 

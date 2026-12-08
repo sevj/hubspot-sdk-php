@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalGuestSettings.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: canAddGuests, maxGuestCount.
  */
 final class ExternalGuestSettings implements Model
 {
     public function __construct(
-        public readonly bool $canAddGuests,
-        public readonly int $maxGuestCount,
+        public readonly ?bool $canAddGuests = null,
+        public readonly ?int $maxGuestCount = null,
     ) {
     }
 

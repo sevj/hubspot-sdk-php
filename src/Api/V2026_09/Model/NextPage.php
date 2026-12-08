@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema NextPage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: after.
  */
 final class NextPage implements Model
 {
     public function __construct(
-        public readonly string $after,
+        public readonly ?string $after = null,
         public readonly ?string $link = null,
     ) {
     }

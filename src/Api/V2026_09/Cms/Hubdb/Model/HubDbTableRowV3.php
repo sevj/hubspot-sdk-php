@@ -11,21 +11,23 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema HubDbTableRowV3.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: childTableId, createdAt, name, path, publishedAt, updatedAt, values.
  */
 final class HubDbTableRowV3 implements Model
 {
     /**
-     * @param array<string, array<string, mixed>|null> $values
+     * @param array<string, array<string, mixed>|null>|null $values
      */
     public function __construct(
-        public readonly string $childTableId,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $name,
-        public readonly string $path,
-        public readonly \DateTimeImmutable $publishedAt,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly array $values,
+        public readonly ?string $childTableId = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $name = null,
+        public readonly ?string $path = null,
+        public readonly ?\DateTimeImmutable $publishedAt = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?array $values = null,
     ) {
     }
 
@@ -33,9 +35,9 @@ final class HubDbTableRowV3 implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 childTableId: $data['childTableId'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
                 name: $data['name'] ?? null,
                 path: $data['path'] ?? null,
                 publishedAt: Hydrator::dateTime($data['publishedAt'] ?? null),
@@ -50,9 +52,9 @@ final class HubDbTableRowV3 implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'childTableId' => $this->childTableId,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
             'name' => $this->name,
             'path' => $this->path,
             'publishedAt' => $this->publishedAt,

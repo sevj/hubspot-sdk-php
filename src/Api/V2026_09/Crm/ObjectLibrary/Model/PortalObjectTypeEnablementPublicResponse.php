@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PortalObjectTypeEnablementPublicResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enablementByObjectTypeId.
  */
 final class PortalObjectTypeEnablementPublicResponse implements Model
 {
     /**
-     * @param array<string, bool|null> $enablementByObjectTypeId
+     * @param array<string, bool|null>|null $enablementByObjectTypeId
      */
     public function __construct(
-        public readonly array $enablementByObjectTypeId,
+        public readonly ?array $enablementByObjectTypeId = null,
     ) {
     }
 

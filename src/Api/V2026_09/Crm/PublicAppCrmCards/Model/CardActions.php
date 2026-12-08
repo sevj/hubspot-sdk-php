@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CardActions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: baseUrls.
  */
 final class CardActions implements Model
 {
     /**
-     * @param list<string> $baseUrls
+     * @param list<string>|null $baseUrls
      */
     public function __construct(
-        public readonly array $baseUrls,
+        public readonly ?array $baseUrls = null,
     ) {
     }
 

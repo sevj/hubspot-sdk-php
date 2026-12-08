@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectTypeNearOrAtAssociationLimit.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hasRecordsAtLimit, hasRecordsNearLimit, objectTypeId, pluralLabel, singularLabel.
  */
 final class ObjectTypeNearOrAtAssociationLimit implements Model
 {
     public function __construct(
-        public readonly bool $hasRecordsAtLimit,
-        public readonly bool $hasRecordsNearLimit,
-        public readonly string $objectTypeId,
-        public readonly string $pluralLabel,
-        public readonly string $singularLabel,
+        public readonly ?bool $hasRecordsAtLimit = null,
+        public readonly ?bool $hasRecordsNearLimit = null,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $pluralLabel = null,
+        public readonly ?string $singularLabel = null,
     ) {
     }
 

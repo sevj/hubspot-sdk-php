@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicCampaign.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: businessUnits, createdAt, properties, updatedAt.
  */
 final class PublicCampaign implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit> $businessUnits
-     * @param array<string, string|null> $properties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit>|null $businessUnits
+     * @param array<string, string|null>|null $properties
      */
     public function __construct(
-        public readonly array $businessUnits,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly array $properties,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?array $businessUnits = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?array $properties = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -31,9 +33,9 @@ final class PublicCampaign implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 businessUnits: Hydrator::list($data['businessUnits'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit::class)),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
                 properties: $data['properties'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
@@ -45,9 +47,9 @@ final class PublicCampaign implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'businessUnits' => $this->businessUnits,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
             'properties' => $this->properties,
             'updatedAt' => $this->updatedAt,
         ]);

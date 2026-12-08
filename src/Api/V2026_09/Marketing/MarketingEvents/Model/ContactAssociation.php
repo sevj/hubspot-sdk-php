@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ContactAssociation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: contactId, email.
  */
 final class ContactAssociation implements Model
 {
     public function __construct(
-        public readonly string $contactId,
-        public readonly string $email,
+        public readonly ?string $contactId = null,
+        public readonly ?string $email = null,
         public readonly ?string $firstname = null,
         public readonly ?string $lastname = null,
     ) {

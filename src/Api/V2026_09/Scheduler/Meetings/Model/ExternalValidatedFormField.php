@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalValidatedFormField.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isCustom, label, name, value.
  */
 final class ExternalValidatedFormField implements Model
 {
     public function __construct(
-        public readonly bool $isCustom,
-        public readonly string $label,
-        public readonly string $name,
-        public readonly string $value,
         public readonly ?string $fieldType = null,
+        public readonly ?bool $isCustom = null,
+        public readonly ?string $label = null,
+        public readonly ?string $name = null,
         public readonly ?string $translatedLabel = null,
+        public readonly ?string $value = null,
         public readonly ?string $valueLabel = null,
     ) {
     }
@@ -29,12 +31,12 @@ final class ExternalValidatedFormField implements Model
     {
         try {
             return new self(
+                fieldType: $data['fieldType'] ?? null,
                 isCustom: $data['isCustom'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                value: $data['value'] ?? null,
-                fieldType: $data['fieldType'] ?? null,
                 translatedLabel: $data['translatedLabel'] ?? null,
+                value: $data['value'] ?? null,
                 valueLabel: $data['valueLabel'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -45,12 +47,12 @@ final class ExternalValidatedFormField implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'fieldType' => $this->fieldType,
             'isCustom' => $this->isCustom,
             'label' => $this->label,
             'name' => $this->name,
-            'value' => $this->value,
-            'fieldType' => $this->fieldType,
             'translatedLabel' => $this->translatedLabel,
+            'value' => $this->value,
             'valueLabel' => $this->valueLabel,
         ]);
     }

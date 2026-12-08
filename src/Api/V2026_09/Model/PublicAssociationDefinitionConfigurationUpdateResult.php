@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicAssociationDefinitionConfigurationUpdateResult.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: category, typeId.
  */
 final class PublicAssociationDefinitionConfigurationUpdateResult implements Model
 {
     /**
-     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK' $category
+     * @param 'HUBSPOT_DEFINED'|'INTEGRATOR_DEFINED'|'USER_DEFINED'|'WORK'|null $category
      */
     public function __construct(
-        public readonly string $category,
-        public readonly int $typeId,
+        public readonly ?string $category = null,
+        public readonly ?int $typeId = null,
         public readonly ?int $userEnforcedMaxToObjectIds = null,
     ) {
     }

@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BackgroundImage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: backgroundPosition, backgroundSize, imageUrl.
  */
 final class BackgroundImage implements Model
 {
     public function __construct(
-        public readonly string $backgroundPosition,
-        public readonly string $backgroundSize,
-        public readonly string $imageUrl,
+        public readonly ?string $backgroundPosition = null,
+        public readonly ?string $backgroundSize = null,
+        public readonly ?string $imageUrl = null,
     ) {
     }
 

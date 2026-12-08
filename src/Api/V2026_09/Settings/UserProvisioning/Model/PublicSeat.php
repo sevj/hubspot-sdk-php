@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSeat.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name.
  */
 final class PublicSeat implements Model
 {
     public function __construct(
-        public readonly string $name,
         public readonly ?string $description = null,
+        public readonly ?string $name = null,
         public readonly ?int $remainingSeats = null,
     ) {
     }
@@ -25,8 +27,8 @@ final class PublicSeat implements Model
     {
         try {
             return new self(
-                name: $data['name'] ?? null,
                 description: $data['description'] ?? null,
+                name: $data['name'] ?? null,
                 remainingSeats: $data['remainingSeats'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -37,8 +39,8 @@ final class PublicSeat implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'name' => $this->name,
             'description' => $this->description,
+            'name' => $this->name,
             'remainingSeats' => $this->remainingSeats,
         ]);
     }

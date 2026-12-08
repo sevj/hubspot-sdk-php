@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IdentificationTokenResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: token.
  */
 final class IdentificationTokenResponse implements Model
 {
     public function __construct(
-        public readonly string $token,
+        public readonly ?string $token = null,
     ) {
     }
 

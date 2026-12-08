@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSubscriptionTranslation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, description, languageCode, name, subscriptionId, updatedAt.
  */
 final class PublicSubscriptionTranslation implements Model
 {
     public function __construct(
-        public readonly int $createdAt,
-        public readonly string $description,
-        public readonly string $languageCode,
-        public readonly string $name,
-        public readonly int $subscriptionId,
-        public readonly int $updatedAt,
+        public readonly ?int $createdAt = null,
+        public readonly ?string $description = null,
+        public readonly ?string $languageCode = null,
+        public readonly ?string $name = null,
+        public readonly ?int $subscriptionId = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 

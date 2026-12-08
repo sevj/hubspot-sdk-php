@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PriceEntry.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: currencyCode, price.
  */
 final class PriceEntry implements Model
 {
     public function __construct(
-        public readonly string $currencyCode,
-        public readonly float $price,
+        public readonly ?string $currencyCode = null,
         public readonly ?int $maxQuantity = null,
+        public readonly ?float $price = null,
     ) {
     }
 
@@ -26,8 +28,8 @@ final class PriceEntry implements Model
         try {
             return new self(
                 currencyCode: $data['currencyCode'] ?? null,
-                price: Hydrator::float($data['price'] ?? null),
                 maxQuantity: $data['maxQuantity'] ?? null,
+                price: Hydrator::float($data['price'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class PriceEntry implements Model
     {
         return Hydrator::withoutNulls([
             'currencyCode' => $this->currencyCode,
-            'price' => $this->price,
             'maxQuantity' => $this->maxQuantity,
+            'price' => $this->price,
         ]);
     }
 

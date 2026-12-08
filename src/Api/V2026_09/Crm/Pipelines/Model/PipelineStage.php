@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PipelineStage.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, displayOrder, label, metadata, updatedAt, writePermissions.
  */
 final class PipelineStage implements Model
 {
     /**
-     * @param array<string, string|null> $metadata
-     * @param 'CRM_PERMISSIONS_ENFORCEMENT'|'INTERNAL_ONLY'|'READ_ONLY' $writePermissions
+     * @param array<string, string|null>|null $metadata
+     * @param 'CRM_PERMISSIONS_ENFORCEMENT'|'INTERNAL_ONLY'|'READ_ONLY'|null $writePermissions
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly int $displayOrder,
         public readonly string $id,
-        public readonly string $label,
-        public readonly array $metadata,
-        public readonly \DateTimeImmutable $updatedAt,
-        public readonly string $writePermissions,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?int $displayOrder = null,
+        public readonly ?string $label = null,
+        public readonly ?array $metadata = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
+        public readonly ?string $writePermissions = null,
     ) {
     }
 
@@ -35,15 +37,15 @@ final class PipelineStage implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
+                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 displayOrder: $data['displayOrder'] ?? null,
-                id: $data['id'] ?? null,
                 label: $data['label'] ?? null,
                 metadata: $data['metadata'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 writePermissions: $data['writePermissions'] ?? null,
-                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -53,15 +55,15 @@ final class PipelineStage implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'archived' => $this->archived,
+            'archivedAt' => $this->archivedAt,
             'createdAt' => $this->createdAt,
             'displayOrder' => $this->displayOrder,
-            'id' => $this->id,
             'label' => $this->label,
             'metadata' => $this->metadata,
             'updatedAt' => $this->updatedAt,
             'writePermissions' => $this->writePermissions,
-            'archivedAt' => $this->archivedAt,
         ]);
     }
 

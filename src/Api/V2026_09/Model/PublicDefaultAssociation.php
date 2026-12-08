@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicDefaultAssociation.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: associationSpec, from, to.
  */
 final class PublicDefaultAssociation implements Model
 {
     public function __construct(
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec $associationSpec,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $from,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $to,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec $associationSpec = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $from = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId $to = null,
     ) {
     }
 

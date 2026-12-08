@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalCalenderMeetingEventResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, lastUpdatedAt, properties.
  */
 final class ExternalCalenderMeetingEventResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly \DateTimeImmutable $lastUpdatedAt,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalendarMeetingEventResponseProperties $properties,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?\DateTimeImmutable $lastUpdatedAt = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalendarMeetingEventResponseProperties $properties = null,
     ) {
     }
 
@@ -26,8 +28,8 @@ final class ExternalCalenderMeetingEventResponse implements Model
     {
         try {
             return new self(
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 lastUpdatedAt: Hydrator::dateTime($data['lastUpdatedAt'] ?? null),
                 properties: Hydrator::model($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalendarMeetingEventResponseProperties::class),
             );
@@ -39,8 +41,8 @@ final class ExternalCalenderMeetingEventResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'createdAt' => $this->createdAt,
             'lastUpdatedAt' => $this->lastUpdatedAt,
             'properties' => $this->properties,
         ]);

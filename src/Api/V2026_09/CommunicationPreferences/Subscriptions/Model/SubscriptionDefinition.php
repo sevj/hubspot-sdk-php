@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SubscriptionDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, description, isActive, isDefault, isInternal, name, updatedAt.
  */
 final class SubscriptionDefinition implements Model
 {
@@ -18,18 +20,18 @@ final class SubscriptionDefinition implements Model
      * @param list<\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicSubscriptionTranslation>|null $subscriptionTranslations
      */
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $description,
         public readonly string $id,
-        public readonly bool $isActive,
-        public readonly bool $isDefault,
-        public readonly bool $isInternal,
-        public readonly string $name,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?int $businessUnitId = null,
         public readonly ?string $communicationMethod = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $description = null,
+        public readonly ?bool $isActive = null,
+        public readonly ?bool $isDefault = null,
+        public readonly ?bool $isInternal = null,
+        public readonly ?string $name = null,
         public readonly ?string $purpose = null,
         public readonly ?array $subscriptionTranslations = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -37,18 +39,18 @@ final class SubscriptionDefinition implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
+                businessUnitId: $data['businessUnitId'] ?? null,
+                communicationMethod: $data['communicationMethod'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 description: $data['description'] ?? null,
-                id: $data['id'] ?? null,
                 isActive: $data['isActive'] ?? null,
                 isDefault: $data['isDefault'] ?? null,
                 isInternal: $data['isInternal'] ?? null,
                 name: $data['name'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                businessUnitId: $data['businessUnitId'] ?? null,
-                communicationMethod: $data['communicationMethod'] ?? null,
                 purpose: $data['purpose'] ?? null,
                 subscriptionTranslations: Hydrator::list($data['subscriptionTranslations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicSubscriptionTranslation::class)),
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -58,18 +60,18 @@ final class SubscriptionDefinition implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
+            'businessUnitId' => $this->businessUnitId,
+            'communicationMethod' => $this->communicationMethod,
             'createdAt' => $this->createdAt,
             'description' => $this->description,
-            'id' => $this->id,
             'isActive' => $this->isActive,
             'isDefault' => $this->isDefault,
             'isInternal' => $this->isInternal,
             'name' => $this->name,
-            'updatedAt' => $this->updatedAt,
-            'businessUnitId' => $this->businessUnitId,
-            'communicationMethod' => $this->communicationMethod,
             'purpose' => $this->purpose,
             'subscriptionTranslations' => $this->subscriptionTranslations,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SmtpApiTokenView.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: campaignName, createContact, createdAt, createdBy, emailCampaignId.
  */
 final class SmtpApiTokenView implements Model
 {
     public function __construct(
-        public readonly string $campaignName,
-        public readonly bool $createContact,
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $createdBy,
-        public readonly string $emailCampaignId,
         public readonly string $id,
+        public readonly ?string $campaignName = null,
+        public readonly ?bool $createContact = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $createdBy = null,
+        public readonly ?string $emailCampaignId = null,
         public readonly ?string $password = null,
     ) {
     }
@@ -29,12 +31,12 @@ final class SmtpApiTokenView implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 campaignName: $data['campaignName'] ?? null,
                 createContact: $data['createContact'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdBy: $data['createdBy'] ?? null,
                 emailCampaignId: $data['emailCampaignId'] ?? null,
-                id: $data['id'] ?? null,
                 password: $data['password'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -45,12 +47,12 @@ final class SmtpApiTokenView implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'campaignName' => $this->campaignName,
             'createContact' => $this->createContact,
             'createdAt' => $this->createdAt,
             'createdBy' => $this->createdBy,
             'emailCampaignId' => $this->emailCampaignId,
-            'id' => $this->id,
             'password' => $this->password,
         ]);
     }

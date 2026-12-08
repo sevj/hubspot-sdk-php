@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: completedAt, results, startedAt, status.
  */
 final class BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration> $results
-     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING' $status
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\StandardError>|null $errors
      * @param array<string, string|null>|null $links
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration>|null $results
+     * @param 'CANCELED'|'COMPLETE'|'PENDING'|'PROCESSING'|null $status
      */
     public function __construct(
-        public readonly \DateTimeImmutable $completedAt,
-        public readonly array $results,
-        public readonly \DateTimeImmutable $startedAt,
-        public readonly string $status,
+        public readonly ?\DateTimeImmutable $completedAt = null,
         public readonly ?array $errors = null,
         public readonly ?array $links = null,
         public readonly ?int $numErrors = null,
         public readonly ?\DateTimeImmutable $requestedAt = null,
+        public readonly ?array $results = null,
+        public readonly ?\DateTimeImmutable $startedAt = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -37,13 +39,13 @@ final class BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors 
         try {
             return new self(
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration::class)),
-                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
-                status: $data['status'] ?? null,
                 errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class)),
                 links: $data['links'] ?? null,
                 numErrors: $data['numErrors'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
+                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration::class)),
+                startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
+                status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -54,13 +56,13 @@ final class BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors 
     {
         return Hydrator::withoutNulls([
             'completedAt' => $this->completedAt,
-            'results' => $this->results,
-            'startedAt' => $this->startedAt,
-            'status' => $this->status,
             'errors' => $this->errors,
             'links' => $this->links,
             'numErrors' => $this->numErrors,
             'requestedAt' => $this->requestedAt,
+            'results' => $this->results,
+            'startedAt' => $this->startedAt,
+            'status' => $this->status,
         ]);
     }
 

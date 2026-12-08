@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicAuditLog.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: event, fullName, meta, objectId, objectName, objectType, timestamp, userId.
  */
 final class PublicAuditLog implements Model
 {
     /**
-     * @param 'CREATED'|'DELETED'|'PUBLISHED'|'RESTORE'|'UNPUBLISHED'|'UPDATED' $event
-     * @param array<string, mixed> $meta
-     * @param 'BLOG'|'BLOG_POST'|'CASE_STUDY'|'CONTENT_SETTINGS'|'CSS'|'CTA'|'DOMAIN'|'EMAIL'|'FILE'|'GLOBAL_MODULE'|'HUBDB_TABLE'|'JS'|'KNOWLEDGE_BASE'|'KNOWLEDGE_BASE_ARTICLE'|'LANDING_PAGE'|'MODULE'|'PODCAST'|'QUOTE'|'SERVERLESS_FUNCTION'|'TEMPLATE'|'THEME'|'URL_MAPPING'|'WEB_INTERACTIVE'|'WEBSITE_PAGE' $objectType
+     * @param 'CREATED'|'DELETED'|'PUBLISHED'|'RESTORE'|'UNPUBLISHED'|'UPDATED'|null $event
+     * @param array<string, mixed>|null $meta
+     * @param 'BLOG'|'BLOG_POST'|'CASE_STUDY'|'CONTENT_SETTINGS'|'CSS'|'CTA'|'DOMAIN'|'EMAIL'|'FILE'|'GLOBAL_MODULE'|'HUBDB_TABLE'|'JS'|'KNOWLEDGE_BASE'|'KNOWLEDGE_BASE_ARTICLE'|'LANDING_PAGE'|'MODULE'|'PODCAST'|'QUOTE'|'SERVERLESS_FUNCTION'|'TEMPLATE'|'THEME'|'URL_MAPPING'|'WEB_INTERACTIVE'|'WEBSITE_PAGE'|null $objectType
      */
     public function __construct(
-        public readonly string $event,
-        public readonly string $fullName,
-        public readonly array $meta,
-        public readonly string $objectId,
-        public readonly string $objectName,
-        public readonly string $objectType,
-        public readonly \DateTimeImmutable $timestamp,
-        public readonly string $userId,
+        public readonly ?string $event = null,
+        public readonly ?string $fullName = null,
+        public readonly ?array $meta = null,
+        public readonly ?string $objectId = null,
+        public readonly ?string $objectName = null,
+        public readonly ?string $objectType = null,
+        public readonly ?\DateTimeImmutable $timestamp = null,
+        public readonly ?string $userId = null,
     ) {
     }
 

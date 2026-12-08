@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Pricing.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: prices, pricingModel.
  */
 final class Pricing implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PriceEntry> $prices
-     * @param 'FLAT'|'GRADUATED'|'STAIRSTEP'|'VOLUME' $pricingModel
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PriceEntry>|null $prices
+     * @param 'FLAT'|'GRADUATED'|'STAIRSTEP'|'VOLUME'|null $pricingModel
      */
     public function __construct(
-        public readonly array $prices,
-        public readonly string $pricingModel,
+        public readonly ?array $prices = null,
+        public readonly ?string $pricingModel = null,
     ) {
     }
 

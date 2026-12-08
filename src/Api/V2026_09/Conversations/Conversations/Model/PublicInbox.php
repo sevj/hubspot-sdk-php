@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicInbox.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, createdAt, name, type, updatedAt.
  */
 final class PublicInbox implements Model
 {
     /**
-     * @param 'HELP_DESK'|'INBOX' $type
+     * @param 'HELP_DESK'|'INBOX'|null $type
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $name,
-        public readonly string $type,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $name = null,
+        public readonly ?string $type = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -32,13 +34,13 @@ final class PublicInbox implements Model
     {
         try {
             return new self(
-                archived: $data['archived'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                archived: $data['archived'] ?? null,
+                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 name: $data['name'] ?? null,
                 type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,13 +50,13 @@ final class PublicInbox implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'archived' => $this->archived,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'archived' => $this->archived,
+            'archivedAt' => $this->archivedAt,
+            'createdAt' => $this->createdAt,
             'name' => $this->name,
             'type' => $this->type,
             'updatedAt' => $this->updatedAt,
-            'archivedAt' => $this->archivedAt,
         ]);
     }
 

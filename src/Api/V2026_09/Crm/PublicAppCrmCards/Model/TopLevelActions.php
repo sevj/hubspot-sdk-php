@@ -11,15 +11,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema TopLevelActions.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: secondary.
  */
 final class TopLevelActions implements Model
 {
     /**
-     * @param list<mixed> $secondary
+     * @param list<mixed>|null $secondary
      */
     public function __construct(
-        public readonly array $secondary,
         public readonly mixed $primary = null,
+        public readonly ?array $secondary = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IframeActionBody $settings = null,
     ) {
     }
@@ -28,8 +30,8 @@ final class TopLevelActions implements Model
     {
         try {
             return new self(
-                secondary: $data['secondary'] ?? null,
                 primary: $data['primary'] ?? null,
+                secondary: $data['secondary'] ?? null,
                 settings: Hydrator::model($data['settings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IframeActionBody::class),
             );
         } catch (\TypeError $e) {
@@ -40,8 +42,8 @@ final class TopLevelActions implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'secondary' => $this->secondary,
             'primary' => $this->primary,
+            'secondary' => $this->secondary,
             'settings' => $this->settings,
         ]);
     }

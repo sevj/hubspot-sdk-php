@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ComboEventRule.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: count, eventTypeId, propertyFilters.
  */
 final class ComboEventRule implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter> $propertyFilters
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter>|null $propertyFilters
      */
     public function __construct(
-        public readonly int $count,
-        public readonly string $eventTypeId,
-        public readonly array $propertyFilters,
+        public readonly ?int $count = null,
+        public readonly ?string $eventTypeId = null,
         public readonly ?int $lookbackWindowDays = null,
+        public readonly ?array $propertyFilters = null,
     ) {
     }
 
@@ -31,8 +33,8 @@ final class ComboEventRule implements Model
             return new self(
                 count: $data['count'] ?? null,
                 eventTypeId: $data['eventTypeId'] ?? null,
-                propertyFilters: Hydrator::list($data['propertyFilters'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter::class)),
                 lookbackWindowDays: $data['lookbackWindowDays'] ?? null,
+                propertyFilters: Hydrator::list($data['propertyFilters'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter::class)),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -44,8 +46,8 @@ final class ComboEventRule implements Model
         return Hydrator::withoutNulls([
             'count' => $this->count,
             'eventTypeId' => $this->eventTypeId,
-            'propertyFilters' => $this->propertyFilters,
             'lookbackWindowDays' => $this->lookbackWindowDays,
+            'propertyFilters' => $this->propertyFilters,
         ]);
     }
 

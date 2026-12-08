@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicBudgetItem.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: amount, createdAt, name, order, updatedAt.
  */
 final class PublicBudgetItem implements Model
 {
     public function __construct(
-        public readonly float $amount,
-        public readonly int $createdAt,
         public readonly string $id,
-        public readonly string $name,
-        public readonly int $order,
-        public readonly int $updatedAt,
+        public readonly ?float $amount = null,
+        public readonly ?int $createdAt = null,
         public readonly ?string $description = null,
+        public readonly ?string $name = null,
+        public readonly ?int $order = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 
@@ -29,13 +31,13 @@ final class PublicBudgetItem implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 amount: Hydrator::float($data['amount'] ?? null),
                 createdAt: $data['createdAt'] ?? null,
-                id: $data['id'] ?? null,
+                description: $data['description'] ?? null,
                 name: $data['name'] ?? null,
                 order: $data['order'] ?? null,
                 updatedAt: $data['updatedAt'] ?? null,
-                description: $data['description'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,13 +47,13 @@ final class PublicBudgetItem implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'amount' => $this->amount,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
+            'description' => $this->description,
             'name' => $this->name,
             'order' => $this->order,
             'updatedAt' => $this->updatedAt,
-            'description' => $this->description,
         ]);
     }
 

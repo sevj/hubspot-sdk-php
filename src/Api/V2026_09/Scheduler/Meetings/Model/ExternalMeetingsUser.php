@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ExternalMeetingsUser.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: calendarProvider, isSalesStarter, userId, userProfile.
  */
 final class ExternalMeetingsUser implements Model
 {
     /**
-     * @param 'EXCHANGE'|'GOOGLE'|'OFFICE365'|'UNKNOWN' $calendarProvider
+     * @param 'EXCHANGE'|'GOOGLE'|'OFFICE365'|'UNKNOWN'|null $calendarProvider
      */
     public function __construct(
-        public readonly string $calendarProvider,
         public readonly string $id,
-        public readonly bool $isSalesStarter,
-        public readonly string $userId,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserProfile $userProfile,
+        public readonly ?string $calendarProvider = null,
+        public readonly ?bool $isSalesStarter = null,
+        public readonly ?string $userId = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserProfile $userProfile = null,
     ) {
     }
 
@@ -30,8 +32,8 @@ final class ExternalMeetingsUser implements Model
     {
         try {
             return new self(
-                calendarProvider: $data['calendarProvider'] ?? null,
                 id: $data['id'] ?? null,
+                calendarProvider: $data['calendarProvider'] ?? null,
                 isSalesStarter: $data['isSalesStarter'] ?? null,
                 userId: $data['userId'] ?? null,
                 userProfile: Hydrator::model($data['userProfile'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserProfile::class),
@@ -44,8 +46,8 @@ final class ExternalMeetingsUser implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'calendarProvider' => $this->calendarProvider,
             'id' => $this->id,
+            'calendarProvider' => $this->calendarProvider,
             'isSalesStarter' => $this->isSalesStarter,
             'userId' => $this->userId,
             'userProfile' => $this->userProfile,

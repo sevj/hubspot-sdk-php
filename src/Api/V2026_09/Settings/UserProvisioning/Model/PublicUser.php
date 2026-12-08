@@ -11,26 +11,28 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicUser.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: email, roleIds, superAdmin.
  */
 final class PublicUser implements Model
 {
     /**
-     * @param list<string> $roleIds
+     * @param list<string>|null $roleIds
      * @param list<string>|null $seatNames
      * @param list<string>|null $secondaryTeamIds
      */
     public function __construct(
-        public readonly string $email,
         public readonly string $id,
-        public readonly array $roleIds,
-        public readonly bool $superAdmin,
+        public readonly ?string $email = null,
         public readonly ?string $firstName = null,
         public readonly ?string $lastName = null,
         public readonly ?string $primaryTeamId = null,
         public readonly ?string $roleId = null,
+        public readonly ?array $roleIds = null,
         public readonly ?array $seatNames = null,
         public readonly ?array $secondaryTeamIds = null,
         public readonly ?bool $sendWelcomeEmail = null,
+        public readonly ?bool $superAdmin = null,
     ) {
     }
 
@@ -38,17 +40,17 @@ final class PublicUser implements Model
     {
         try {
             return new self(
-                email: $data['email'] ?? null,
                 id: $data['id'] ?? null,
-                roleIds: $data['roleIds'] ?? null,
-                superAdmin: $data['superAdmin'] ?? null,
+                email: $data['email'] ?? null,
                 firstName: $data['firstName'] ?? null,
                 lastName: $data['lastName'] ?? null,
                 primaryTeamId: $data['primaryTeamId'] ?? null,
                 roleId: $data['roleId'] ?? null,
+                roleIds: $data['roleIds'] ?? null,
                 seatNames: $data['seatNames'] ?? null,
                 secondaryTeamIds: $data['secondaryTeamIds'] ?? null,
                 sendWelcomeEmail: $data['sendWelcomeEmail'] ?? null,
+                superAdmin: $data['superAdmin'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -58,17 +60,17 @@ final class PublicUser implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'email' => $this->email,
             'id' => $this->id,
-            'roleIds' => $this->roleIds,
-            'superAdmin' => $this->superAdmin,
+            'email' => $this->email,
             'firstName' => $this->firstName,
             'lastName' => $this->lastName,
             'primaryTeamId' => $this->primaryTeamId,
             'roleId' => $this->roleId,
+            'roleIds' => $this->roleIds,
             'seatNames' => $this->seatNames,
             'secondaryTeamIds' => $this->secondaryTeamIds,
             'sendWelcomeEmail' => $this->sendWelcomeEmail,
+            'superAdmin' => $this->superAdmin,
         ]);
     }
 

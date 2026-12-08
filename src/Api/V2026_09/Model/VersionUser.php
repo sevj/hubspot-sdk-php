@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema VersionUser.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: email, fullName.
  */
 final class VersionUser implements Model
 {
     public function __construct(
-        public readonly string $email,
-        public readonly string $fullName,
         public readonly string $id,
+        public readonly ?string $email = null,
+        public readonly ?string $fullName = null,
     ) {
     }
 
@@ -25,9 +27,9 @@ final class VersionUser implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 email: $data['email'] ?? null,
                 fullName: $data['fullName'] ?? null,
-                id: $data['id'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -37,9 +39,9 @@ final class VersionUser implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'email' => $this->email,
             'fullName' => $this->fullName,
-            'id' => $this->id,
         ]);
     }
 

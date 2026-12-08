@@ -11,23 +11,25 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema UrlMapping.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: created, destination, isMatchFullUrl, isMatchQueryString, isOnlyAfterNotFound, isPattern, isProtocolAgnostic, isTrailingSlashOptional, precedence, redirectStyle, routePrefix, updated.
  */
 final class UrlMapping implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $created,
-        public readonly string $destination,
-        public readonly string $id,
-        public readonly bool $isMatchFullUrl,
-        public readonly bool $isMatchQueryString,
-        public readonly bool $isOnlyAfterNotFound,
-        public readonly bool $isPattern,
-        public readonly bool $isProtocolAgnostic,
-        public readonly bool $isTrailingSlashOptional,
-        public readonly int $precedence,
-        public readonly int $redirectStyle,
-        public readonly string $routePrefix,
-        public readonly \DateTimeImmutable $updated,
+        public readonly ?\DateTimeImmutable $created = null,
+        public readonly ?string $destination = null,
+        public readonly ?string $id = null,
+        public readonly ?bool $isMatchFullUrl = null,
+        public readonly ?bool $isMatchQueryString = null,
+        public readonly ?bool $isOnlyAfterNotFound = null,
+        public readonly ?bool $isPattern = null,
+        public readonly ?bool $isProtocolAgnostic = null,
+        public readonly ?bool $isTrailingSlashOptional = null,
+        public readonly ?int $precedence = null,
+        public readonly ?int $redirectStyle = null,
+        public readonly ?string $routePrefix = null,
+        public readonly ?\DateTimeImmutable $updated = null,
     ) {
     }
 

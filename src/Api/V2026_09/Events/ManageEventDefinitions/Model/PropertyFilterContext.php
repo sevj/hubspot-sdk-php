@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyFilterContext.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypeId.
  */
 final class PropertyFilterContext implements Model
 {
     public function __construct(
-        public readonly string $objectTypeId,
+        public readonly ?string $objectTypeId = null,
     ) {
     }
 

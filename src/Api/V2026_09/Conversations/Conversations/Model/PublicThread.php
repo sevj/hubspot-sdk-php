@@ -11,27 +11,29 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicThread.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: archived, associatedContactId, createdAt, inboxId, originalChannelAccountId, originalChannelId, spam, status.
  */
 final class PublicThread implements Model
 {
     /**
-     * @param 'CLOSED'|'OPEN' $status
+     * @param 'CLOSED'|'OPEN'|null $status
      */
     public function __construct(
-        public readonly bool $archived,
-        public readonly string $associatedContactId,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $inboxId,
-        public readonly string $originalChannelAccountId,
-        public readonly string $originalChannelId,
-        public readonly bool $spam,
-        public readonly string $status,
+        public readonly ?bool $archived = null,
         public readonly ?string $assignedTo = null,
+        public readonly ?string $associatedContactId = null,
         public readonly ?\DateTimeImmutable $closedAt = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $inboxId = null,
         public readonly ?\DateTimeImmutable $latestMessageReceivedTimestamp = null,
         public readonly ?\DateTimeImmutable $latestMessageSentTimestamp = null,
         public readonly ?\DateTimeImmutable $latestMessageTimestamp = null,
+        public readonly ?string $originalChannelAccountId = null,
+        public readonly ?string $originalChannelId = null,
+        public readonly ?bool $spam = null,
+        public readonly ?string $status = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThreadAssociations $threadAssociations = null,
     ) {
     }
@@ -40,20 +42,20 @@ final class PublicThread implements Model
     {
         try {
             return new self(
-                archived: $data['archived'] ?? null,
-                associatedContactId: $data['associatedContactId'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 id: $data['id'] ?? null,
+                archived: $data['archived'] ?? null,
+                assignedTo: $data['assignedTo'] ?? null,
+                associatedContactId: $data['associatedContactId'] ?? null,
+                closedAt: Hydrator::dateTime($data['closedAt'] ?? null),
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 inboxId: $data['inboxId'] ?? null,
+                latestMessageReceivedTimestamp: Hydrator::dateTime($data['latestMessageReceivedTimestamp'] ?? null),
+                latestMessageSentTimestamp: Hydrator::dateTime($data['latestMessageSentTimestamp'] ?? null),
+                latestMessageTimestamp: Hydrator::dateTime($data['latestMessageTimestamp'] ?? null),
                 originalChannelAccountId: $data['originalChannelAccountId'] ?? null,
                 originalChannelId: $data['originalChannelId'] ?? null,
                 spam: $data['spam'] ?? null,
                 status: $data['status'] ?? null,
-                assignedTo: $data['assignedTo'] ?? null,
-                closedAt: Hydrator::dateTime($data['closedAt'] ?? null),
-                latestMessageReceivedTimestamp: Hydrator::dateTime($data['latestMessageReceivedTimestamp'] ?? null),
-                latestMessageSentTimestamp: Hydrator::dateTime($data['latestMessageSentTimestamp'] ?? null),
-                latestMessageTimestamp: Hydrator::dateTime($data['latestMessageTimestamp'] ?? null),
                 threadAssociations: Hydrator::model($data['threadAssociations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThreadAssociations::class),
             );
         } catch (\TypeError $e) {
@@ -64,20 +66,20 @@ final class PublicThread implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'archived' => $this->archived,
-            'associatedContactId' => $this->associatedContactId,
-            'createdAt' => $this->createdAt,
             'id' => $this->id,
+            'archived' => $this->archived,
+            'assignedTo' => $this->assignedTo,
+            'associatedContactId' => $this->associatedContactId,
+            'closedAt' => $this->closedAt,
+            'createdAt' => $this->createdAt,
             'inboxId' => $this->inboxId,
+            'latestMessageReceivedTimestamp' => $this->latestMessageReceivedTimestamp,
+            'latestMessageSentTimestamp' => $this->latestMessageSentTimestamp,
+            'latestMessageTimestamp' => $this->latestMessageTimestamp,
             'originalChannelAccountId' => $this->originalChannelAccountId,
             'originalChannelId' => $this->originalChannelId,
             'spam' => $this->spam,
             'status' => $this->status,
-            'assignedTo' => $this->assignedTo,
-            'closedAt' => $this->closedAt,
-            'latestMessageReceivedTimestamp' => $this->latestMessageReceivedTimestamp,
-            'latestMessageSentTimestamp' => $this->latestMessageSentTimestamp,
-            'latestMessageTimestamp' => $this->latestMessageTimestamp,
             'threadAssociations' => $this->threadAssociations,
         ]);
     }

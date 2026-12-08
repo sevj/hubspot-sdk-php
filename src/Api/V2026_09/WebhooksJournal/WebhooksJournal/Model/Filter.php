@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema Filter.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: conditions.
  */
 final class Filter implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Condition> $conditions
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\Condition>|null $conditions
      */
     public function __construct(
-        public readonly array $conditions,
+        public readonly ?array $conditions = null,
     ) {
     }
 

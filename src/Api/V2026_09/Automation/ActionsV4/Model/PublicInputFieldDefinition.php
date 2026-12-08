@@ -11,6 +11,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicInputFieldDefinition.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: isRequired, typeDefinition.
  */
 final class PublicInputFieldDefinition implements Model
 {
@@ -18,9 +20,9 @@ final class PublicInputFieldDefinition implements Model
      * @param list<'STATIC_VALUE'|'OBJECT_PROPERTY'>|null $supportedValueTypes
      */
     public function __construct(
-        public readonly bool $isRequired,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicFieldTypeDefinition $typeDefinition,
+        public readonly ?bool $isRequired = null,
         public readonly ?array $supportedValueTypes = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicFieldTypeDefinition $typeDefinition = null,
     ) {
     }
 
@@ -29,8 +31,8 @@ final class PublicInputFieldDefinition implements Model
         try {
             return new self(
                 isRequired: $data['isRequired'] ?? null,
-                typeDefinition: Hydrator::model($data['typeDefinition'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicFieldTypeDefinition::class),
                 supportedValueTypes: $data['supportedValueTypes'] ?? null,
+                typeDefinition: Hydrator::model($data['typeDefinition'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicFieldTypeDefinition::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -41,8 +43,8 @@ final class PublicInputFieldDefinition implements Model
     {
         return Hydrator::withoutNulls([
             'isRequired' => $this->isRequired,
-            'typeDefinition' => $this->typeDefinition,
             'supportedValueTypes' => $this->supportedValueTypes,
+            'typeDefinition' => $this->typeDefinition,
         ]);
     }
 

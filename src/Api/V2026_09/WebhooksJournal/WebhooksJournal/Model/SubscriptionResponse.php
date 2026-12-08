@@ -11,34 +11,36 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SubscriptionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: actions, appId, createdAt, objectTypeId, subscriptionType, updatedAt.
  */
 final class SubscriptionResponse implements Model
 {
     /**
-     * @param list<'CREATE'|'UPDATE'|'DELETE'|'MERGE'|'RESTORE'|'ASSOCIATION_ADDED'|'ASSOCIATION_REMOVED'|'SNAPSHOT'|'APP_INSTALL'|'APP_UNINSTALL'|'ADDED_TO_LIST'|'REMOVED_FROM_LIST'|'GDPR_DELETE'> $actions
-     * @param 'APP_LIFECYCLE_EVENT'|'ASSOCIATION'|'EVENT'|'GDPR_PRIVACY_DELETION'|'LIST_MEMBERSHIP'|'OBJECT' $subscriptionType
      * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest|null>|null $actionOverrides
+     * @param list<'CREATE'|'UPDATE'|'DELETE'|'MERGE'|'RESTORE'|'ASSOCIATION_ADDED'|'ASSOCIATION_REMOVED'|'SNAPSHOT'|'APP_INSTALL'|'APP_UNINSTALL'|'ADDED_TO_LIST'|'REMOVED_FROM_LIST'|'GDPR_DELETE'>|null $actions
      * @param list<string>|null $associatedObjectTypeIds
      * @param list<int>|null $listIds
      * @param list<int>|null $objectIds
      * @param list<string>|null $properties
+     * @param 'APP_LIFECYCLE_EVENT'|'ASSOCIATION'|'EVENT'|'GDPR_PRIVACY_DELETION'|'LIST_MEMBERSHIP'|'OBJECT'|null $subscriptionType
      */
     public function __construct(
-        public readonly array $actions,
-        public readonly int $appId,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly int $id,
-        public readonly string $objectTypeId,
-        public readonly string $subscriptionType,
-        public readonly \DateTimeImmutable $updatedAt,
         public readonly ?array $actionOverrides = null,
+        public readonly ?array $actions = null,
+        public readonly ?int $appId = null,
         public readonly ?array $associatedObjectTypeIds = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?int $createdBy = null,
         public readonly ?\DateTimeImmutable $deletedAt = null,
         public readonly ?array $listIds = null,
         public readonly ?array $objectIds = null,
+        public readonly ?string $objectTypeId = null,
         public readonly ?int $portalId = null,
         public readonly ?array $properties = null,
+        public readonly ?string $subscriptionType = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -46,21 +48,21 @@ final class SubscriptionResponse implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
+                actionOverrides: Hydrator::map($data['actionOverrides'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest::class)),
                 actions: $data['actions'] ?? null,
                 appId: $data['appId'] ?? null,
-                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
-                objectTypeId: $data['objectTypeId'] ?? null,
-                subscriptionType: $data['subscriptionType'] ?? null,
-                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
-                actionOverrides: Hydrator::map($data['actionOverrides'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest::class)),
                 associatedObjectTypeIds: $data['associatedObjectTypeIds'] ?? null,
+                createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdBy: $data['createdBy'] ?? null,
                 deletedAt: Hydrator::dateTime($data['deletedAt'] ?? null),
                 listIds: $data['listIds'] ?? null,
                 objectIds: $data['objectIds'] ?? null,
+                objectTypeId: $data['objectTypeId'] ?? null,
                 portalId: $data['portalId'] ?? null,
                 properties: $data['properties'] ?? null,
+                subscriptionType: $data['subscriptionType'] ?? null,
+                updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -70,21 +72,21 @@ final class SubscriptionResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
+            'actionOverrides' => $this->actionOverrides,
             'actions' => $this->actions,
             'appId' => $this->appId,
-            'createdAt' => $this->createdAt,
-            'id' => $this->id,
-            'objectTypeId' => $this->objectTypeId,
-            'subscriptionType' => $this->subscriptionType,
-            'updatedAt' => $this->updatedAt,
-            'actionOverrides' => $this->actionOverrides,
             'associatedObjectTypeIds' => $this->associatedObjectTypeIds,
+            'createdAt' => $this->createdAt,
             'createdBy' => $this->createdBy,
             'deletedAt' => $this->deletedAt,
             'listIds' => $this->listIds,
             'objectIds' => $this->objectIds,
+            'objectTypeId' => $this->objectTypeId,
             'portalId' => $this->portalId,
             'properties' => $this->properties,
+            'subscriptionType' => $this->subscriptionType,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

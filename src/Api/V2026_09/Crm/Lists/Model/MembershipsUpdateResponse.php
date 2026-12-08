@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema MembershipsUpdateResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: recordIdsMissing, recordIdsRemoved, recordsIdsAdded.
  */
 final class MembershipsUpdateResponse implements Model
 {
     /**
-     * @param list<string> $recordIdsMissing
-     * @param list<string> $recordIdsRemoved
-     * @param list<string> $recordsIdsAdded
+     * @param list<string>|null $recordIdsMissing
+     * @param list<string>|null $recordIdsRemoved
+     * @param list<string>|null $recordsIdsAdded
      */
     public function __construct(
-        public readonly array $recordIdsMissing,
-        public readonly array $recordIdsRemoved,
-        public readonly array $recordsIdsAdded,
+        public readonly ?array $recordIdsMissing = null,
+        public readonly ?array $recordIdsRemoved = null,
+        public readonly ?array $recordsIdsAdded = null,
     ) {
     }
 

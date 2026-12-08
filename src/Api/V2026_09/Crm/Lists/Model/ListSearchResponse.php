@@ -11,17 +11,19 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListSearchResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: hasMore, lists, offset, total.
  */
 final class ListSearchResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectListSearchResult> $lists
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectListSearchResult>|null $lists
      */
     public function __construct(
-        public readonly bool $hasMore,
-        public readonly array $lists,
-        public readonly int $offset,
-        public readonly int $total,
+        public readonly ?bool $hasMore = null,
+        public readonly ?array $lists = null,
+        public readonly ?int $offset = null,
+        public readonly ?int $total = null,
     ) {
     }
 

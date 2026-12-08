@@ -11,11 +11,13 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicActionDefinitionRequiresObjectResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: requiresObject.
  */
 final class PublicActionDefinitionRequiresObjectResponse implements Model
 {
     public function __construct(
-        public readonly bool $requiresObject,
+        public readonly ?bool $requiresObject = null,
     ) {
     }
 

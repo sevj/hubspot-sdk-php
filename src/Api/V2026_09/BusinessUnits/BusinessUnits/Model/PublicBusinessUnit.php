@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicBusinessUnit.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name.
  */
 final class PublicBusinessUnit implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\BusinessUnits\BusinessUnits\Model\PublicBusinessUnitLogoMetadata $logoMetadata = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -26,8 +28,8 @@ final class PublicBusinessUnit implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                name: $data['name'] ?? null,
                 logoMetadata: Hydrator::model($data['logoMetadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\BusinessUnits\BusinessUnits\Model\PublicBusinessUnitLogoMetadata::class),
+                name: $data['name'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -38,8 +40,8 @@ final class PublicBusinessUnit implements Model
     {
         return Hydrator::withoutNulls([
             'id' => $this->id,
-            'name' => $this->name,
             'logoMetadata' => $this->logoMetadata,
+            'name' => $this->name,
         ]);
     }
 

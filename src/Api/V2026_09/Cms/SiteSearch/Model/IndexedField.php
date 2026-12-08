@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IndexedField.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: metadataField, name, value, values.
  */
 final class IndexedField implements Model
 {
     /**
-     * @param array<string, mixed> $value
-     * @param list<array<string, mixed>> $values
+     * @param array<string, mixed>|null $value
+     * @param list<array<string, mixed>>|null $values
      */
     public function __construct(
-        public readonly bool $metadataField,
-        public readonly string $name,
-        public readonly array $value,
-        public readonly array $values,
+        public readonly ?bool $metadataField = null,
+        public readonly ?string $name = null,
+        public readonly ?array $value = null,
+        public readonly ?array $values = null,
     ) {
     }
 

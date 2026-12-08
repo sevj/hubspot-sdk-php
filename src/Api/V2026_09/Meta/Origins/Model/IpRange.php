@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema IpRange.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: cidr, description, direction, service.
  */
 final class IpRange implements Model
 {
     /**
-     * @param 'EGRESS'|'INGRESS' $direction
-     * @param 'API'|'DNS'|'EMAIL'|'TEST_SERVICE'|'WEB_SCRAPING' $service
+     * @param 'EGRESS'|'INGRESS'|null $direction
+     * @param 'API'|'DNS'|'EMAIL'|'TEST_SERVICE'|'WEB_SCRAPING'|null $service
      */
     public function __construct(
-        public readonly string $cidr,
-        public readonly string $description,
-        public readonly string $direction,
-        public readonly string $service,
+        public readonly ?string $cidr = null,
+        public readonly ?string $description = null,
+        public readonly ?string $direction = null,
+        public readonly ?string $service = null,
     ) {
     }
 

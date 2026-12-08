@@ -11,13 +11,15 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema SettingsResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: createdAt, targetUrl, throttling.
  */
 final class SettingsResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $createdAt,
-        public readonly string $targetUrl,
-        public readonly \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\ThrottlingSettings $throttling,
+        public readonly ?\DateTimeImmutable $createdAt = null,
+        public readonly ?string $targetUrl = null,
+        public readonly ?\Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\ThrottlingSettings $throttling = null,
         public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }

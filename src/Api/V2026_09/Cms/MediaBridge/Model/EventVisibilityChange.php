@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema EventVisibilityChange.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: eventType, updatedAt.
  */
 final class EventVisibilityChange implements Model
 {
     /**
-     * @param 'ALL'|'ATTENTION_SPAN'|'MEDIA_PLAYS'|'MEDIA_PLAYS_PERCENT' $eventType
+     * @param 'ALL'|'ATTENTION_SPAN'|'MEDIA_PLAYS'|'MEDIA_PLAYS_PERCENT'|null $eventType
      */
     public function __construct(
-        public readonly string $eventType,
-        public readonly int $updatedAt,
+        public readonly ?string $eventType = null,
         public readonly ?bool $showInReporting = null,
         public readonly ?bool $showInTimeline = null,
         public readonly ?bool $showInWorkflows = null,
+        public readonly ?int $updatedAt = null,
     ) {
     }
 
@@ -31,10 +33,10 @@ final class EventVisibilityChange implements Model
         try {
             return new self(
                 eventType: $data['eventType'] ?? null,
-                updatedAt: $data['updatedAt'] ?? null,
                 showInReporting: $data['showInReporting'] ?? null,
                 showInTimeline: $data['showInTimeline'] ?? null,
                 showInWorkflows: $data['showInWorkflows'] ?? null,
+                updatedAt: $data['updatedAt'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -45,10 +47,10 @@ final class EventVisibilityChange implements Model
     {
         return Hydrator::withoutNulls([
             'eventType' => $this->eventType,
-            'updatedAt' => $this->updatedAt,
             'showInReporting' => $this->showInReporting,
             'showInTimeline' => $this->showInTimeline,
             'showInWorkflows' => $this->showInWorkflows,
+            'updatedAt' => $this->updatedAt,
         ]);
     }
 

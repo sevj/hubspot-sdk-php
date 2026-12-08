@@ -11,19 +11,21 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PropertyFilter.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: filterType, operation, property.
  */
 final class PropertyFilter implements Model
 {
     /**
-     * @param 'PROPERTY' $filterType
+     * @param 'PROPERTY'|null $filterType
      */
     public function __construct(
-        public readonly string $filterType,
-        public readonly mixed $operation,
-        public readonly string $property,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilterContext $context = null,
         public readonly ?int $filterInsightsId = null,
+        public readonly ?string $filterType = null,
         public readonly ?int $frameworkFilterId = null,
+        public readonly mixed $operation = null,
+        public readonly ?string $property = null,
     ) {
     }
 
@@ -31,12 +33,12 @@ final class PropertyFilter implements Model
     {
         try {
             return new self(
-                filterType: $data['filterType'] ?? null,
-                operation: $data['operation'] ?? null,
-                property: $data['property'] ?? null,
                 context: Hydrator::model($data['context'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilterContext::class),
                 filterInsightsId: $data['filterInsightsId'] ?? null,
+                filterType: $data['filterType'] ?? null,
                 frameworkFilterId: $data['frameworkFilterId'] ?? null,
+                operation: $data['operation'] ?? null,
+                property: $data['property'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -46,12 +48,12 @@ final class PropertyFilter implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'filterType' => $this->filterType,
-            'operation' => $this->operation,
-            'property' => $this->property,
             'context' => $this->context,
             'filterInsightsId' => $this->filterInsightsId,
+            'filterType' => $this->filterType,
             'frameworkFilterId' => $this->frameworkFilterId,
+            'operation' => $this->operation,
+            'property' => $this->property,
         ]);
     }
 

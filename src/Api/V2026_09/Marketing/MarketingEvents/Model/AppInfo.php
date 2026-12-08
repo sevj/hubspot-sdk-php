@@ -11,12 +11,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema AppInfo.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: name.
  */
 final class AppInfo implements Model
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $name,
+        public readonly ?string $name = null,
     ) {
     }
 

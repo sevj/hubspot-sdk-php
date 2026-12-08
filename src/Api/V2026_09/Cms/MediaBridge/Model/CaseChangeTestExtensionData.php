@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema CaseChangeTestExtensionData.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: mood.
  */
 final class CaseChangeTestExtensionData implements Model
 {
     /**
-     * @param 'ANGRY'|'HAPPY'|'SAD'|'SARCASTIC' $mood
+     * @param 'ANGRY'|'HAPPY'|'SAD'|'SARCASTIC'|null $mood
      */
     public function __construct(
-        public readonly string $mood,
+        public readonly ?string $mood = null,
     ) {
     }
 

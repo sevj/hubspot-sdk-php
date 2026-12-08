@@ -47,6 +47,13 @@ return [
     'schemas' => [
         // Creating an object without associations is allowed.
         'SimplePublicObjectInputForCreate' => ['optional' => ['associations']],
+        // The first page of a search has no cursor; limit, properties and sorts have defaults.
+        'PublicObjectSearchRequest' => ['optional' => ['after', 'limit', 'properties', 'sorts']],
+        // "id" declared required but missing in real responses.
+        'UrlMapping' => ['optional' => ['id']],
+        'ForecastTypeSettingPublicResponse' => ['optional' => ['id']],
+        // Declared as an object, returned as a CSS color string.
+        'PublicButtonStyleSettings' => ['mixed' => ['backgroundColor']],
     ],
 
     // "METHOD /path/{version}/..." => method name

@@ -11,20 +11,22 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicChannelAccount.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: active, archived, authorized, channelId, createdAt, inboxId, name.
  */
 final class PublicChannelAccount implements Model
 {
     public function __construct(
-        public readonly bool $active,
-        public readonly bool $archived,
-        public readonly bool $authorized,
-        public readonly string $channelId,
-        public readonly \DateTimeImmutable $createdAt,
         public readonly string $id,
-        public readonly string $inboxId,
-        public readonly string $name,
+        public readonly ?bool $active = null,
+        public readonly ?bool $archived = null,
         public readonly ?\DateTimeImmutable $archivedAt = null,
+        public readonly ?bool $authorized = null,
+        public readonly ?string $channelId = null,
+        public readonly ?\DateTimeImmutable $createdAt = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier $deliveryIdentifier = null,
+        public readonly ?string $inboxId = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -32,16 +34,16 @@ final class PublicChannelAccount implements Model
     {
         try {
             return new self(
+                id: $data['id'] ?? null,
                 active: $data['active'] ?? null,
                 archived: $data['archived'] ?? null,
+                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
                 authorized: $data['authorized'] ?? null,
                 channelId: $data['channelId'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                id: $data['id'] ?? null,
+                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
                 inboxId: $data['inboxId'] ?? null,
                 name: $data['name'] ?? null,
-                archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
-                deliveryIdentifier: Hydrator::model($data['deliveryIdentifier'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDeliveryIdentifier::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -51,16 +53,16 @@ final class PublicChannelAccount implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'id' => $this->id,
             'active' => $this->active,
             'archived' => $this->archived,
+            'archivedAt' => $this->archivedAt,
             'authorized' => $this->authorized,
             'channelId' => $this->channelId,
             'createdAt' => $this->createdAt,
-            'id' => $this->id,
+            'deliveryIdentifier' => $this->deliveryIdentifier,
             'inboxId' => $this->inboxId,
             'name' => $this->name,
-            'archivedAt' => $this->archivedAt,
-            'deliveryIdentifier' => $this->deliveryIdentifier,
         ]);
     }
 

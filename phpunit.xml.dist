@@ -2,10 +2,16 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache"
+         defaultTestSuite="unit"
          failOnWarning="true" failOnDeprecation="true" failOnNotice="true">
     <testsuites>
         <testsuite name="unit">
             <directory>tests</directory>
+            <exclude>tests/Integration</exclude>
+        </testsuite>
+        <!-- Real HubSpot calls, HUBSPOT_TEST_TOKEN must be set: vendor/bin/phpunit with testsuite "integration" -->
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
 </phpunit>

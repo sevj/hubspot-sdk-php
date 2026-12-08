@@ -11,24 +11,26 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceStepPerformanceResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: calls, callsConnected, clicked, executionCount, meetingsBooked, onTimeTaskCompletionCount, onTimeTaskCompletionSum, opened, personalizationRateCount, replied, stepKey, stepOrder, tasksCompleted.
  */
 final class PublicSequenceStepPerformanceResponse implements Model
 {
     public function __construct(
-        public readonly int $calls,
-        public readonly int $callsConnected,
-        public readonly int $clicked,
-        public readonly int $executionCount,
-        public readonly int $meetingsBooked,
-        public readonly int $onTimeTaskCompletionCount,
-        public readonly int $onTimeTaskCompletionSum,
-        public readonly int $opened,
-        public readonly int $personalizationRateCount,
-        public readonly int $replied,
-        public readonly string $stepKey,
-        public readonly int $stepOrder,
-        public readonly int $tasksCompleted,
+        public readonly ?int $calls = null,
+        public readonly ?int $callsConnected = null,
+        public readonly ?int $clicked = null,
+        public readonly ?int $executionCount = null,
+        public readonly ?int $meetingsBooked = null,
+        public readonly ?int $onTimeTaskCompletionCount = null,
+        public readonly ?int $onTimeTaskCompletionSum = null,
+        public readonly ?int $opened = null,
         public readonly ?float $personalizationRateAvg = null,
+        public readonly ?int $personalizationRateCount = null,
+        public readonly ?int $replied = null,
+        public readonly ?string $stepKey = null,
+        public readonly ?int $stepOrder = null,
+        public readonly ?int $tasksCompleted = null,
     ) {
     }
 
@@ -44,12 +46,12 @@ final class PublicSequenceStepPerformanceResponse implements Model
                 onTimeTaskCompletionCount: $data['onTimeTaskCompletionCount'] ?? null,
                 onTimeTaskCompletionSum: $data['onTimeTaskCompletionSum'] ?? null,
                 opened: $data['opened'] ?? null,
+                personalizationRateAvg: Hydrator::float($data['personalizationRateAvg'] ?? null),
                 personalizationRateCount: $data['personalizationRateCount'] ?? null,
                 replied: $data['replied'] ?? null,
                 stepKey: $data['stepKey'] ?? null,
                 stepOrder: $data['stepOrder'] ?? null,
                 tasksCompleted: $data['tasksCompleted'] ?? null,
-                personalizationRateAvg: Hydrator::float($data['personalizationRateAvg'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -67,12 +69,12 @@ final class PublicSequenceStepPerformanceResponse implements Model
             'onTimeTaskCompletionCount' => $this->onTimeTaskCompletionCount,
             'onTimeTaskCompletionSum' => $this->onTimeTaskCompletionSum,
             'opened' => $this->opened,
+            'personalizationRateAvg' => $this->personalizationRateAvg,
             'personalizationRateCount' => $this->personalizationRateCount,
             'replied' => $this->replied,
             'stepKey' => $this->stepKey,
             'stepOrder' => $this->stepOrder,
             'tasksCompleted' => $this->tasksCompleted,
-            'personalizationRateAvg' => $this->personalizationRateAvg,
         ]);
     }
 

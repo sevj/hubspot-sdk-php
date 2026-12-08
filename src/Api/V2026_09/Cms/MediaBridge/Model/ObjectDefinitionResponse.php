@@ -11,18 +11,20 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ObjectDefinitionResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: objectTypeId, objectTypeName, properties, propertyGroups.
  */
 final class ObjectDefinitionResponse implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition> $properties
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\GroupView> $propertyGroups
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition>|null $properties
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\GroupView>|null $propertyGroups
      */
     public function __construct(
-        public readonly string $objectTypeId,
-        public readonly string $objectTypeName,
-        public readonly array $properties,
-        public readonly array $propertyGroups,
+        public readonly ?string $objectTypeId = null,
+        public readonly ?string $objectTypeName = null,
+        public readonly ?array $properties = null,
+        public readonly ?array $propertyGroups = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\InboundDbObjectType $schema = null,
     ) {
     }

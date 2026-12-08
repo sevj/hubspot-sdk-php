@@ -11,16 +11,18 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema ListSizeAndEditHistoryResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: editHistory, sizeHistory.
  */
 final class ListSizeAndEditHistoryResponse implements Model
 {
     /**
-     * @param list<\DateTimeImmutable> $editHistory
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeDataPoint> $sizeHistory
+     * @param list<\DateTimeImmutable>|null $editHistory
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeDataPoint>|null $sizeHistory
      */
     public function __construct(
-        public readonly array $editHistory,
-        public readonly array $sizeHistory,
+        public readonly ?array $editHistory = null,
+        public readonly ?array $sizeHistory = null,
     ) {
     }
 

@@ -11,14 +11,16 @@ use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
  * HubSpot schema PublicSequenceEnrollmentLiteResponse.
+ *
+ * Required by HubSpot's spec but typed nullable, since responses may omit them: enrolledAt, toEmail, updatedAt.
  */
 final class PublicSequenceEnrollmentLiteResponse implements Model
 {
     public function __construct(
-        public readonly \DateTimeImmutable $enrolledAt,
         public readonly string $id,
-        public readonly string $toEmail,
-        public readonly \DateTimeImmutable $updatedAt,
+        public readonly ?\DateTimeImmutable $enrolledAt = null,
+        public readonly ?string $toEmail = null,
+        public readonly ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 
@@ -26,8 +28,8 @@ final class PublicSequenceEnrollmentLiteResponse implements Model
     {
         try {
             return new self(
-                enrolledAt: Hydrator::dateTime($data['enrolledAt'] ?? null),
                 id: $data['id'] ?? null,
+                enrolledAt: Hydrator::dateTime($data['enrolledAt'] ?? null),
                 toEmail: $data['toEmail'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
@@ -39,8 +41,8 @@ final class PublicSequenceEnrollmentLiteResponse implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
-            'enrolledAt' => $this->enrolledAt,
             'id' => $this->id,
+            'enrolledAt' => $this->enrolledAt,
             'toEmail' => $this->toEmail,
             'updatedAt' => $this->updatedAt,
         ]);
