@@ -25,6 +25,11 @@ final class Hydrator
         return new \DateTimeImmutable((string) $value);
     }
 
+    public static function float(mixed $value): ?float
+    {
+        return $value === null ? null : (float) $value;
+    }
+
     /**
      * @template T
      * @param callable(mixed): T $item

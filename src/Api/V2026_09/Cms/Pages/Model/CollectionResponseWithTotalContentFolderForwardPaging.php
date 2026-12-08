@@ -46,6 +46,7 @@ final class CollectionResponseWithTotalContentFolderForwardPaging implements Mod
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

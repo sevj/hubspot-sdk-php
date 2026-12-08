@@ -64,6 +64,7 @@ final class BatchResponseMarketingEventPublicDefaultResponseV2WithErrors impleme
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

@@ -34,7 +34,7 @@ final class AssociationLabelLimitResponse implements Model
                 allLabels: $data['allLabels'] ?? null,
                 fromObjectType: Hydrator::model($data['fromObjectType'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition::class),
                 limit: $data['limit'] ?? null,
-                percentage: $data['percentage'] ?? null === null ? null : (float) $data['percentage'] ?? null,
+                percentage: Hydrator::float($data['percentage'] ?? null),
                 toObjectType: Hydrator::model($data['toObjectType'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\ObjectTypeDefinition::class),
                 usage: $data['usage'] ?? null,
             );
@@ -55,6 +55,7 @@ final class AssociationLabelLimitResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

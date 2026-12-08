@@ -28,7 +28,7 @@ final class NearLimitRecordSample implements Model
             return new self(
                 label: $data['label'] ?? null,
                 objectId: $data['objectId'] ?? null,
-                percentage: $data['percentage'] ?? null === null ? null : (float) $data['percentage'] ?? null,
+                percentage: Hydrator::float($data['percentage'] ?? null),
                 usage: $data['usage'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -46,6 +46,7 @@ final class NearLimitRecordSample implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

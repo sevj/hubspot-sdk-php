@@ -36,9 +36,9 @@ final class PublicBudgetTotals implements Model
                 budgetItems: Hydrator::list($data['budgetItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::class)),
                 currencyCode: $data['currencyCode'] ?? null,
                 spendItems: Hydrator::list($data['spendItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::class)),
-                budgetTotal: $data['budgetTotal'] ?? null === null ? null : (float) $data['budgetTotal'] ?? null,
-                remainingBudget: $data['remainingBudget'] ?? null === null ? null : (float) $data['remainingBudget'] ?? null,
-                spendTotal: $data['spendTotal'] ?? null === null ? null : (float) $data['spendTotal'] ?? null,
+                budgetTotal: Hydrator::float($data['budgetTotal'] ?? null),
+                remainingBudget: Hydrator::float($data['remainingBudget'] ?? null),
+                spendTotal: Hydrator::float($data['spendTotal'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -57,6 +57,7 @@ final class PublicBudgetTotals implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

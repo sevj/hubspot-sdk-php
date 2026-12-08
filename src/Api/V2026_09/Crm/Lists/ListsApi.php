@@ -237,7 +237,7 @@ final class ListsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listMemberships(listId: $listId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->paging?->next?->after,
         );
     }
@@ -309,7 +309,7 @@ final class ListsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listMembershipsJoinOrder(listId: $listId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->paging?->next?->after,
         );
     }

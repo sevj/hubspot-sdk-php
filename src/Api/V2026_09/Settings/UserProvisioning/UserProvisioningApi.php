@@ -40,7 +40,7 @@ final class UserProvisioningApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicUserForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicUserForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicUserForwardPaging $page) => $page->paging?->next?->after,
         );
     }

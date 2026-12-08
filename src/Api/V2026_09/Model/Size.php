@@ -28,7 +28,7 @@ final class Size implements Model
         try {
             return new self(
                 units: $data['units'] ?? null,
-                value: $data['value'] ?? null === null ? null : (float) $data['value'] ?? null,
+                value: Hydrator::float($data['value'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -43,6 +43,7 @@ final class Size implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

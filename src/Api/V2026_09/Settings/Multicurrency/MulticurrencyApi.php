@@ -118,7 +118,7 @@ final class MulticurrencyApi
     {
         return new Paginator(
             fn (?string $after) => $this->listExchangeRates(fromCurrencyCode: $fromCurrencyCode, limit: $limit, toCurrencyCode: $toCurrencyCode, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateForwardPaging $page) => $page->paging?->next?->after,
         );
     }

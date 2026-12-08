@@ -32,9 +32,9 @@ final class RevenueAttributionAggregate implements Model
             return new self(
                 contactsNumber: $data['contactsNumber'] ?? null,
                 currencyCode: $data['currencyCode'] ?? null,
-                dealAmount: $data['dealAmount'] ?? null === null ? null : (float) $data['dealAmount'] ?? null,
+                dealAmount: Hydrator::float($data['dealAmount'] ?? null),
                 dealsNumber: $data['dealsNumber'] ?? null,
-                revenueAmount: $data['revenueAmount'] ?? null === null ? null : (float) $data['revenueAmount'] ?? null,
+                revenueAmount: Hydrator::float($data['revenueAmount'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -52,6 +52,7 @@ final class RevenueAttributionAggregate implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

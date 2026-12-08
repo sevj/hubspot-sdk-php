@@ -42,7 +42,7 @@ final class BlogSettingsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSettings(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlog $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlog $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlog $page) => $page->paging?->next?->after,
         );
     }
@@ -137,7 +137,7 @@ final class BlogSettingsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSettingRevisions(blogId: $blogId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlogVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlogVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlogVersion $page) => $page->paging?->next?->after,
         );
     }

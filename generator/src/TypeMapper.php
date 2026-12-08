@@ -38,7 +38,7 @@ final class TypeMapper
         return match ($type) {
             'string' => $this->string($schema),
             'integer' => new Type('int', $this->enumDoc($schema) ?? 'int'),
-            'number' => new Type('float', 'float', static fn (string $e) => "{$e} === null ? null : (float) {$e}"),
+            'number' => new Type('float', 'float', static fn (string $e) => self::H . "::float({$e})"),
             'boolean' => new Type('bool', 'bool'),
             'array' => $this->list($schema['items'] ?? [], $spec),
             'object' => $this->object($schema, $spec),

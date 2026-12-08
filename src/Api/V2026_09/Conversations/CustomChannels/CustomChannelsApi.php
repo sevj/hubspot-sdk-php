@@ -42,7 +42,7 @@ final class CustomChannelsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel $page) => $page->paging?->next?->after,
         );
     }
@@ -135,7 +135,7 @@ final class CustomChannelsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listChannelAccounts(channelId: $channelId, archived: $archived, defaultPageLength: $defaultPageLength, deliveryIdentifierType: $deliveryIdentifierType, deliveryIdentifierValue: $deliveryIdentifierValue, limit: $limit, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->paging?->next?->after,
         );
     }

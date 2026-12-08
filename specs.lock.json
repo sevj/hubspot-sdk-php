@@ -1,0 +1,549 @@
+{
+    "2026-09": {
+        "account-account-info": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/138942/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "6491dca436c17ed3d82444ce4c40933fd41f9e8ed407f3cffd487ab8990088f7"
+        },
+        "account-audit-logs": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211232/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "e840deb320b91cf8dc4cc1bf49ba5cbeba9fb1efbb038fb9ff90de8a9ef40d49"
+        },
+        "auth-oauth": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211233/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "06a49c2abc94a1b9af6d8374186a0d28fd66e86f8871168992b388d0e0bdcaab"
+        },
+        "automation-actions-v4": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211234/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "844055aba610fa4d3dfe989761715864733b70fb6d484aa2e8b8523c72a36be2"
+        },
+        "automation-email-templates": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/178981/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f0264bf714749d5390fe53454cf189e4d62a0f4b9bb60511baf48a72c8301073"
+        },
+        "automation-sequences": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/160272/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "dd3392a75993e254f0ab54c7a691cdfee0f18e7d2f038841e10b8f810f20101b"
+        },
+        "business-units-business-units": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211236/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "09bfac2996ebf9ceab232a1b070c4ada4f33bf8a6bfe519abc54e69f7537a521"
+        },
+        "cms-authors": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211237/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "26fd07cf72b4ffaf48ed0db45246765e096e8544bef2329a0d3f0d416157fd10"
+        },
+        "cms-blog-settings": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211238/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "ec1dfa7942abc4531ef6bb2df00be300a4784859a3c531952f24a111bf6faf27"
+        },
+        "cms-cms-content-audit": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211239/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "3656f9efffbfe3f857a8d8fc6283d4175a6fb3a1e71c4113831f5a011bb8de4c"
+        },
+        "cms-domains": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211240/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "395698579a0423019f0e4532d153b30d11ab1f7b4173eca461befc2544d63d47"
+        },
+        "cms-hubdb": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211250/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "509b608abee35daa5158e26d3957edb83b2e61c6c8fa471a016eb2e0330b9322"
+        },
+        "cms-media-bridge": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211241/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "cc5b76514ac82ab7d84ee6bddfb501e681ab867e833f1c5956b40e9650927d8c"
+        },
+        "cms-pages": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211242/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "0b1a593ab64813eddbc1405763b803bc524d8df8c77795c2050e6f45aee4216c"
+        },
+        "cms-posts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211243/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "6072d07d2b866aeba7bdc8c6fa2819be3c331b63023fd0381a671192c8d55309"
+        },
+        "cms-site-search": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211244/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "896baab442c1a2e913195bdcb2df4d6e03ee3ad31a543520b267239e6edc6d33"
+        },
+        "cms-source-code": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211245/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "fc553bab811e589f6c9262e5cbf726ea42cc7cabdc457477641a7b7e486661c1"
+        },
+        "cms-tags": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211246/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "b9349c5aaf2c7ce643dd97cc8e007d4a2a3db66ee1df0b1d0b29909b598cebdb"
+        },
+        "cms-url-mappings": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211247/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "eb0c9d1d9768a978e21bc40f7b008fd7d8283f3c0b55453f326743f83d201d03"
+        },
+        "cms-url-redirects": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211248/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "325492443b162a5ea2502be7561f1cd45c1ae6ca03c925b675d88247bbd58948"
+        },
+        "commerce-payment-links": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/119657/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "c405f0a3e9867dfdae185cb55b4685e06c0b7759e298b7357ed65e974bd80464"
+        },
+        "commerce-paymentsaccounts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/178509/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "681a4c5d7fd53440f0be1eed46b778552627aaf24784de2429d91957853a00b1"
+        },
+        "commerce-price-books": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/145621/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f0224edc29da02ce2e8281ddd5f1b3d03651383979e71d6654d706c03567f0bf"
+        },
+        "communication-preferences-subscriptions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211265/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "c6fb28ef115fdbc0b59ebb48fc3fd5c76c8f0fcf0577db5d731a1e31dcf229d1"
+        },
+        "conversations-conversations": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/75320/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "209b7d40200bf907e8363e001dfe3822f6f3d9d54dd30d29f7d6d6a37902bee0"
+        },
+        "conversations-custom-channels": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211266/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "8dd7581710a4cb7f70389fabcdc5d583b2a325955a0c70fbedff8a5e7532eeb4"
+        },
+        "conversations-visitor-identification": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211267/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "30b32331e6e558bd55cf2877f77f4a6513e05070b0ee1bc49001e05e4069caae"
+        },
+        "crm-app-uninstalls": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211249/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "a0e88f87aa9e06212e4c7f3d48d997bce673807859888fb63de97149dd8c917b"
+        },
+        "crm-appointments": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165138/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "04839d168a22dcfd55b392a5dfd0554105b0767e3928ebec13bd26048deec028"
+        },
+        "crm-associations": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165139/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "10ac070f5f909563c7467efcaef9f2f1217a5e8977fbd5155c8efb2f7a4e3b81"
+        },
+        "crm-associations-schema": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211251/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "7a6eeb828f7c351f86233fd5690802dc5749b46c60be25b81b72f31c7ab2971e"
+        },
+        "crm-calling-extensions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/216498/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "48c1813a594aeb91fae9d4944e99d16fac31265e93621c603b14de85a4240659"
+        },
+        "crm-calls": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165141/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "ca06de8cbd06d638ad5e67904228907978b90fccda59ddc6c7c6d85f8e039ee5"
+        },
+        "crm-carts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165142/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "5518b20e26acc23eac2189dcd336a9016a4bf05225aef1dada2e0453fbbf0e53"
+        },
+        "crm-commerce-payments": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165143/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "693703d2ad9d9d5c10403d50c1133d148d8107d36aa92a577b2f81b611845eff"
+        },
+        "crm-commerce-subscriptions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165144/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "6276da5f680b52b0771ba9f824f546ff262e4c9b4d3d7e0c5fac7ade2e0da4a2"
+        },
+        "crm-communications": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165145/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "5b616c48839814fa4cf258b507d36dc87d4a0af57d09ee2695864cbff50fdb6a"
+        },
+        "crm-companies": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165146/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "724ea79e8f2888a319fa4957f0e90bd44bd9bcb87ade626971d56e520cc699f1"
+        },
+        "crm-contacts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165147/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "e4b1676b3b0659a3d2f86074dda81eb11a83e9379ecb4c437f05cb3096d87dc5"
+        },
+        "crm-contracts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165148/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "aafd6d49e294fe2c18c3cbb1f4c739251d283592b0954bab4ff769a23d9efa79"
+        },
+        "crm-courses": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165149/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "3deaed5ef5f435fbf955adf71bef7dcad52b9332bc4c6ec4f4a3e30261a2efa7"
+        },
+        "crm-crm-owners": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211252/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "ece06ea27df027b884ed57d90f16c70f9489216547e338bbeccd4c8fba641b5d"
+        },
+        "crm-custom-objects": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165137/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f5c4d4c3a83da2f0c14b162944386f8a181b3efe4a07a8f32fccafc0cf64020a"
+        },
+        "crm-deal-splits": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211253/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "bb8464c67ade297a9cfe95c6616e033107b377c0054ed00afdb71547113aecc5"
+        },
+        "crm-deals": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165150/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f45c3fa2a2457517c2b60e2c6f4147eb1723d4ae630975c3cb790737124be6fa"
+        },
+        "crm-discounts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165151/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "e308917f6d0062ee84dab50a430f6d14305211e8c51ee724b703fb3634fcfe5f"
+        },
+        "crm-emails": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165152/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "26658e93f914bb1969d04a5b05ea234045b72c5af2555ba6653866bc0f8879cc"
+        },
+        "crm-exports": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211254/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "9d303e79e6746b4117514a8e46963d053da139b24fd745f0b711c396c163d57f"
+        },
+        "crm-feedback-submissions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165153/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "bab2724050cf606ed13db72fed73b4a8d552796aaf123daa1392bd911ed9499e"
+        },
+        "crm-fees": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165154/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "5b1a4eba08edc2405dba151a1607e43dfe23e3470104779547e74e868e944e50"
+        },
+        "crm-forecast-submissions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/193153/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "e07daf5c98017defbf3c712fed212807acada24b914728b231cd14db8a53f9ba"
+        },
+        "crm-forecast-types": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/75358/version/2026-09",
+            "stage": "DEVELOPER_PREVIEW",
+            "sha256": "dfa4bb70dbc970226551fca742719f1682226b74871faecd5f125ba6f6de3372"
+        },
+        "crm-forecasts": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/75311/version/2026-09",
+            "stage": "DEVELOPER_PREVIEW",
+            "sha256": "23dcdc999e81e6a5d48c7c8c0506a1b66b687b33b7f3064c38b52844e82e476e"
+        },
+        "crm-goal-targets": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165155/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "d32821e0353366a91c9a150470e595132210cdcf9e7ff4054d537b7ceabc57fe"
+        },
+        "crm-imports": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211255/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "298a519dabd6d196c63fe215b4b3a002a7663eaa4b675196a405ebed5d739bff"
+        },
+        "crm-invoices": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165156/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "220b2ed3b4959121190c95d62b4815fd230f9e59bc1d390c2dd878bd41aa11d3"
+        },
+        "crm-leads": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165157/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "fd0bb1ad194551bfee092faaa4c5a7f11a3f7d16198db45b7e270e35d518d385"
+        },
+        "crm-limits-tracking": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211256/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "09d826119ad9e1a916efca183323fc28f7fbe50fcf999ffa6cb1da7b3f70859a"
+        },
+        "crm-line-items": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165158/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "1a96675c8c5c450148ebdce1529ffa8f92b2ba5716a1cacd57b1d8559083e5e6"
+        },
+        "crm-listings": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165159/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "478cc6dadd7c39364a496e009184a0da575700f728cd2cc4b137083089ddec9f"
+        },
+        "crm-lists": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/184424/version/2026-09",
+            "stage": "DEVELOPER_PREVIEW",
+            "sha256": "2eebc237733c12c240bea88b608c45f1d4d90d70b9fbff5c4549a02528d20b3c"
+        },
+        "crm-meetings": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165160/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "bedfc2997f2e75e2e11cf249178bdc0b54808a6f155a04a18aad6af71ab2cef3"
+        },
+        "crm-notes": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165161/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "b082d2ab392e5d23468da2853df9dcb74bfff9efb539e68a942b9ce04aa6fae1"
+        },
+        "crm-notetaker-conversation-recap": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/164586/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "0e8415e566efa332f6eec462ffc07c02eb7a3e97a0c08f75bcc0851b821acdd9"
+        },
+        "crm-object-library": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211257/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "1813311356cbd1469c8bda588a736e25afd70fa420cdf7e7e05bd7e126f71c06"
+        },
+        "crm-object-tags": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/172259/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "9b1c8ab9920b9158c7c284b339295eb63e77e5c5fee970a1d9177f1e17f5a6dc"
+        },
+        "crm-orders": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165162/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "4146d1084f190dc37ec9cb42e83715fd4f6c40d9c20ac41908b2083eb6c69519"
+        },
+        "crm-partner-clients": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165163/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "409c5b832e75a2392a1e5a1f6b6ee25fe7e03464ec37e5634256c3106b71914b"
+        },
+        "crm-partner-services": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165164/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "86390ca6b985280cba802a8279c93372b845444f78c6a85ab3fe10b7113d0fa4"
+        },
+        "crm-pipeline-governance": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/160733/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "ea4918134dee2c5cbd6889539037c679f9116cbadf798858f53070817ef94907"
+        },
+        "crm-pipelines": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165192/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "3ed5ec79394eab1f42dbb24635c671bac72a9d5c0b6b641e8851d821e910a845"
+        },
+        "crm-postal-mail": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165165/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "a61d502137c3fd2933b80f8ea9faa29a7b992332ec25b44500ba85cdb4546170"
+        },
+        "crm-price-book-items-crm-reads-api": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/181934/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "61b577e294eee7955feee3aa03b3961c1b27fd709f4b22ea6de45c031865f586"
+        },
+        "crm-price-books-crm-reads-api": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/181933/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "1a41a227dc1ab6bf6657b27e45ddddbaabc0ce3ccff3aa06d3e83cc7a1a113b0"
+        },
+        "crm-products": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165166/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "2beef4d7b8f91568ba97f05ffd435322bacfe521be6963efe9d6400727aaf12e"
+        },
+        "crm-projects": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165167/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "04c74654a9ba1ec64133611eb0136eef65a0a78de132a47ca5cfdfc3e16847c2"
+        },
+        "crm-properties": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211231/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "fdaa6b1436e2b199b528228e220088fa7a05edb6d8b2cf1e91d79980b0bde6d2"
+        },
+        "crm-property-validations": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211258/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "7a7e9f5e5e7cd543cce801a9e091ced2e17c0dac783d53312ed4863096c35cbc"
+        },
+        "crm-public-app-crm-cards": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211259/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "aa2f0ec85dc3b04f96479bbebc5a671683da293e43ccd832334eec0461436b28"
+        },
+        "crm-public-app-feature-flags-v3": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211260/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "967ad20380bcf8251cf063692326fbce52637608a716e94ed3fd5f59c5ccdb38"
+        },
+        "crm-quotes": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165168/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "d1021692913bbc1ec6557259157b4436d34cfb91de995b2bc8563764c08575da"
+        },
+        "crm-schemas": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211261/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "66d68826823a862e83d6f3cd64d66a53f358d258bad69500b578df4f0fe52caf"
+        },
+        "crm-services": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165169/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f745b8d43bd056ed22fb892792d00ebcba4e8c3f858f48e0b70538164dc90fc8"
+        },
+        "crm-tasks": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165170/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "2126a493edad5fd4ea931598ffe4d65560aa5da488b9db9d44d0cc1b4cb3ac54"
+        },
+        "crm-tasks-series": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165314/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "23230736eb7c4315e72cc3205f492dbf470a556063dac8b928b19b24d45ca87c"
+        },
+        "crm-taxes": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165171/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "4f9c307adebbcbedcbf2645e80c800ff82466d043940af664217806bf557fec8"
+        },
+        "crm-tickets": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165172/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "5adde92b4428c47144c972b82f4b0680ac8b5c697c6bbc827ce6bf99c6d0ae74"
+        },
+        "crm-timeline": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211262/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "01106f5792d8c1d8024d3b597fcdb1a33b9c6fc8811b54baac837c9db3ee110a"
+        },
+        "crm-transcriptions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211263/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "abb997dd02eb618f8abdb173595eb64d7f142c0120bf5a00d4d9b7b20f943731"
+        },
+        "crm-users": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/165173/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "d48d74e19fcef06638cb9de1f57b5f3588ff38b6779a65f907e6aa6da69b42bb"
+        },
+        "crm-video-conferencing-extension": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211264/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "40f3e21698d7be5cc2ee2409e661b77cb86a34987861a810d60f1046ea1671d0"
+        },
+        "data-studio-datasource-ingestion": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/87765/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "d67e6f9fa161cbe1c7b401eb85387f66c4bc8cff784418aaf5ae2a760f237e82"
+        },
+        "events-events": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211268/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f2042b366f759040c4a53f687279a9dad1934a0c68dbd9bf787017b6e6912003"
+        },
+        "events-manage-event-definitions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211269/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "e2fb2efb27f929ab8eeaa03f190c855a59675126bbcc38e342749f00d0f9129a"
+        },
+        "events-send-event-completions": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211270/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "88deaa69f0713cf2ecf1a8ac4526ea02a02e4bddd987bd4bd555865c123bcacb"
+        },
+        "files-files": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/143236/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "c6e3acc761e070c17256c97647fddb658798f15e4ba8f5b223f362f7ed632439"
+        },
+        "marketing-campaigns-public-api": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/122230/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "338eaa93ce58439a4a6586b130dd5812c936db02566cf564aa2678d02d1be8e1"
+        },
+        "marketing-marketing-emails": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211277/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "fc90f6a929e935559b314c2aa8b28b4e558f3b25b911984770f75f0e821f7e1a"
+        },
+        "marketing-marketing-events": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211271/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "d9ee4baeb1d42e44560e651d8de59641716a7c96a86b21847675d25f7576b099"
+        },
+        "marketing-single-send": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211272/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "ea21481fdd5b99cf0f5090fea2d367917935ee7e42e218bc54628e608896a4c5"
+        },
+        "marketing-transactional-single-send": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211273/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "8ecab6c196305da787cd49909b3140d4e2bbdf54bc34e19630547f191d0a5451"
+        },
+        "meta-origins": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/102300/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "832c454df1420cddb91879f16cdcbfeb5b5e40d88288694d8c26eeadc7ffa008"
+        },
+        "scheduler-meetings": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/216499/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "b978638878017153019ffb32155e5e13474e8ffef9d1627158a9266a04aee9ad"
+        },
+        "settings-multicurrency": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211274/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "f369fa54591f95ecc31e9a05de1908ab6237b031c959f936b673422f25d4c551"
+        },
+        "settings-tax-rates": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211275/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "c28997673fe7cedf6abd4322788955d8df20830604ef6cb4bbc4bdf045ad56f0"
+        },
+        "settings-teams": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/183672/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "8603e206e8715b3413a32c8aca58f8f2168c1c517191dce238df034964fb1f5a"
+        },
+        "settings-user-provisioning": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/179638/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "717f650e508aacf69b1997309957be0f7e7b5fd6bf21aee8f1f8a2f176fbc200"
+        },
+        "webhooks-journal-webhooks-journal": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211278/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "19200215e62814d13eaeb55f72c92f538a271f8e31d90834421e141c23ae155c"
+        },
+        "webhooks-webhooks": {
+            "url": "https://api.hubspot.com/public/api/spec/v2/specs/release/211276/version/2026-09",
+            "stage": "LATEST",
+            "sha256": "784bc671037a47b13cc3e1d063366719e140a0951c4d19131773e265d5022955"
+        }
+    }
+}

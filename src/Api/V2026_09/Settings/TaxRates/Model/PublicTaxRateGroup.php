@@ -34,7 +34,7 @@ final class PublicTaxRateGroup implements Model
                 id: $data['id'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                percentageRate: $data['percentageRate'] ?? null === null ? null : (float) $data['percentageRate'] ?? null,
+                percentageRate: Hydrator::float($data['percentageRate'] ?? null),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -55,6 +55,7 @@ final class PublicTaxRateGroup implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

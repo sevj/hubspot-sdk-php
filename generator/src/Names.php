@@ -20,9 +20,7 @@ final class Names
     public static function words(string $text): array
     {
         $text = preg_replace('/([a-z0-9])([A-Z])/', '$1 $2', $text) ?? $text;
-        $parts = preg_split('/[^A-Za-z0-9]+/', strtolower($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];
-
-        return array_values($parts);
+        return preg_split('/[^A-Za-z0-9]+/', strtolower($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];
     }
 
     public static function pascal(string $text): string

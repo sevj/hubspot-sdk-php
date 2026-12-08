@@ -1,0 +1,82 @@
+name: HubSpot specs update
+
+# Weekly: re-fetch HubSpot's specs, add new date versions, regenerate, and open a pull request
+# with the spec changes, oasdiff breaking changes and the PHP API diff (suggested release level).
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: specs-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install oasdiff
+        run: go install github.com/oasdiff/oasdiff@latest && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Restore the specs the current code was generated from
+        id: specs
+        uses: actions/cache/restore@v4
+        with:
+          path: specs-cache
+          key: specs-${{ hashFiles('specs.lock.json') }}
+      - name: Snapshot current state
+        run: |
+          mkdir -p build
+          generator/bin/api-surface dump build/surface-before.txt
+          if [ -d specs-cache ]; then cp -r specs-cache build/specs-before; fi
+
+      - name: Fetch, compare, regenerate
+        id: update
+        run: generator/bin/update --report=build/report.md --previous-specs=build/specs-before
+
+      - name: PHP API diff
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          generator/bin/api-surface dump build/surface-after.txt
+          { echo; echo "## PHP API changes"; echo; generator/bin/api-surface diff build/surface-before.txt build/surface-after.txt; } >> build/report.md
+          # GitHub limits PR bodies to 65536 characters.
+          head -c 60000 build/report.md > build/pr-body.md
+
+      - name: Save the new specs
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: specs-cache
+          key: specs-${{ hashFiles('specs.lock.json') }}
+
+      - name: Open or update the pull request
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          # A PR opened with GITHUB_TOKEN does not trigger the CI workflow: use a fine-grained PAT or app token
+          # (contents + pull requests: write) in SPECS_UPDATE_TOKEN so the PR gets tested.
+          token: ${{ secrets.SPECS_UPDATE_TOKEN || github.token }}
+          branch: hubspot/specs-update
+          delete-branch: true
+          add-paths: |
+            src/**
+            specs.lock.json
+          commit-message: ${{ steps.update.outputs.title }}
+          title: ${{ steps.update.outputs.title }}
+          body-path: build/pr-body.md
+          draft: ${{ steps.update.outputs.failed == 'true' }}
+          labels: hubspot-specs

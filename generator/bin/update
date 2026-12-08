@@ -1,0 +1,137 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Brings the generated code up to date with HubSpot, for the scheduled CI job (or by hand):
+ *   - re-fetches the specs of every generated version (HubSpot fixes specs within a version),
+ *   - adds any new stable version HubSpot publishes,
+ *   - regenerates, and writes a markdown report (spec changes, oasdiff breaking changes, failures).
+ *
+ * usage: update [--report=build/report.md] [--previous-specs=build/specs-before]
+ * GitHub outputs (when $GITHUB_OUTPUT is set): changed=true|false, failed=true|false, title=...
+ */
+
+require __DIR__ . '/../../vendor/autoload.php';
+
+use Sevj\HubSpot\Generator\Generator;
+use Sevj\HubSpot\Generator\SpecRepository;
+
+$root = dirname(__DIR__, 2);
+$options = getopt('', ['report::', 'previous-specs::']);
+$reportFile = $options['report'] ?? "{$root}/build/report.md";
+$previousSpecs = $options['previous-specs'] ?? null;
+
+$repository = new SpecRepository("{$root}/specs-cache", "{$root}/specs.lock.json");
+$generator = new Generator($repository, "{$root}/src", require __DIR__ . '/../overrides.php');
+$quiet = static fn () => null;
+
+$locked = $repository->lockedVersions();
+$published = $repository->publishedVersions();
+// Only versions newer than the newest generated one: older ones still supported by HubSpot are not added back.
+$newest = $locked === [] ? '' : end($locked);
+$new = array_values(array_filter($published, static fn (string $v) => $v > $newest));
+if ($locked === [] && $published !== []) {
+    $new = [end($published)];
+}
+$gone = array_values(array_diff($locked, $published));
+
+$report = [];
+$changed = false;
+$failed = false;
+$titleParts = [];
+
+foreach (array_merge($locked, $new) as $version) {
+    if (in_array($version, $gone, true)) {
+        continue;
+    }
+    $isNew = in_array($version, $new, true);
+    $changes = $repository->fetch($version, $quiet);
+    $specChanged = $isNew || array_filter($changes) !== [];
+    if (!$specChanged) {
+        continue;
+    }
+    $changed = true;
+    $titleParts[] = $isNew ? "add {$version}" : "update {$version} specs";
+
+    $section = $isNew ? "## New version {$version}\n\n" : "## Spec changes in {$version}\n\n";
+    if (!$isNew) {
+        foreach ($changes as $kind => $slugs) {
+            if ($slugs !== []) {
+                $section .= "- **{$kind}**: " . implode(', ', array_map(static fn ($s) => "`{$s}`", $slugs)) . "\n";
+            }
+        }
+        $section .= "\n";
+    }
+
+    // Breaking changes on HubSpot's side, when oasdiff and the previous specs are available.
+    $pairs = [];
+    if ($isNew) {
+        $previousVersion = end($locked);
+        foreach (glob("{$root}/specs-cache/{$version}/*.json") ?: [] as $file) {
+            $old = "{$root}/specs-cache/{$previousVersion}/" . basename($file);
+            if (basename($file) !== '_meta.json' && is_file($old)) {
+                $pairs[basename($file, '.json')] = [$old, $file];
+            }
+        }
+    } elseif ($previousSpecs !== null) {
+        foreach ($changes['changed'] as $slug) {
+            $old = "{$previousSpecs}/{$version}/{$slug}.json";
+            if (is_file($old)) {
+                $pairs[$slug] = [$old, "{$root}/specs-cache/{$version}/{$slug}.json"];
+            }
+        }
+    }
+    $section .= oasdiffSection($pairs, $isNew ? end($locked) . " → {$version}" : 'previous → current');
+
+    try {
+        $result = $generator->generate($version);
+        $section .= "Generated: {$result['apis']} APIs, {$result['operations']} operations, {$result['models']} models.\n\n";
+        foreach ($result['skipped'] as $s) {
+            $section .= "- skipped: `{$s}`\n";
+        }
+    } catch (\Throwable $e) {
+        $failed = true;
+        $section .= "### ❌ Generation failed\n\nFix `generator/overrides.php` on this branch, then run `generator/bin/generate {$version}`.\n\n```\n" . $e->getMessage() . "\n```\n\n";
+    }
+    $report[] = $section;
+}
+
+foreach ($gone as $version) {
+    $changed = true;
+    $report[] = "## {$version} no longer listed by HubSpot\n\nIt is still generated. Removing `src/Api/" . 'V' . str_replace('-', '_', $version) . "` is a **major** release: plan it.\n\n";
+}
+
+@mkdir(dirname($reportFile), 0777, true);
+$body = $report === [] ? "Nothing changed.\n" : "Automated update from HubSpot's published OpenAPI specs.\n\n" . implode("\n", $report);
+file_put_contents($reportFile, $body);
+echo $body;
+
+if ($out = getenv('GITHUB_OUTPUT')) {
+    $title = 'HubSpot: ' . ($titleParts === [] ? 'versions to review' : implode(', ', $titleParts));
+    file_put_contents($out, "changed=" . ($changed ? 'true' : 'false') . "\nfailed=" . ($failed ? 'true' : 'false') . "\ntitle={$title}\n", FILE_APPEND);
+}
+
+/** @param array<string, array{string, string}> $pairs slug => [old spec, new spec] */
+function oasdiffSection(array $pairs, string $label): string
+{
+    if ($pairs === []) {
+        return '';
+    }
+    exec('command -v oasdiff', $o, $code);
+    if ($code !== 0) {
+        return "_oasdiff not installed: breaking changes not computed._\n\n";
+    }
+    $out = '';
+    foreach ($pairs as $slug => [$old, $new]) {
+        $lines = [];
+        exec('oasdiff breaking --format text ' . escapeshellarg($old) . ' ' . escapeshellarg($new) . ' 2>&1', $lines);
+        $text = trim(implode("\n", $lines));
+        if ($text !== '' && !str_contains($text, 'No breaking changes')) {
+            $out .= "<details><summary><code>{$slug}</code></summary>\n\n```\n" . mb_substr($text, 0, 6000) . "\n```\n</details>\n";
+        }
+    }
+
+    return $out === '' ? "No breaking change reported by oasdiff ({$label}).\n\n" : "### Breaking changes on HubSpot's side ({$label})\n\n{$out}\n";
+}

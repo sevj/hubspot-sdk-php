@@ -29,7 +29,7 @@ final class PublicBudgetItem implements Model
     {
         try {
             return new self(
-                amount: $data['amount'] ?? null === null ? null : (float) $data['amount'] ?? null,
+                amount: Hydrator::float($data['amount'] ?? null),
                 createdAt: $data['createdAt'] ?? null,
                 id: $data['id'] ?? null,
                 name: $data['name'] ?? null,
@@ -55,6 +55,7 @@ final class PublicBudgetItem implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

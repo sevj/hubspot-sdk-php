@@ -24,7 +24,7 @@ final class AttentionSpanCalculatedValues implements Model
     {
         try {
             return new self(
-                totalPercentPlayed: $data['totalPercentPlayed'] ?? null === null ? null : (float) $data['totalPercentPlayed'] ?? null,
+                totalPercentPlayed: Hydrator::float($data['totalPercentPlayed'] ?? null),
                 totalSecondsPlayed: $data['totalSecondsPlayed'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -40,6 +40,7 @@ final class AttentionSpanCalculatedValues implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

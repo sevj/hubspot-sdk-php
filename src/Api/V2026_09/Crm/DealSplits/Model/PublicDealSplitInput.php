@@ -25,7 +25,7 @@ final class PublicDealSplitInput implements Model
         try {
             return new self(
                 ownerId: $data['ownerId'] ?? null,
-                percentage: $data['percentage'] ?? null === null ? null : (float) $data['percentage'] ?? null,
+                percentage: Hydrator::float($data['percentage'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -40,6 +40,7 @@ final class PublicDealSplitInput implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

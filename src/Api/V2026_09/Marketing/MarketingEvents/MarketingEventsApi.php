@@ -40,7 +40,7 @@ final class MarketingEventsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -328,7 +328,7 @@ final class MarketingEventsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listParticipationsContactBreakdown(contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );
     }
@@ -366,7 +366,7 @@ final class MarketingEventsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listParticipationBreakdownByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId, contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );
     }
@@ -404,7 +404,7 @@ final class MarketingEventsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listParticipationBreakdown(marketingEventId: $marketingEventId, contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );
     }

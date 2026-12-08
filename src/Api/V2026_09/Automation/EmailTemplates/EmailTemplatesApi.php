@@ -40,7 +40,7 @@ final class EmailTemplatesApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -79,7 +79,7 @@ final class EmailTemplatesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listFolders(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging $page) => $page->paging?->next?->after,
         );
     }

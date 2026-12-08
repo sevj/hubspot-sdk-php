@@ -47,7 +47,7 @@ final class PublicSequencePerformanceSummaryResponse implements Model
                 unsubscribed: $data['unsubscribed'] ?? null,
                 associatedDeals: $data['associatedDeals'] ?? null,
                 dealsClosed: $data['dealsClosed'] ?? null,
-                totalRevenue: $data['totalRevenue'] ?? null === null ? null : (float) $data['totalRevenue'] ?? null,
+                totalRevenue: Hydrator::float($data['totalRevenue'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -73,6 +73,7 @@ final class PublicSequencePerformanceSummaryResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

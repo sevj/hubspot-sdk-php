@@ -31,7 +31,7 @@ final class Option implements Model
             return new self(
                 description: $data['description'] ?? null,
                 displayOrder: $data['displayOrder'] ?? null,
-                doubleData: $data['doubleData'] ?? null === null ? null : (float) $data['doubleData'] ?? null,
+                doubleData: Hydrator::float($data['doubleData'] ?? null),
                 hidden: $data['hidden'] ?? null,
                 label: $data['label'] ?? null,
                 readOnly: $data['readOnly'] ?? null,
@@ -55,6 +55,7 @@ final class Option implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

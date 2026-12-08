@@ -50,7 +50,7 @@ final class EventsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(before: $before, eventType: $eventType, id: $id, limit: $limit, objectId: $objectId, objectPropertyPropname: $objectPropertyPropname, objectType: $objectType, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, properties: $properties, propertyPropname: $propertyPropname, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent $page) => $page->paging?->next?->after,
         );
     }

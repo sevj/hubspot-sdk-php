@@ -42,7 +42,7 @@ final class AuthorsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listAuthors(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\CollectionResponseWithTotalBlogAuthorForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\CollectionResponseWithTotalBlogAuthorForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\CollectionResponseWithTotalBlogAuthorForwardPaging $page) => $page->paging?->next?->after,
         );
     }

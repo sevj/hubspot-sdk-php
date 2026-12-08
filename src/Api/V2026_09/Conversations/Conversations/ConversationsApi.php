@@ -75,7 +75,7 @@ final class ConversationsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listChannelAccounts(archived: $archived, channelId: $channelId, defaultPageLength: $defaultPageLength, inboxId: $inboxId, limit: $limit, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->paging?->next?->after,
         );
     }
@@ -115,7 +115,7 @@ final class ConversationsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listChannels(defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel $page) => $page->paging?->next?->after,
         );
     }
@@ -155,7 +155,7 @@ final class ConversationsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listInboxes(archived: $archived, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox $page) => $page->paging?->next?->after,
         );
     }
@@ -201,7 +201,7 @@ final class ConversationsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listThreads(archived: $archived, associatedContactId: $associatedContactId, associatedTicketId: $associatedTicketId, association: $association, inboxId: $inboxId, latestMessageTimestampAfter: $latestMessageTimestampAfter, limit: $limit, property: $property, sort: $sort, threadStatus: $threadStatus, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -288,7 +288,7 @@ final class ConversationsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listThreadMessages(threadId: $threadId, archived: $archived, limit: $limit, property: $property, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging $page) => $page->paging?->next?->after,
         );
     }

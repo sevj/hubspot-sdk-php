@@ -55,7 +55,7 @@ final class MeetingsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listMeetingLinks(limit: $limit, name: $name, organizerUserId: $organizerUserId, type: $type, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata $page) => $page->paging?->next?->after,
         );
     }

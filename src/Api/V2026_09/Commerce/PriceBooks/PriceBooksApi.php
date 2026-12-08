@@ -40,7 +40,7 @@ final class PriceBooksApi
     {
         return new Paginator(
             fn (?string $after) => $this->listPriceBooks(archived: $archived, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -140,7 +140,7 @@ final class PriceBooksApi
     {
         return new Paginator(
             fn (?string $after) => $this->listPriceBookItems(priceBookId: $priceBookId, limit: $limit, properties: $properties, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging $page) => $page->paging?->next?->after,
         );
     }

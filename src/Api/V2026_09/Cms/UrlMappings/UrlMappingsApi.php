@@ -29,7 +29,7 @@ final class UrlMappingsApi
     {
         $response = $this->transport->request('GET', '/url-mappings/2026-09/url-mappings', [], null);
 
-        return (Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping::class))) ?? [];
+        return Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping::class)) ?? [];
     }
 
     /**

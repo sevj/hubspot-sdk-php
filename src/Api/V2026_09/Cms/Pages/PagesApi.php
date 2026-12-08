@@ -42,7 +42,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listLandingPages(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -195,7 +195,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listLandingPagesFolders(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -333,7 +333,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listLandingPagesFolderRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion $page) => $page->paging?->next?->after,
         );
     }
@@ -531,7 +531,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listLandingPageRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->paging?->next?->after,
         );
     }
@@ -595,7 +595,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSitePages(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -894,7 +894,7 @@ final class PagesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSitePageRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->paging?->next?->after,
         );
     }

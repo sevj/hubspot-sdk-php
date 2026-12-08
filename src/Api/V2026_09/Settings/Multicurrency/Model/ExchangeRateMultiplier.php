@@ -24,7 +24,7 @@ final class ExchangeRateMultiplier implements Model
     {
         try {
             return new self(
-                conversionRate: $data['conversionRate'] ?? null === null ? null : (float) $data['conversionRate'] ?? null,
+                conversionRate: Hydrator::float($data['conversionRate'] ?? null),
                 effectiveAt: Hydrator::dateTime($data['effectiveAt'] ?? null),
             );
         } catch (\TypeError $e) {
@@ -40,6 +40,7 @@ final class ExchangeRateMultiplier implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

@@ -40,7 +40,7 @@ final class TaxRatesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listTaxRates(active: $active, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging $page) => $page->paging?->next?->after,
         );
     }

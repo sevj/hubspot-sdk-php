@@ -27,7 +27,7 @@ final class SpeakerStatement implements Model
             return new self(
                 speakerName: $data['speakerName'] ?? null,
                 text: $data['text'] ?? null,
-                timestampSeconds: $data['timestampSeconds'] ?? null === null ? null : (float) $data['timestampSeconds'] ?? null,
+                timestampSeconds: Hydrator::float($data['timestampSeconds'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -43,6 +43,7 @@ final class SpeakerStatement implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

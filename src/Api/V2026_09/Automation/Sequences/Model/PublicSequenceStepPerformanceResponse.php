@@ -49,7 +49,7 @@ final class PublicSequenceStepPerformanceResponse implements Model
                 stepKey: $data['stepKey'] ?? null,
                 stepOrder: $data['stepOrder'] ?? null,
                 tasksCompleted: $data['tasksCompleted'] ?? null,
-                personalizationRateAvg: $data['personalizationRateAvg'] ?? null === null ? null : (float) $data['personalizationRateAvg'] ?? null,
+                personalizationRateAvg: Hydrator::float($data['personalizationRateAvg'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -76,6 +76,7 @@ final class PublicSequenceStepPerformanceResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

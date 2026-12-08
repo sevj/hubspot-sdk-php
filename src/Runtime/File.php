@@ -11,9 +11,10 @@ use Psr\Http\Message\StreamInterface;
  */
 final class File
 {
-    /** @param string|resource|StreamInterface $contents */
+    /** @param string|resource|StreamInterface|null $contents null when reading from $path */
     private function __construct(
         private readonly mixed $contents,
+        private readonly ?string $path,
         public readonly string $filename,
         public readonly string $contentType,
     ) {
@@ -25,12 +26,12 @@ final class File
             throw new \InvalidArgumentException("Cannot read file {$path}");
         }
 
-        return new self(['path' => $path], $filename ?? basename($path), $contentType ?? (mime_content_type($path) ?: 'application/octet-stream'));
+        return new self(null, $path, $filename ?? basename($path), $contentType ?? (mime_content_type($path) ?: 'application/octet-stream'));
     }
 
     public static function fromString(string $contents, string $filename, string $contentType = 'application/octet-stream'): self
     {
-        return new self($contents, $filename, $contentType);
+        return new self($contents, null, $filename, $contentType);
     }
 
     /** @param resource|StreamInterface $stream */
@@ -40,7 +41,7 @@ final class File
             throw new \InvalidArgumentException('Expected a resource or a PSR-7 stream');
         }
 
-        return new self($stream, $filename, $contentType);
+        return new self($stream, null, $filename, $contentType);
     }
 
     /**
@@ -66,10 +67,13 @@ final class File
 
             return;
         }
-        $source = is_array($contents) ? fopen($contents['path'], 'rb') : $contents;
-        stream_copy_to_stream($source, $target);
-        if (is_array($contents)) {
+        if ($this->path !== null) {
+            $source = fopen($this->path, 'rb') ?: throw new \RuntimeException("Cannot open {$this->path}");
+            stream_copy_to_stream($source, $target);
             fclose($source);
+
+            return;
         }
+        stream_copy_to_stream($contents, $target);
     }
 }

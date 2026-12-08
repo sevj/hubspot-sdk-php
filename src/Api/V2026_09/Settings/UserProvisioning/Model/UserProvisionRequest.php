@@ -62,6 +62,7 @@ final class UserProvisionRequest implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

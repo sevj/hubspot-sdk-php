@@ -29,7 +29,7 @@ final class PublicCampaignAsset implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                metrics: Hydrator::map($data['metrics'] ?? null, static fn (mixed $v) => $v === null ? null : (float) $v),
+                metrics: Hydrator::map($data['metrics'] ?? null, static fn (mixed $v) => Hydrator::float($v)),
                 name: $data['name'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -46,6 +46,7 @@ final class PublicCampaignAsset implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

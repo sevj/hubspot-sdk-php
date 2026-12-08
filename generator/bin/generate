@@ -18,7 +18,7 @@ foreach (array_slice($argv, 2) as $arg) {
     }
 }
 
-$generator = new Generator(new SpecRepository(__DIR__ . '/../../specs-cache'), __DIR__ . '/../../src', require __DIR__ . '/../overrides.php');
+$generator = new Generator(new SpecRepository(__DIR__ . '/../../specs-cache', __DIR__ . '/../../specs.lock.json'), __DIR__ . '/../../src', require __DIR__ . '/../overrides.php');
 $result = $generator->generate($version, $only);
 printf("%s: %d APIs, %d operations, %d models, %d files\n", $version, $result['apis'], $result['operations'], $result['models'], $result['files']);
 foreach ($result['skipped'] as $s) {

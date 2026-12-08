@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../../vendor/autoload.php';
+
+use Sevj\HubSpot\Generator\ApiSurface;
+
+$usage = "usage:\n  api-surface dump <file>          write the public API of src/ to <file>\n  api-surface diff <old> <new>     markdown report + suggested release (major/minor/patch)\n";
+switch ($argv[1] ?? null) {
+    case 'dump':
+        ApiSurface::write(ApiSurface::extract(__DIR__ . '/../../src'), $argv[2] ?? exit($usage));
+        break;
+    case 'diff':
+        $diff = ApiSurface::diff(ApiSurface::read($argv[2] ?? exit($usage)), ApiSurface::read($argv[3] ?? exit($usage)));
+        echo ApiSurface::markdown($diff);
+        break;
+    default:
+        exit($usage);
+}

@@ -40,7 +40,7 @@ final class ManageEventDefinitionsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listEventDefinitions(includeProperties: $includeProperties, limit: $limit, searchString: $searchString, sortOrder: $sortOrder, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition $page) => $page->paging?->next?->after,
         );
     }

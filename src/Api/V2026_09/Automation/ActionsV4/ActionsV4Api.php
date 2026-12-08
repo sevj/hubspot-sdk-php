@@ -40,7 +40,7 @@ final class ActionsV4Api
     {
         return new Paginator(
             fn (?string $after) => $this->list(appId: $appId, archived: $archived, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -217,7 +217,7 @@ final class ActionsV4Api
     {
         return new Paginator(
             fn (?string $after) => $this->listRevisions(appId: $appId, definitionId: $definitionId, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging $page) => $page->paging?->next?->after,
         );
     }

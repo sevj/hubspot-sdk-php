@@ -281,7 +281,7 @@ final class WebhooksJournalApi
     {
         $response = $this->transport->request('GET', '/webhooks-journal/subscriptions/2026-09/filters/subscription/' . rawurlencode((string) $subscriptionId), [], null);
 
-        return (Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\FilterResponse::class))) ?? [];
+        return Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\FilterResponse::class)) ?? [];
     }
 
     /**

@@ -65,6 +65,7 @@ final class PublicSequenceResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

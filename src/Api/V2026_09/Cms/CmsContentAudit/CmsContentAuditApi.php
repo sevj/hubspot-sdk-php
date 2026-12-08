@@ -50,7 +50,7 @@ final class CmsContentAuditApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(before: $before, eventType: $eventType, limit: $limit, objectId: $objectId, objectType: $objectType, sort: $sort, userId: $userId, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog $page) => $page->paging?->next?->after,
         );
     }

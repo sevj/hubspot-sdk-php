@@ -40,7 +40,7 @@ final class ImportsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportResponseForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportResponseForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportResponseForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -104,7 +104,7 @@ final class ImportsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listErrors(importId: $importId, includeErrorMessage: $includeErrorMessage, includeRowData: $includeRowData, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportErrorForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportErrorForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportErrorForwardPaging $page) => $page->paging?->next?->after,
         );
     }

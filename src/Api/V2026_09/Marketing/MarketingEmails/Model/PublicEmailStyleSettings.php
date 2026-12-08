@@ -60,7 +60,7 @@ final class PublicEmailStyleSettings implements Model
                 backgroundImageType: $data['backgroundImageType'] ?? null,
                 bodyBorderColor: $data['bodyBorderColor'] ?? null,
                 bodyBorderColorChoice: $data['bodyBorderColorChoice'] ?? null,
-                bodyBorderWidth: $data['bodyBorderWidth'] ?? null === null ? null : (float) $data['bodyBorderWidth'] ?? null,
+                bodyBorderWidth: Hydrator::float($data['bodyBorderWidth'] ?? null),
                 bodyColor: $data['bodyColor'] ?? null,
                 buttonStyleSettings: Hydrator::model($data['buttonStyleSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicButtonStyleSettings::class),
                 colorPickerFavorite1: $data['colorPickerFavorite1'] ?? null,
@@ -79,12 +79,12 @@ final class PublicEmailStyleSettings implements Model
                 primaryFont: $data['primaryFont'] ?? null,
                 primaryFontColor: $data['primaryFontColor'] ?? null,
                 primaryFontLineHeight: $data['primaryFontLineHeight'] ?? null,
-                primaryFontSize: $data['primaryFontSize'] ?? null === null ? null : (float) $data['primaryFontSize'] ?? null,
+                primaryFontSize: Hydrator::float($data['primaryFontSize'] ?? null),
                 secondaryAccentColor: $data['secondaryAccentColor'] ?? null,
                 secondaryFont: $data['secondaryFont'] ?? null,
                 secondaryFontColor: $data['secondaryFontColor'] ?? null,
                 secondaryFontLineHeight: $data['secondaryFontLineHeight'] ?? null,
-                secondaryFontSize: $data['secondaryFontSize'] ?? null === null ? null : (float) $data['secondaryFontSize'] ?? null,
+                secondaryFontSize: Hydrator::float($data['secondaryFontSize'] ?? null),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -127,6 +127,7 @@ final class PublicEmailStyleSettings implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

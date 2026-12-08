@@ -42,7 +42,7 @@ final class CampaignsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, name: $name, properties: $properties, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign $page) => $page->paging?->next?->after,
         );
     }
@@ -229,7 +229,7 @@ final class CampaignsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listAsset(campaignGuid: $campaignGuid, assetType: $assetType, endDate: $endDate, limit: $limit, startDate: $startDate, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -335,7 +335,7 @@ final class CampaignsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listReportsContact(campaignGuid: $campaignGuid, contactType: $contactType, endDate: $endDate, limit: $limit, startDate: $startDate, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging $page) => $page->paging?->next?->after,
         );
     }

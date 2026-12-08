@@ -26,7 +26,7 @@ final class PriceEntry implements Model
         try {
             return new self(
                 currencyCode: $data['currencyCode'] ?? null,
-                price: $data['price'] ?? null === null ? null : (float) $data['price'] ?? null,
+                price: Hydrator::float($data['price'] ?? null),
                 maxQuantity: $data['maxQuantity'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -43,6 +43,7 @@ final class PriceEntry implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

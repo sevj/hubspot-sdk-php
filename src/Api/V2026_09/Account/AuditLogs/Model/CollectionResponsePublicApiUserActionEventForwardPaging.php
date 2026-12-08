@@ -43,6 +43,7 @@ final class CollectionResponsePublicApiUserActionEventForwardPaging implements M
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

@@ -26,7 +26,7 @@ final class CustomObjectLimitResponse implements Model
         try {
             return new self(
                 limit: $data['limit'] ?? null,
-                percentage: $data['percentage'] ?? null === null ? null : (float) $data['percentage'] ?? null,
+                percentage: Hydrator::float($data['percentage'] ?? null),
                 usage: $data['usage'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -43,6 +43,7 @@ final class CustomObjectLimitResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

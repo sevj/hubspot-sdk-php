@@ -43,6 +43,7 @@ final class CollectionResponsePriceBookItemResponseForwardPaging implements Mode
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

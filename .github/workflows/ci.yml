@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (PHP ${{ matrix.php }}, ${{ matrix.deps }} deps)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+        deps: [highest]
+        include:
+          - php: '8.2'
+            deps: lowest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer validate --strict
+      - uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: ${{ matrix.deps }}
+      - run: vendor/bin/phpunit
+
+  static-analysis:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - run: vendor/bin/phpstan analyse --memory-limit=2G --no-progress
+
+  generated-code:
+    # src/Api must be exactly what the generator produces from the locked specs:
+    # catches hand edits of generated files and generator changes committed without regenerating.
+    name: Generated code is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      # Specs are not committed (HubSpot does not license them for redistribution); Actions caches are private to the repo.
+      - uses: actions/cache@v4
+        id: specs
+        with:
+          path: specs-cache
+          key: specs-${{ hashFiles('specs.lock.json') }}
+      - name: Download locked specs
+        if: steps.specs.outputs.cache-hit != 'true'
+        run: |
+          for v in $(php -r 'echo implode(" ", array_keys(json_decode(file_get_contents("specs.lock.json"), true)));'); do
+            generator/bin/fetch-specs "$v" --locked > /dev/null
+          done
+      - name: Regenerate and compare
+        run: |
+          for v in $(php -r 'echo implode(" ", array_keys(json_decode(file_get_contents("specs.lock.json"), true)));'); do
+            generator/bin/generate "$v"
+          done
+          git add -N src
+          git diff --stat --exit-code src || { echo "::error::src/Api differs from the generator output: run generator/bin/generate and commit the result"; exit 1; }

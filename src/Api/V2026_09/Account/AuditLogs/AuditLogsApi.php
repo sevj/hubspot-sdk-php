@@ -44,7 +44,7 @@ final class AuditLogsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listAuditLogs(actingUserId: $actingUserId, fillFinalTimestamp: $fillFinalTimestamp, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, sort: $sort, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -70,7 +70,7 @@ final class AuditLogsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listLogin(limit: $limit, userId: $userId, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -96,7 +96,7 @@ final class AuditLogsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSecurity(fromTimestamp: $fromTimestamp, limit: $limit, toTimestamp: $toTimestamp, userId: $userId, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging $page) => $page->paging?->next?->after,
         );
     }

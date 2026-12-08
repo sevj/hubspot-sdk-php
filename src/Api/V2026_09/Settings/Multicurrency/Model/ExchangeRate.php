@@ -34,7 +34,7 @@ final class ExchangeRate implements Model
     {
         try {
             return new self(
-                conversionRate: $data['conversionRate'] ?? null === null ? null : (float) $data['conversionRate'] ?? null,
+                conversionRate: Hydrator::float($data['conversionRate'] ?? null),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 effectiveAt: Hydrator::dateTime($data['effectiveAt'] ?? null),
                 fromCurrencyCode: $data['fromCurrencyCode'] ?? null,
@@ -62,6 +62,7 @@ final class ExchangeRate implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

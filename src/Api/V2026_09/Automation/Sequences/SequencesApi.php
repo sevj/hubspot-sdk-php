@@ -40,7 +40,7 @@ final class SequencesApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(userId: $userId, limit: $limit, name: $name, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->paging?->next?->after,
         );
     }
@@ -104,7 +104,7 @@ final class SequencesApi
     {
         return new Paginator(
             fn (?string $after) => $this->listServiceaccountsSequences(limit: $limit, name: $name, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->paging?->next?->after,
         );
     }

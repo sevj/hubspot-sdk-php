@@ -40,7 +40,7 @@ final class TeamsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -114,7 +114,7 @@ final class TeamsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listMembers(teamId: $teamId, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging $page) => $page->paging?->next?->after,
         );
     }

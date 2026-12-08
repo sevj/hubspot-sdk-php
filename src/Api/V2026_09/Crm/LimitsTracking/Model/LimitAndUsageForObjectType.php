@@ -30,7 +30,7 @@ final class LimitAndUsageForObjectType implements Model
             return new self(
                 limit: $data['limit'] ?? null,
                 objectTypeId: $data['objectTypeId'] ?? null,
-                percentage: $data['percentage'] ?? null === null ? null : (float) $data['percentage'] ?? null,
+                percentage: Hydrator::float($data['percentage'] ?? null),
                 pluralLabel: $data['pluralLabel'] ?? null,
                 singularLabel: $data['singularLabel'] ?? null,
                 usage: $data['usage'] ?? null,
@@ -52,6 +52,7 @@ final class LimitAndUsageForObjectType implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

@@ -42,7 +42,7 @@ final class UrlRedirectsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging $page) => $page->paging?->next?->after,
         );
     }

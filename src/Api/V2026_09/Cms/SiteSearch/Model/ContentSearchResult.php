@@ -49,7 +49,7 @@ final class ContentSearchResult implements Model
             return new self(
                 domain: $data['domain'] ?? null,
                 id: $data['id'] ?? null,
-                score: $data['score'] ?? null === null ? null : (float) $data['score'] ?? null,
+                score: Hydrator::float($data['score'] ?? null),
                 type: $data['type'] ?? null,
                 url: $data['url'] ?? null,
                 authorFullName: $data['authorFullName'] ?? null,
@@ -99,6 +99,7 @@ final class ContentSearchResult implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

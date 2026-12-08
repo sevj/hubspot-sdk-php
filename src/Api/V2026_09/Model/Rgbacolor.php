@@ -26,7 +26,7 @@ final class Rgbacolor implements Model
     {
         try {
             return new self(
-                a: $data['a'] ?? null === null ? null : (float) $data['a'] ?? null,
+                a: Hydrator::float($data['a'] ?? null),
                 b: $data['b'] ?? null,
                 g: $data['g'] ?? null,
                 r: $data['r'] ?? null,
@@ -46,6 +46,7 @@ final class Rgbacolor implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

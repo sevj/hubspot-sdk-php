@@ -100,7 +100,7 @@ final class OperationNamer
         }
         $rests = [];
         foreach ($split as $i => [$before, $after]) {
-            $rests[$i] = array_merge(array_slice($before, count($common ?? [])), $after);
+            $rests[$i] = array_merge(array_slice($before, count($common)), $after);
         }
 
         // A literal first segment shared by every operation is the API itself (/scheduler/{v}/meetings/...).

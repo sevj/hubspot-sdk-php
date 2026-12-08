@@ -29,7 +29,7 @@ final class FeeRequest implements Model
         try {
             return new self(
                 label: $data['label'] ?? null,
-                value: $data['value'] ?? null === null ? null : (float) $data['value'] ?? null,
+                value: Hydrator::float($data['value'] ?? null),
                 valueType: $data['valueType'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -46,6 +46,7 @@ final class FeeRequest implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

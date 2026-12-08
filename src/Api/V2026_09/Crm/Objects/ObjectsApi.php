@@ -51,7 +51,7 @@ final class ObjectsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(archived: $archived, associations: $associations, limit: $limit, properties: $properties, propertiesWithHistory: $propertiesWithHistory, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -193,11 +193,11 @@ final class ObjectsApi
      */
     public function searchAll(\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectSearchRequest|array $body): Paginator
     {
-        $base = $body instanceof Model ? $body->toArray() : ($body ?? []);
+        $base = $body instanceof Model ? $body->toArray() : $body;
 
         return new Paginator(
             fn (?string $after) => $this->search(body: $after === null ? $base : array_replace($base, ['after' => $after])),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject $page) => $page->paging?->next?->after,
         );
     }
@@ -261,7 +261,7 @@ final class ObjectsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listAssociations(objectId: $objectId, toObjectType: $toObjectType, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging $page) => $page->paging?->next?->after,
         );
     }

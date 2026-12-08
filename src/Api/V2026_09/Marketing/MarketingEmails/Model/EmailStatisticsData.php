@@ -35,7 +35,7 @@ final class EmailStatisticsData implements Model
                 counters: $data['counters'] ?? null,
                 deviceBreakdown: $data['deviceBreakdown'] ?? null,
                 qualifierStats: $data['qualifierStats'] ?? null,
-                ratios: Hydrator::map($data['ratios'] ?? null, static fn (mixed $v) => $v === null ? null : (float) $v),
+                ratios: Hydrator::map($data['ratios'] ?? null, static fn (mixed $v) => Hydrator::float($v)),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -52,6 +52,7 @@ final class EmailStatisticsData implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

@@ -267,7 +267,8 @@ final class ApiEmitter
     {
         return match (true) {
             $type->model !== null => "{$type->php}::fromArray(\$response->json())",
-            $type->php === 'array' => '(' . $type->hydrate('$response->json()') . ') ?? []',
+            $type->php === 'array' && $type->needsHydration() => $type->hydrate('$response->json()') . ' ?? []',
+            $type->php === 'array' => '$response->json()',
             default => $type->hydrate('$response->decoded()'),
         };
     }
@@ -278,6 +279,7 @@ final class ApiEmitter
      *
      * @param list<array{php: string, decl: string, required: bool, kind: string, json: string, doc: ?string}> $params
      */
+    /** @param array<string, mixed>|null $bodySchema */
     private function paginated(Operation $op, array $params, ?Type $single, ?array $bodySchema): string
     {
         if ($single?->model === null || !$this->isPage($single->model)) {
@@ -296,7 +298,8 @@ final class ApiEmitter
             $named = array_map(static fn (array $p) => $p['php'] === 'body'
                 ? "body: \$after === null ? \$base : array_replace(\$base, ['after' => \$after])"
                 : "{$p['php']}: \${$p['php']}", $kept);
-            $baseLine = "        \$base = \$body instanceof Model ? \$body->toArray() : (\$body ?? []);\n\n";
+            $bodyRequired = (bool) array_values(array_filter($params, static fn (array $p) => $p['php'] === 'body'))[0]['required'];
+            $baseLine = "        \$base = \$body instanceof Model ? \$body->toArray() : " . ($bodyRequired ? '$body' : '($body ?? [])') . ";\n\n";
         } else {
             return '';
         }
@@ -315,7 +318,7 @@ final class ApiEmitter
             . "    public function {$op->name}All({$sig}): Paginator\n    {\n{$baseLine}"
             . "        return new Paginator(\n"
             . "            fn (?string \$after) => {$call},\n"
-            . "            static fn ({$single->php} \$page) => \$page->results ?? [],\n"
+            . "            static fn ({$single->php} \$page) => \$page->results" . ($this->resultsRequired($single->model) ? '' : ' ?? []') . ",\n"
             . "            static fn ({$single->php} \$page) => \$page->paging?->next?->after,\n"
             . "        );\n    }\n";
     }
@@ -331,6 +334,13 @@ final class ApiEmitter
         $nextRef = $paging['properties']['next']['$ref'] ?? null;
 
         return $nextRef !== null && isset($spec->schema(SchemaRegistry::refName($nextRef))['properties']['after']);
+    }
+
+    private function resultsRequired(string $fqcn): bool
+    {
+        [$spec, $name] = $this->origin($fqcn);
+
+        return in_array('results', $spec->schema($name)['required'] ?? [], true);
     }
 
     private function resultsItemDoc(string $fqcn): string

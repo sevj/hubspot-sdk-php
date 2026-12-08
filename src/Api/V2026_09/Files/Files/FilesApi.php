@@ -87,7 +87,7 @@ final class FilesApi
     {
         return new Paginator(
             fn (?string $after) => $this->searchFiles(allowsAnonymousAccess: $allowsAnonymousAccess, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, encoding: $encoding, expiresAt: $expiresAt, expiresAtGte: $expiresAtGte, expiresAtLte: $expiresAtLte, extension: $extension, fileMd5: $fileMd5, height: $height, heightGte: $heightGte, heightLte: $heightLte, idGte: $idGte, idLte: $idLte, ids: $ids, isUsableInContent: $isUsableInContent, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, size: $size, sizeGte: $sizeGte, sizeLte: $sizeLte, sort: $sort, type: $type, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, url: $url, width: $width, widthGte: $widthGte, widthLte: $widthLte, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile $page) => $page->paging?->next?->after,
         );
     }
@@ -230,7 +230,7 @@ final class FilesApi
     {
         return new Paginator(
             fn (?string $after) => $this->searchFolders(before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, idGte: $idGte, idLte: $idLte, ids: $ids, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, sort: $sort, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder $page) => $page->paging?->next?->after,
         );
     }

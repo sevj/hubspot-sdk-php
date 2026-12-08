@@ -46,7 +46,7 @@ final class MarketingEmailsApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(archived: $archived, campaign: $campaign, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, includedProperties: $includedProperties, includeStats: $includeStats, isPublished: $isPublished, limit: $limit, marketingCampaignNames: $marketingCampaignNames, publishedAfter: $publishedAfter, publishedAt: $publishedAt, publishedBefore: $publishedBefore, sort: $sort, type: $type, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, variantStats: $variantStats, workflowNames: $workflowNames, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail $page) => $page->paging?->next?->after,
         );
     }
@@ -232,7 +232,7 @@ final class MarketingEmailsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listRevisions(emailId: $emailId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion $page) => $page->paging?->next?->after,
         );
     }

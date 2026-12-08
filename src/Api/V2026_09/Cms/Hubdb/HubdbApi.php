@@ -42,7 +42,7 @@ final class HubdbApi
     {
         return new Paginator(
             fn (?string $after) => $this->listTables(archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->paging?->next?->after,
         );
     }
@@ -83,7 +83,7 @@ final class HubdbApi
     {
         return new Paginator(
             fn (?string $after) => $this->listTablesDraft(archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->paging?->next?->after,
         );
     }

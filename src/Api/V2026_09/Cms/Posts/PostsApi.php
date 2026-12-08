@@ -30,7 +30,7 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 
     /**
@@ -44,7 +44,7 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 
     /**
@@ -70,7 +70,7 @@ final class PostsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listPosts(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging $page) => $page->paging?->next?->after,
         );
     }
@@ -176,7 +176,7 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 
     /**
@@ -190,7 +190,7 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 
     /**
@@ -362,7 +362,7 @@ final class PostsApi
     {
         return new Paginator(
             fn (?string $after) => $this->listPostRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion $page) => $page->paging?->next?->after,
         );
     }
@@ -414,7 +414,7 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/tags/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 
     /**
@@ -428,6 +428,6 @@ final class PostsApi
     {
         $response = $this->transport->request('GET', '/cms/blogs/2026-09/tags/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
 
-        return ($response->json()) ?? [];
+        return $response->json();
     }
 }

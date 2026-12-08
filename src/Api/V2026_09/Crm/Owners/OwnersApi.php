@@ -40,7 +40,7 @@ final class OwnersApi
     {
         return new Paginator(
             fn (?string $after) => $this->list(archived: $archived, email: $email, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging $page) => $page->paging?->next?->after,
         );
     }

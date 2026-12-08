@@ -57,7 +57,7 @@ final class AttentionSpanEvent implements Model
                 portalId: $data['portalId'] ?? null,
                 providerId: $data['providerId'] ?? null,
                 sessionId: $data['sessionId'] ?? null,
-                totalPercentPlayed: $data['totalPercentPlayed'] ?? null === null ? null : (float) $data['totalPercentPlayed'] ?? null,
+                totalPercentPlayed: Hydrator::float($data['totalPercentPlayed'] ?? null),
                 externalPlayContext: $data['externalPlayContext'] ?? null,
                 mediaUrl: $data['mediaUrl'] ?? null,
                 pageId: $data['pageId'] ?? null,
@@ -98,6 +98,7 @@ final class AttentionSpanEvent implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

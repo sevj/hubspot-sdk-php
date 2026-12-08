@@ -53,7 +53,7 @@ final class TransactionalSingleSendApi
     {
         return new Paginator(
             fn (?string $after) => $this->listSmtpTokens(campaignName: $campaignName, emailCampaignId: $emailCampaignId, limit: $limit, after: $after),
-            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging $page) => $page->results ?? [],
+            static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging $page) => $page->results,
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging $page) => $page->paging?->next?->after,
         );
     }

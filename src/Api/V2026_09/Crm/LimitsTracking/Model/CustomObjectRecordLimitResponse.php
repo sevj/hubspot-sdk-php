@@ -31,7 +31,7 @@ final class CustomObjectRecordLimitResponse implements Model
             return new self(
                 byObjectType: Hydrator::list($data['byObjectType'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\UsageForObjectType::class)),
                 overallLimit: $data['overallLimit'] ?? null,
-                overallPercentage: $data['overallPercentage'] ?? null === null ? null : (float) $data['overallPercentage'] ?? null,
+                overallPercentage: Hydrator::float($data['overallPercentage'] ?? null),
                 overallUsage: $data['overallUsage'] ?? null,
             );
         } catch (\TypeError $e) {
@@ -49,6 +49,7 @@ final class CustomObjectRecordLimitResponse implements Model
         ]);
     }
 
+    /** @return array<string, mixed> */
     public function jsonSerialize(): array
     {
         return $this->toArray();

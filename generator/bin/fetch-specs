@@ -5,6 +5,22 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-$version = $argv[1] ?? exit("usage: fetch-specs <version, e.g. 2026-09>\n");
+use Sevj\HubSpot\Generator\SpecRepository;
+
+$version = $argv[1] ?? exit("usage: fetch-specs <version> [--locked]\n  --locked  download exactly the specs in specs.lock.json (fails if HubSpot changed them)\n");
+$repository = new SpecRepository(__DIR__ . '/../../specs-cache', __DIR__ . '/../../specs.lock.json');
+$log = static fn (string $l) => print($l . "\n");
+
+if (in_array('--locked', $argv, true)) {
+    echo "Fetching locked specs for {$version}\n";
+    $repository->fetchLocked($version, $log);
+    exit(0);
+}
+
 echo "Fetching HubSpot specs for {$version}\n";
-(new Sevj\HubSpot\Generator\SpecRepository(__DIR__ . '/../../specs-cache'))->fetch($version, static fn (string $l) => print($l . "\n"));
+$changes = $repository->fetch($version, $log);
+foreach ($changes as $kind => $slugs) {
+    if ($slugs !== []) {
+        echo "{$kind}: " . implode(', ', $slugs) . "\n";
+    }
+}
