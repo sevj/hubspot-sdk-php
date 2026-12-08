@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class CampaignsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly CampaignsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new CampaignsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): CampaignsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class CampaignsApi
      */
     public function list(?string $after = null, ?int $limit = null, ?string $name = null, ?array $properties = null, ?string $sort = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09', ['after' => $after, 'limit' => $limit, 'name' => $name, 'properties' => $properties, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit, name: $name, properties: $properties, sort: $sort)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class CampaignsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaign
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaign::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -67,9 +73,7 @@ final class CampaignsApi
      */
     public function listAssetTypes(): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseStringNoPaging
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/asset-types', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseStringNoPaging::fromArray($response->json());
+        return $this->requests->listAssetTypes()->send();
     }
 
     /**
@@ -80,7 +84,7 @@ final class CampaignsApi
      */
     public function batchArchive(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchInputPublicCampaignDeleteInput|array $body): void
     {
-        $this->transport->request('POST', '/marketing/campaigns/2026-09/batch/archive', [], $body);
+        $this->requests->batchArchive(body: $body)->send();
     }
 
     /**
@@ -92,12 +96,7 @@ final class CampaignsApi
      */
     public function batchCreate(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchInputPublicCampaignInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaign|\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithErrors
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaign::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreate(body: $body)->send();
     }
 
     /**
@@ -110,12 +109,7 @@ final class CampaignsApi
      */
     public function batchRead(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchInputPublicCampaignReadInput|array $body, ?string $endDate = null, ?array $properties = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithAssets|\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithAssetsWithErrors
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/batch/read', ['endDate' => $endDate, 'properties' => $properties, 'startDate' => $startDate], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithAssets::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithAssetsWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchRead(body: $body, endDate: $endDate, properties: $properties, startDate: $startDate)->send();
     }
 
     /**
@@ -127,12 +121,7 @@ final class CampaignsApi
      */
     public function batchUpdate(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchInputPublicCampaignBatchUpdateItem|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaign|\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithErrors
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaign::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\BatchResponsePublicCampaignWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdate(body: $body)->send();
     }
 
     /**
@@ -143,9 +132,7 @@ final class CampaignsApi
      */
     public function clone(\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignCloneInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignCloneResponse
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignCloneResponse::fromArray($response->json());
+        return $this->requests->clone(body: $body)->send();
     }
 
     /**
@@ -155,9 +142,7 @@ final class CampaignsApi
      */
     public function listCloneAssetTypes(): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseStringNoPaging
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/clone/asset-types', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseStringNoPaging::fromArray($response->json());
+        return $this->requests->listCloneAssetTypes()->send();
     }
 
     /**
@@ -167,9 +152,7 @@ final class CampaignsApi
      */
     public function getCloneStatus(string $campaignGuid): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignCloneResponse
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/clone/' . rawurlencode((string) $campaignGuid) . '/status', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignCloneResponse::fromArray($response->json());
+        return $this->requests->getCloneStatus(campaignGuid: $campaignGuid)->send();
     }
 
     /**
@@ -180,9 +163,7 @@ final class CampaignsApi
      */
     public function get(string $campaignGuid, ?string $endDate = null, ?array $properties = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignWithAssets
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid), ['endDate' => $endDate, 'properties' => $properties, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignWithAssets::fromArray($response->json());
+        return $this->requests->get(campaignGuid: $campaignGuid, endDate: $endDate, properties: $properties, startDate: $startDate)->send();
     }
 
     /**
@@ -193,9 +174,7 @@ final class CampaignsApi
      */
     public function update(string $campaignGuid, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaignInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaign
     {
-        $response = $this->transport->request('PATCH', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaign::fromArray($response->json());
+        return $this->requests->update(campaignGuid: $campaignGuid, body: $body)->send();
     }
 
     /**
@@ -205,7 +184,7 @@ final class CampaignsApi
      */
     public function delete(string $campaignGuid): void
     {
-        $this->transport->request('DELETE', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid), [], null);
+        $this->requests->delete(campaignGuid: $campaignGuid)->send();
     }
 
     /**
@@ -215,9 +194,7 @@ final class CampaignsApi
      */
     public function listAsset(string $campaignGuid, string $assetType, ?string $after = null, ?string $endDate = null, ?string $limit = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/assets/' . rawurlencode((string) $assetType), ['after' => $after, 'endDate' => $endDate, 'limit' => $limit, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging::fromArray($response->json());
+        return $this->requests->listAsset(campaignGuid: $campaignGuid, assetType: $assetType, after: $after, endDate: $endDate, limit: $limit, startDate: $startDate)->send();
     }
 
     /**
@@ -241,7 +218,7 @@ final class CampaignsApi
      */
     public function updateAsset(string $campaignGuid, string $assetType, string $assetId): void
     {
-        $this->transport->request('PUT', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/assets/' . rawurlencode((string) $assetType) . '/' . rawurlencode((string) $assetId), [], null);
+        $this->requests->updateAsset(campaignGuid: $campaignGuid, assetType: $assetType, assetId: $assetId)->send();
     }
 
     /**
@@ -251,7 +228,7 @@ final class CampaignsApi
      */
     public function deleteAsset(string $campaignGuid, string $assetType, string $assetId): void
     {
-        $this->transport->request('DELETE', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/assets/' . rawurlencode((string) $assetType) . '/' . rawurlencode((string) $assetId), [], null);
+        $this->requests->deleteAsset(campaignGuid: $campaignGuid, assetType: $assetType, assetId: $assetId)->send();
     }
 
     /**
@@ -262,9 +239,7 @@ final class CampaignsApi
      */
     public function createBudget(string $campaignGuid, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItemInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/budget', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::fromArray($response->json());
+        return $this->requests->createBudget(campaignGuid: $campaignGuid, body: $body)->send();
     }
 
     /**
@@ -274,9 +249,7 @@ final class CampaignsApi
      */
     public function getBudgetTotals(string $campaignGuid): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetTotals
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/budget/totals', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetTotals::fromArray($response->json());
+        return $this->requests->getBudgetTotals(campaignGuid: $campaignGuid)->send();
     }
 
     /**
@@ -286,9 +259,7 @@ final class CampaignsApi
      */
     public function getBudget(string $campaignGuid, int $budgetId): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/budget/' . rawurlencode((string) $budgetId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::fromArray($response->json());
+        return $this->requests->getBudget(campaignGuid: $campaignGuid, budgetId: $budgetId)->send();
     }
 
     /**
@@ -299,9 +270,7 @@ final class CampaignsApi
      */
     public function updateBudget(string $campaignGuid, int $budgetId, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItemInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem
     {
-        $response = $this->transport->request('PUT', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/budget/' . rawurlencode((string) $budgetId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::fromArray($response->json());
+        return $this->requests->updateBudget(campaignGuid: $campaignGuid, budgetId: $budgetId, body: $body)->send();
     }
 
     /**
@@ -311,7 +280,7 @@ final class CampaignsApi
      */
     public function deleteBudget(string $campaignGuid, int $budgetId): void
     {
-        $this->transport->request('DELETE', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/budget/' . rawurlencode((string) $budgetId), [], null);
+        $this->requests->deleteBudget(campaignGuid: $campaignGuid, budgetId: $budgetId)->send();
     }
 
     /**
@@ -321,9 +290,7 @@ final class CampaignsApi
      */
     public function listReportsContact(string $campaignGuid, string $contactType, ?string $after = null, ?string $endDate = null, ?int $limit = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/reports/contacts/' . rawurlencode((string) $contactType), ['after' => $after, 'endDate' => $endDate, 'limit' => $limit, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging::fromArray($response->json());
+        return $this->requests->listReportsContact(campaignGuid: $campaignGuid, contactType: $contactType, after: $after, endDate: $endDate, limit: $limit, startDate: $startDate)->send();
     }
 
     /**
@@ -347,9 +314,7 @@ final class CampaignsApi
      */
     public function getReportsMetrics(string $campaignGuid, ?string $endDate = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\MetricsCounters
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/reports/metrics', ['endDate' => $endDate, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\MetricsCounters::fromArray($response->json());
+        return $this->requests->getReportsMetrics(campaignGuid: $campaignGuid, endDate: $endDate, startDate: $startDate)->send();
     }
 
     /**
@@ -359,9 +324,7 @@ final class CampaignsApi
      */
     public function getReportsRevenue(string $campaignGuid, ?string $attributionModel = null, ?string $endDate = null, ?string $startDate = null): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\RevenueAttributionAggregate
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/reports/revenue', ['attributionModel' => $attributionModel, 'endDate' => $endDate, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\RevenueAttributionAggregate::fromArray($response->json());
+        return $this->requests->getReportsRevenue(campaignGuid: $campaignGuid, attributionModel: $attributionModel, endDate: $endDate, startDate: $startDate)->send();
     }
 
     /**
@@ -372,9 +335,7 @@ final class CampaignsApi
      */
     public function createSpend(string $campaignGuid, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItemInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem
     {
-        $response = $this->transport->request('POST', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/spend', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::fromArray($response->json());
+        return $this->requests->createSpend(campaignGuid: $campaignGuid, body: $body)->send();
     }
 
     /**
@@ -384,9 +345,7 @@ final class CampaignsApi
      */
     public function getSpend(string $campaignGuid, int $spendId): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem
     {
-        $response = $this->transport->request('GET', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/spend/' . rawurlencode((string) $spendId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::fromArray($response->json());
+        return $this->requests->getSpend(campaignGuid: $campaignGuid, spendId: $spendId)->send();
     }
 
     /**
@@ -397,9 +356,7 @@ final class CampaignsApi
      */
     public function updateSpend(string $campaignGuid, int $spendId, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItemInput|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem
     {
-        $response = $this->transport->request('PUT', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/spend/' . rawurlencode((string) $spendId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::fromArray($response->json());
+        return $this->requests->updateSpend(campaignGuid: $campaignGuid, spendId: $spendId, body: $body)->send();
     }
 
     /**
@@ -409,6 +366,6 @@ final class CampaignsApi
      */
     public function deleteSpend(string $campaignGuid, int $spendId): void
     {
-        $this->transport->request('DELETE', '/marketing/campaigns/2026-09/' . rawurlencode((string) $campaignGuid) . '/spend/' . rawurlencode((string) $spendId), [], null);
+        $this->requests->deleteSpend(campaignGuid: $campaignGuid, spendId: $spendId)->send();
     }
 }

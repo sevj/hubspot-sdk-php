@@ -29,7 +29,7 @@ final class ExternalLinkAvailabilityAndBusyTimes implements Model
     {
         try {
             return new self(
-                allUsersBusyTimes: Hydrator::list($data['allUsersBusyTimes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserBusyTimes::class)),
+                allUsersBusyTimes: Hydrator::models($data['allUsersBusyTimes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalUserBusyTimes::class),
                 linkAvailability: Hydrator::model($data['linkAvailability'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailability::class),
             );
         } catch (\TypeError $e) {

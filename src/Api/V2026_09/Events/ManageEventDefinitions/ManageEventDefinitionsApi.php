@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ManageEventDefinitionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ManageEventDefinitionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ManageEventDefinitionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ManageEventDefinitionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ManageEventDefinitionsApi
      */
     public function listEventDefinitions(?string $after = null, ?bool $includeProperties = null, ?int $limit = null, ?string $searchString = null, ?string $sortOrder = null): \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition
     {
-        $response = $this->transport->request('GET', '/events/2026-09/event-definitions', ['after' => $after, 'includeProperties' => $includeProperties, 'limit' => $limit, 'searchString' => $searchString, 'sortOrder' => $sortOrder], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition::fromArray($response->json());
+        return $this->requests->listEventDefinitions(after: $after, includeProperties: $includeProperties, limit: $limit, searchString: $searchString, sortOrder: $sortOrder)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class ManageEventDefinitionsApi
      */
     public function createEventDefinition(\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinitionEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition
     {
-        $response = $this->transport->request('POST', '/events/2026-09/event-definitions', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition::fromArray($response->json());
+        return $this->requests->createEventDefinition(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class ManageEventDefinitionsApi
      */
     public function getEventDefinition(string $eventName): \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition
     {
-        $response = $this->transport->request('GET', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition::fromArray($response->json());
+        return $this->requests->getEventDefinition(eventName: $eventName)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class ManageEventDefinitionsApi
      */
     public function updateEventDefinition(string $eventName, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinitionPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition
     {
-        $response = $this->transport->request('PATCH', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventTypeDefinition::fromArray($response->json());
+        return $this->requests->updateEventDefinition(eventName: $eventName, body: $body)->send();
     }
 
     /**
@@ -90,7 +92,7 @@ final class ManageEventDefinitionsApi
      */
     public function deleteEventDefinition(string $eventName): void
     {
-        $this->transport->request('DELETE', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName), [], null);
+        $this->requests->deleteEventDefinition(eventName: $eventName)->send();
     }
 
     /**
@@ -101,9 +103,7 @@ final class ManageEventDefinitionsApi
      */
     public function createEventDefinitionProperty(string $eventName, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventPropertyCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\Property
     {
-        $response = $this->transport->request('POST', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName) . '/property', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\Property::fromArray($response->json());
+        return $this->requests->createEventDefinitionProperty(eventName: $eventName, body: $body)->send();
     }
 
     /**
@@ -114,9 +114,7 @@ final class ManageEventDefinitionsApi
      */
     public function updateEventDefinitionProperty(string $eventName, string $propertyName, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventPropertyDefinitionPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Model\Property
     {
-        $response = $this->transport->request('PATCH', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName) . '/property/' . rawurlencode((string) $propertyName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\Property::fromArray($response->json());
+        return $this->requests->updateEventDefinitionProperty(eventName: $eventName, propertyName: $propertyName, body: $body)->send();
     }
 
     /**
@@ -126,6 +124,6 @@ final class ManageEventDefinitionsApi
      */
     public function deleteEventDefinitionProperty(string $eventName, string $propertyName): void
     {
-        $this->transport->request('DELETE', '/events/2026-09/event-definitions/' . rawurlencode((string) $eventName) . '/property/' . rawurlencode((string) $propertyName), [], null);
+        $this->requests->deleteEventDefinitionProperty(eventName: $eventName, propertyName: $propertyName)->send();
     }
 }

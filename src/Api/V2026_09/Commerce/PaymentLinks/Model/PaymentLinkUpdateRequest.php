@@ -64,7 +64,7 @@ final class PaymentLinkUpdateRequest implements Model
                 dealConfigurations: Hydrator::model($data['dealConfigurations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\DealConfigurations::class),
                 expirationSettings: Hydrator::model($data['expirationSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\ExpirationSettings::class),
                 acceptedPaymentMethods: $data['acceptedPaymentMethods'] ?? null,
-                additionalFormFields: Hydrator::list($data['additionalFormFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField::class)),
+                additionalFormFields: Hydrator::models($data['additionalFormFields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField::class),
                 automatedSalesTaxEnabled: $data['automatedSalesTaxEnabled'] ?? null,
                 businessUnitId: $data['businessUnitId'] ?? null,
                 collectFullBillingAddress: $data['collectFullBillingAddress'] ?? null,
@@ -78,7 +78,7 @@ final class PaymentLinkUpdateRequest implements Model
                 domainId: $data['domainId'] ?? null,
                 enableDefaultCheckoutFees: $data['enableDefaultCheckoutFees'] ?? null,
                 feeObjectIds: $data['feeObjectIds'] ?? null,
-                fees: Hydrator::list($data['fees'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeRequest::class)),
+                fees: Hydrator::models($data['fees'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeRequest::class),
                 includeEmailInSuccessRedirect: $data['includeEmailInSuccessRedirect'] ?? null,
                 isOneTimeUseEnabled: $data['isOneTimeUseEnabled'] ?? null,
                 lineItemObjectIds: $data['lineItemObjectIds'] ?? null,
@@ -88,7 +88,7 @@ final class PaymentLinkUpdateRequest implements Model
                 storePaymentMethodAtCheckout: $data['storePaymentMethodAtCheckout'] ?? null,
                 successUrl: $data['successUrl'] ?? null,
                 taxObjectIds: $data['taxObjectIds'] ?? null,
-                taxes: Hydrator::list($data['taxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxRequest::class)),
+                taxes: Hydrator::models($data['taxes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxRequest::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

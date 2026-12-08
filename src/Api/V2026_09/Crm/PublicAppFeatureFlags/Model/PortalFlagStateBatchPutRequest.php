@@ -26,7 +26,7 @@ final class PortalFlagStateBatchPutRequest implements Model
     {
         try {
             return new self(
-                portalStates: Hydrator::list($data['portalStates'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\BatchPortalEntry::class)),
+                portalStates: Hydrator::models($data['portalStates'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\BatchPortalEntry::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

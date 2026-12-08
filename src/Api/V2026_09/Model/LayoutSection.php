@@ -20,7 +20,7 @@ final class LayoutSection implements Model
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\LayoutSection>|null $cells
      * @param array<string, array<string, mixed>|null>|null $params
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\RowMetaData>|null $rowMetaData
-     * @param list<array<string, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection|null>>|null $rows
+     * @param list<array<string, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection>>|null $rows
      */
     public function __construct(
         public readonly ?array $cells = null,
@@ -43,15 +43,15 @@ final class LayoutSection implements Model
     {
         try {
             return new self(
-                cells: Hydrator::list($data['cells'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection::class)),
+                cells: Hydrator::models($data['cells'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection::class),
                 cssClass: $data['cssClass'] ?? null,
                 cssId: $data['cssId'] ?? null,
                 cssStyle: $data['cssStyle'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
                 params: $data['params'] ?? null,
-                rowMetaData: Hydrator::list($data['rowMetaData'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\RowMetaData::class)),
-                rows: Hydrator::list($data['rows'] ?? null, static fn (mixed $v) => Hydrator::map($v, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection::class))),
+                rowMetaData: Hydrator::models($data['rowMetaData'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\RowMetaData::class),
+                rows: Hydrator::list($data['rows'] ?? null, static fn (mixed $v) => Hydrator::modelMap($v, \Sevj\HubSpot\Api\V2026_09\Model\LayoutSection::class)),
                 styles: Hydrator::model($data['styles'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Styles::class),
                 type: $data['type'] ?? null,
                 w: $data['w'] ?? null,

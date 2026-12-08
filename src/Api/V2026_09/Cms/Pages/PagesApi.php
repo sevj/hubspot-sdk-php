@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Pages;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PagesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PagesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PagesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PagesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class PagesApi
      */
     public function listLandingPages(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging::fromArray($response->json());
+        return $this->requests->listLandingPages(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class PagesApi
      */
     public function createLandingPage(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createLandingPage(body: $body)->send();
     }
 
     /**
@@ -68,9 +74,7 @@ final class PagesApi
      */
     public function createLandingPagesAbTestVariation(\Sevj\HubSpot\Api\V2026_09\Model\AbTestCreateRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/ab-test/create-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createLandingPagesAbTestVariation(body: $body)->send();
     }
 
     /**
@@ -81,7 +85,7 @@ final class PagesApi
      */
     public function createLandingPagesAbTestEnd(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\AbTestEndRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/ab-test/end', [], $body);
+        $this->requests->createLandingPagesAbTestEnd(body: $body)->send();
     }
 
     /**
@@ -92,7 +96,7 @@ final class PagesApi
      */
     public function createLandingPagesAbTestRerun(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\AbTestRerunRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/ab-test/rerun', [], $body);
+        $this->requests->createLandingPagesAbTestRerun(body: $body)->send();
     }
 
     /**
@@ -103,9 +107,7 @@ final class PagesApi
      */
     public function batchArchiveLandingPages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json());
+        return $this->requests->batchArchiveLandingPages(body: $body)->send();
     }
 
     /**
@@ -117,12 +119,7 @@ final class PagesApi
      */
     public function batchCreateLandingPages(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchInputPage|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateLandingPages(body: $body)->send();
     }
 
     /**
@@ -134,12 +131,7 @@ final class PagesApi
      */
     public function batchReadLandingPages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadLandingPages(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -151,12 +143,7 @@ final class PagesApi
      */
     public function batchUpdateLandingPages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputJsonNode|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/batch/update', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateLandingPages(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -167,9 +154,7 @@ final class PagesApi
      */
     public function cloneLandingPages(\Sevj\HubSpot\Api\V2026_09\Model\ContentCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->cloneLandingPages(body: $body)->send();
     }
 
     /**
@@ -180,9 +165,7 @@ final class PagesApi
      */
     public function listLandingPagesFolders(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/folders', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging::fromArray($response->json());
+        return $this->requests->listLandingPagesFolders(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -208,9 +191,7 @@ final class PagesApi
      */
     public function createLandingPagesFolder(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder::fromArray($response->json());
+        return $this->requests->createLandingPagesFolder(body: $body)->send();
     }
 
     /**
@@ -221,9 +202,7 @@ final class PagesApi
      */
     public function batchArchiveLandingPagesFolders(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors::fromArray($response->json());
+        return $this->requests->batchArchiveLandingPagesFolders(body: $body)->send();
     }
 
     /**
@@ -235,12 +214,7 @@ final class PagesApi
      */
     public function batchCreateLandingPagesFolders(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchInputContentFolder|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateLandingPagesFolders(body: $body)->send();
     }
 
     /**
@@ -252,12 +226,7 @@ final class PagesApi
      */
     public function batchReadLandingPagesFolders(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadLandingPagesFolders(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -269,12 +238,7 @@ final class PagesApi
      */
     public function batchUpdateLandingPagesFolders(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputJsonNode|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders/batch/update', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolder::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponseContentFolderWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateLandingPagesFolders(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -284,9 +248,7 @@ final class PagesApi
      */
     public function getLandingPagesFolder(string $objectId, ?bool $archived = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId), ['archived' => $archived, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder::fromArray($response->json());
+        return $this->requests->getLandingPagesFolder(objectId: $objectId, archived: $archived, property: $property)->send();
     }
 
     /**
@@ -297,9 +259,7 @@ final class PagesApi
      */
     public function updateLandingPagesFolder(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder
     {
-        $response = $this->transport->request('PATCH', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder::fromArray($response->json());
+        return $this->requests->updateLandingPagesFolder(objectId: $objectId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -309,7 +269,7 @@ final class PagesApi
      */
     public function deleteLandingPagesFolder(string $objectId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId), ['archived' => $archived], null);
+        $this->requests->deleteLandingPagesFolder(objectId: $objectId, archived: $archived)->send();
     }
 
     /**
@@ -319,9 +279,7 @@ final class PagesApi
      */
     public function listLandingPagesFolderRevisions(string $objectId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion::fromArray($response->json());
+        return $this->requests->listLandingPagesFolderRevisions(objectId: $objectId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -345,9 +303,7 @@ final class PagesApi
      */
     public function getLandingPagesFolderRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolderVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolderVersion::fromArray($response->json());
+        return $this->requests->getLandingPagesFolderRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -357,9 +313,7 @@ final class PagesApi
      */
     public function restoreLandingPagesFolderRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/folders/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder::fromArray($response->json());
+        return $this->requests->restoreLandingPagesFolderRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -370,7 +324,7 @@ final class PagesApi
      */
     public function attachLandingPagesToLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\AttachToLangPrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/multi-language/attach-to-lang-group', [], $body);
+        $this->requests->attachLandingPagesToLangGroup(body: $body)->send();
     }
 
     /**
@@ -381,9 +335,7 @@ final class PagesApi
      */
     public function createLandingPagesLanguageVariation(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentLanguageCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/multi-language/create-language-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createLandingPagesLanguageVariation(body: $body)->send();
     }
 
     /**
@@ -394,7 +346,7 @@ final class PagesApi
      */
     public function detachLandingPagesFromLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\DetachFromLangGroupRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/multi-language/detach-from-lang-group', [], $body);
+        $this->requests->detachLandingPagesFromLangGroup(body: $body)->send();
     }
 
     /**
@@ -405,7 +357,7 @@ final class PagesApi
      */
     public function setLandingPagesNewLangPrimary(\Sevj\HubSpot\Api\V2026_09\Model\SetNewLanguagePrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('PUT', '/cms/pages/2026-09/landing-pages/multi-language/set-new-lang-primary', [], $body);
+        $this->requests->setLandingPagesNewLangPrimary(body: $body)->send();
     }
 
     /**
@@ -416,7 +368,7 @@ final class PagesApi
      */
     public function updateLandingPagesLanguages(\Sevj\HubSpot\Api\V2026_09\Model\UpdateLanguagesRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/multi-language/update-languages', [], $body);
+        $this->requests->updateLandingPagesLanguages(body: $body)->send();
     }
 
     /**
@@ -427,7 +379,7 @@ final class PagesApi
      */
     public function scheduleLandingPages(\Sevj\HubSpot\Api\V2026_09\Model\ContentScheduleRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/schedule', [], $body);
+        $this->requests->scheduleLandingPages(body: $body)->send();
     }
 
     /**
@@ -437,9 +389,7 @@ final class PagesApi
      */
     public function getLandingPage(string $objectId, ?bool $archived = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId), ['archived' => $archived, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->getLandingPage(objectId: $objectId, archived: $archived, property: $property)->send();
     }
 
     /**
@@ -450,9 +400,7 @@ final class PagesApi
      */
     public function updateLandingPage(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('PATCH', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->updateLandingPage(objectId: $objectId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -462,7 +410,7 @@ final class PagesApi
      */
     public function deleteLandingPage(string $objectId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId), ['archived' => $archived], null);
+        $this->requests->deleteLandingPage(objectId: $objectId, archived: $archived)->send();
     }
 
     /**
@@ -472,9 +420,7 @@ final class PagesApi
      */
     public function getLandingPageDraft(string $objectId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->getLandingPageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -485,9 +431,7 @@ final class PagesApi
      */
     public function updateLandingPageDraft(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('PATCH', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->updateLandingPageDraft(objectId: $objectId, body: $body)->send();
     }
 
     /**
@@ -497,7 +441,7 @@ final class PagesApi
      */
     public function pushLiveLandingPageDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/draft/push-live', [], null);
+        $this->requests->pushLiveLandingPageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -507,7 +451,7 @@ final class PagesApi
      */
     public function resetLandingPageDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/draft/reset', [], null);
+        $this->requests->resetLandingPageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -517,9 +461,7 @@ final class PagesApi
      */
     public function listLandingPageRevisions(string $objectId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion::fromArray($response->json());
+        return $this->requests->listLandingPageRevisions(objectId: $objectId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -543,9 +485,7 @@ final class PagesApi
      */
     public function getLandingPageRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\PageVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\PageVersion::fromArray($response->json());
+        return $this->requests->getLandingPageRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -555,9 +495,7 @@ final class PagesApi
      */
     public function restoreLandingPageRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->restoreLandingPageRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -567,9 +505,7 @@ final class PagesApi
      */
     public function restoreLandingPageRevisionToDraft(string $objectId, int $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/landing-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore-to-draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->restoreLandingPageRevisionToDraft(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -580,9 +516,7 @@ final class PagesApi
      */
     public function listSitePages(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/site-pages', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging::fromArray($response->json());
+        return $this->requests->listSitePages(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -608,9 +542,7 @@ final class PagesApi
      */
     public function createSitePage(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createSitePage(body: $body)->send();
     }
 
     /**
@@ -621,9 +553,7 @@ final class PagesApi
      */
     public function createSitePagesAbTestVariation(\Sevj\HubSpot\Api\V2026_09\Model\AbTestCreateRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/ab-test/create-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createSitePagesAbTestVariation(body: $body)->send();
     }
 
     /**
@@ -634,7 +564,7 @@ final class PagesApi
      */
     public function createSitePagesAbTestEnd(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\AbTestEndRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/ab-test/end', [], $body);
+        $this->requests->createSitePagesAbTestEnd(body: $body)->send();
     }
 
     /**
@@ -645,7 +575,7 @@ final class PagesApi
      */
     public function createSitePagesAbTestRerun(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\AbTestRerunRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/ab-test/rerun', [], $body);
+        $this->requests->createSitePagesAbTestRerun(body: $body)->send();
     }
 
     /**
@@ -656,9 +586,7 @@ final class PagesApi
      */
     public function batchArchiveSitePages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json());
+        return $this->requests->batchArchiveSitePages(body: $body)->send();
     }
 
     /**
@@ -670,12 +598,7 @@ final class PagesApi
      */
     public function batchCreateSitePages(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchInputPage|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateSitePages(body: $body)->send();
     }
 
     /**
@@ -687,12 +610,7 @@ final class PagesApi
      */
     public function batchReadSitePages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadSitePages(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -704,12 +622,7 @@ final class PagesApi
      */
     public function batchUpdateSitePages(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputJsonNode|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage|\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/batch/update', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePage::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\BatchResponsePageWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateSitePages(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -720,9 +633,7 @@ final class PagesApi
      */
     public function cloneSitePages(\Sevj\HubSpot\Api\V2026_09\Model\ContentCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->cloneSitePages(body: $body)->send();
     }
 
     /**
@@ -733,7 +644,7 @@ final class PagesApi
      */
     public function attachSitePagesToLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\AttachToLangPrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/multi-language/attach-to-lang-group', [], $body);
+        $this->requests->attachSitePagesToLangGroup(body: $body)->send();
     }
 
     /**
@@ -744,9 +655,7 @@ final class PagesApi
      */
     public function createSitePagesLanguageVariation(\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentLanguageCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/multi-language/create-language-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->createSitePagesLanguageVariation(body: $body)->send();
     }
 
     /**
@@ -757,7 +666,7 @@ final class PagesApi
      */
     public function detachSitePagesFromLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\DetachFromLangGroupRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/multi-language/detach-from-lang-group', [], $body);
+        $this->requests->detachSitePagesFromLangGroup(body: $body)->send();
     }
 
     /**
@@ -768,7 +677,7 @@ final class PagesApi
      */
     public function setSitePagesNewLangPrimary(\Sevj\HubSpot\Api\V2026_09\Model\SetNewLanguagePrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('PUT', '/cms/pages/2026-09/site-pages/multi-language/set-new-lang-primary', [], $body);
+        $this->requests->setSitePagesNewLangPrimary(body: $body)->send();
     }
 
     /**
@@ -779,7 +688,7 @@ final class PagesApi
      */
     public function updateSitePagesLanguages(\Sevj\HubSpot\Api\V2026_09\Model\UpdateLanguagesRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/multi-language/update-languages', [], $body);
+        $this->requests->updateSitePagesLanguages(body: $body)->send();
     }
 
     /**
@@ -790,7 +699,7 @@ final class PagesApi
      */
     public function scheduleSitePages(\Sevj\HubSpot\Api\V2026_09\Model\ContentScheduleRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/schedule', [], $body);
+        $this->requests->scheduleSitePages(body: $body)->send();
     }
 
     /**
@@ -800,9 +709,7 @@ final class PagesApi
      */
     public function getSitePage(string $objectId, ?bool $archived = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId), ['archived' => $archived, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->getSitePage(objectId: $objectId, archived: $archived, property: $property)->send();
     }
 
     /**
@@ -813,9 +720,7 @@ final class PagesApi
      */
     public function updateSitePage(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('PATCH', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->updateSitePage(objectId: $objectId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -825,7 +730,7 @@ final class PagesApi
      */
     public function deleteSitePage(string $objectId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId), ['archived' => $archived], null);
+        $this->requests->deleteSitePage(objectId: $objectId, archived: $archived)->send();
     }
 
     /**
@@ -835,9 +740,7 @@ final class PagesApi
      */
     public function getSitePageDraft(string $objectId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->getSitePageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -848,9 +751,7 @@ final class PagesApi
      */
     public function updateSitePageDraft(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('PATCH', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->updateSitePageDraft(objectId: $objectId, body: $body)->send();
     }
 
     /**
@@ -860,7 +761,7 @@ final class PagesApi
      */
     public function pushLiveSitePageDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/draft/push-live', [], null);
+        $this->requests->pushLiveSitePageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -870,7 +771,7 @@ final class PagesApi
      */
     public function resetSitePageDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/draft/reset', [], null);
+        $this->requests->resetSitePageDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -880,9 +781,7 @@ final class PagesApi
      */
     public function listSitePageRevisions(string $objectId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion::fromArray($response->json());
+        return $this->requests->listSitePageRevisions(objectId: $objectId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -906,9 +805,7 @@ final class PagesApi
      */
     public function getSitePageRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\PageVersion
     {
-        $response = $this->transport->request('GET', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\PageVersion::fromArray($response->json());
+        return $this->requests->getSitePageRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -918,9 +815,7 @@ final class PagesApi
      */
     public function restoreSitePageRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->restoreSitePageRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -930,8 +825,6 @@ final class PagesApi
      */
     public function restoreSitePageRevisionToDraft(string $objectId, int $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page
     {
-        $response = $this->transport->request('POST', '/cms/pages/2026-09/site-pages/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore-to-draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page::fromArray($response->json());
+        return $this->requests->restoreSitePageRevisionToDraft(objectId: $objectId, revisionId: $revisionId)->send();
     }
 }

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class PublicCampaignWithAssets implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAsset|null>|null $assets
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAsset>|null $assets
      * @param list<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit>|null $businessUnits
      * @param array<string, string|null>|null $properties
      */
@@ -36,8 +36,8 @@ final class PublicCampaignWithAssets implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                assets: Hydrator::map($data['assets'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAsset::class)),
-                businessUnits: Hydrator::list($data['businessUnits'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit::class)),
+                assets: Hydrator::modelMap($data['assets'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAsset::class),
+                businessUnits: Hydrator::models($data['businessUnits'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBusinessUnit::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 properties: $data['properties'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class CallingExtensionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly CallingExtensionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new CallingExtensionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): CallingExtensionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class CallingExtensionsApi
      */
     public function createInboundCall(\Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/inbound-call', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallResponse::fromArray($response->json());
+        return $this->requests->createInboundCall(body: $body)->send();
     }
 
     /**
@@ -40,7 +48,7 @@ final class CallingExtensionsApi
      */
     public function createRecordingsReady(\Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\MarkRecordingAsReadyRequest|array $body): void
     {
-        $this->transport->request('POST', '/crm/extensions/calling/2026-09/recordings/ready', [], $body);
+        $this->requests->createRecordingsReady(body: $body)->send();
     }
 
     /**
@@ -50,9 +58,7 @@ final class CallingExtensionsApi
      */
     public function getSettings(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse::fromArray($response->json());
+        return $this->requests->getSettings(appId: $appId)->send();
     }
 
     /**
@@ -63,9 +69,7 @@ final class CallingExtensionsApi
      */
     public function createSetting(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse::fromArray($response->json());
+        return $this->requests->createSetting(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -76,9 +80,7 @@ final class CallingExtensionsApi
      */
     public function updateSettings(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse
     {
-        $response = $this->transport->request('PATCH', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\SettingsResponse::fromArray($response->json());
+        return $this->requests->updateSettings(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -88,7 +90,7 @@ final class CallingExtensionsApi
      */
     public function deleteSettings(int $appId): void
     {
-        $this->transport->request('DELETE', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings', [], null);
+        $this->requests->deleteSettings(appId: $appId)->send();
     }
 
     /**
@@ -98,9 +100,7 @@ final class CallingExtensionsApi
      */
     public function getSettingsChannelConnection(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/channel-connection', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse::fromArray($response->json());
+        return $this->requests->getSettingsChannelConnection(appId: $appId)->send();
     }
 
     /**
@@ -111,9 +111,7 @@ final class CallingExtensionsApi
      */
     public function createSettingsChannelConnection(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/channel-connection', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse::fromArray($response->json());
+        return $this->requests->createSettingsChannelConnection(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -124,9 +122,7 @@ final class CallingExtensionsApi
      */
     public function updateSettingsChannelConnection(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse
     {
-        $response = $this->transport->request('PATCH', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/channel-connection', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\ChannelConnectionSettingsResponse::fromArray($response->json());
+        return $this->requests->updateSettingsChannelConnection(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -136,7 +132,7 @@ final class CallingExtensionsApi
      */
     public function deleteSettingsChannelConnection(int $appId): void
     {
-        $this->transport->request('DELETE', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/channel-connection', [], null);
+        $this->requests->deleteSettingsChannelConnection(appId: $appId)->send();
     }
 
     /**
@@ -146,9 +142,7 @@ final class CallingExtensionsApi
      */
     public function getSettingsRecording(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/recording', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse::fromArray($response->json());
+        return $this->requests->getSettingsRecording(appId: $appId)->send();
     }
 
     /**
@@ -159,9 +153,7 @@ final class CallingExtensionsApi
      */
     public function createSettingsRecording(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/recording', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse::fromArray($response->json());
+        return $this->requests->createSettingsRecording(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -172,8 +164,6 @@ final class CallingExtensionsApi
      */
     public function updateSettingsRecording(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse
     {
-        $response = $this->transport->request('PATCH', '/crm/extensions/calling/2026-09/' . rawurlencode((string) $appId) . '/settings/recording', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\Model\RecordingSettingsResponse::fromArray($response->json());
+        return $this->requests->updateSettingsRecording(appId: $appId, body: $body)->send();
     }
 }

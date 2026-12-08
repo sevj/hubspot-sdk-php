@@ -36,7 +36,7 @@ final class HubDbTableV3Request implements Model
             return new self(
                 allowChildTables: $data['allowChildTables'] ?? null,
                 allowPublicApiAccess: $data['allowPublicApiAccess'] ?? null,
-                columns: Hydrator::list($data['columns'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ColumnRequest::class)),
+                columns: Hydrator::models($data['columns'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ColumnRequest::class),
                 dynamicMetaTags: $data['dynamicMetaTags'] ?? null,
                 enableChildTablePages: $data['enableChildTablePages'] ?? null,
                 label: $data['label'] ?? null,

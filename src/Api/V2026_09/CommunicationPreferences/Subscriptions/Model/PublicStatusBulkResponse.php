@@ -29,7 +29,7 @@ final class PublicStatusBulkResponse implements Model
     {
         try {
             return new self(
-                statuses: Hydrator::list($data['statuses'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus::class)),
+                statuses: Hydrator::models($data['statuses'] ?? null, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicStatus::class),
                 subscriberIdString: $data['subscriberIdString'] ?? null,
             );
         } catch (\TypeError $e) {

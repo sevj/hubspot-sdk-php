@@ -39,11 +39,11 @@ final class PublicSequenceResponseV2 implements Model
             return new self(
                 id: $data['id'] ?? null,
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                dependencies: Hydrator::list($data['dependencies'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyResponse::class)),
+                dependencies: Hydrator::models($data['dependencies'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyResponse::class),
                 folderId: $data['folderId'] ?? null,
                 name: $data['name'] ?? null,
                 settings: Hydrator::model($data['settings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceSettingsResponse::class),
-                steps: Hydrator::list($data['steps'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepResponseV2::class)),
+                steps: Hydrator::models($data['steps'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepResponseV2::class),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 userId: $data['userId'] ?? null,
             );

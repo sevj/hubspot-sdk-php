@@ -29,7 +29,7 @@ final class JsonDataRequest implements Model
     {
         try {
             return new self(
-                columns: Hydrator::list($data['columns'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\FileColumn::class)),
+                columns: Hydrator::models($data['columns'] ?? null, \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\FileColumn::class),
                 data: $data['data'] ?? null,
                 recordId: $data['recordId'] ?? null,
             );

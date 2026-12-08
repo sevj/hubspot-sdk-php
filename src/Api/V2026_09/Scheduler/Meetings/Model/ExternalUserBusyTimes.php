@@ -30,7 +30,7 @@ final class ExternalUserBusyTimes implements Model
     {
         try {
             return new self(
-                busyTimes: Hydrator::list($data['busyTimes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalTimeRange::class)),
+                busyTimes: Hydrator::models($data['busyTimes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalTimeRange::class),
                 isOffline: $data['isOffline'] ?? null,
                 meetingsUser: Hydrator::model($data['meetingsUser'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingsUser::class),
             );

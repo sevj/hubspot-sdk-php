@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PublicAppCrmCardsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PublicAppCrmCardsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PublicAppCrmCardsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PublicAppCrmCardsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PublicAppCrmCardsApi
      */
     public function getSampleResponse(): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorCardPayloadResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/cards-dev/2026-09/sample-response', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorCardPayloadResponse::fromArray($response->json());
+        return $this->requests->getSampleResponse()->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class PublicAppCrmCardsApi
      */
     public function list(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardListResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardListResponse::fromArray($response->json());
+        return $this->requests->list(appId: $appId)->send();
     }
 
     /**
@@ -51,9 +57,7 @@ final class PublicAppCrmCardsApi
      */
     public function create(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse::fromArray($response->json());
+        return $this->requests->create(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -64,9 +68,7 @@ final class PublicAppCrmCardsApi
      */
     public function createViewsMigrate(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardMigrateViewsRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardMigrateViewsResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId) . '/views/migrate', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardMigrateViewsResponse::fromArray($response->json());
+        return $this->requests->createViewsMigrate(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -76,9 +78,7 @@ final class PublicAppCrmCardsApi
      */
     public function get(int $appId, string $cardId): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $cardId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse::fromArray($response->json());
+        return $this->requests->get(appId: $appId, cardId: $cardId)->send();
     }
 
     /**
@@ -89,9 +89,7 @@ final class PublicAppCrmCardsApi
      */
     public function update(int $appId, string $cardId, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse
     {
-        $response = $this->transport->request('PATCH', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $cardId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse::fromArray($response->json());
+        return $this->requests->update(appId: $appId, cardId: $cardId, body: $body)->send();
     }
 
     /**
@@ -101,6 +99,6 @@ final class PublicAppCrmCardsApi
      */
     public function delete(int $appId, string $cardId): void
     {
-        $this->transport->request('DELETE', '/crm/extensions/cards-dev/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $cardId), [], null);
+        $this->requests->delete(appId: $appId, cardId: $cardId)->send();
     }
 }

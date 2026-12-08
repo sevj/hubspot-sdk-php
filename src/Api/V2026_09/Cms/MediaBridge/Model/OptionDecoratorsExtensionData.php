@@ -18,7 +18,7 @@ final class OptionDecoratorsExtensionData implements Model
 {
     /**
      * @param 'LABEL_ONLY'|'LABEL_WITH_BADGE'|'LABEL_WITH_COLOR'|null $optionDecoratorStyle
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations|null>|null $optionDecorators
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations>|null $optionDecorators
      */
     public function __construct(
         public readonly ?string $optionDecoratorStyle = null,
@@ -31,7 +31,7 @@ final class OptionDecoratorsExtensionData implements Model
         try {
             return new self(
                 optionDecoratorStyle: $data['optionDecoratorStyle'] ?? null,
-                optionDecorators: Hydrator::map($data['optionDecorators'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations::class)),
+                optionDecorators: Hydrator::modelMap($data['optionDecorators'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OptionDecorations::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

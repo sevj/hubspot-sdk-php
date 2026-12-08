@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class MeetingsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly MeetingsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new MeetingsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): MeetingsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class MeetingsApi
      */
     public function createCalendar(\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalendarMeetingEventCreateRequest|array $body, string $organizerUserId): \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalenderMeetingEventResponse
     {
-        $response = $this->transport->request('POST', '/scheduler/2026-09/meetings/calendar', ['organizerUserId' => $organizerUserId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalenderMeetingEventResponse::fromArray($response->json());
+        return $this->requests->createCalendar(body: $body, organizerUserId: $organizerUserId)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class MeetingsApi
      */
     public function listMeetingLinks(?string $after = null, ?int $limit = null, ?string $name = null, ?string $organizerUserId = null, ?string $type = null): \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata
     {
-        $response = $this->transport->request('GET', '/scheduler/2026-09/meetings/meeting-links', ['after' => $after, 'limit' => $limit, 'name' => $name, 'organizerUserId' => $organizerUserId, 'type' => $type], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata::fromArray($response->json());
+        return $this->requests->listMeetingLinks(after: $after, limit: $limit, name: $name, organizerUserId: $organizerUserId, type: $type)->send();
     }
 
     /**
@@ -68,9 +74,7 @@ final class MeetingsApi
      */
     public function createMeetingLinksBook(\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingBooking|array $body): \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingBookingResponse
     {
-        $response = $this->transport->request('POST', '/scheduler/2026-09/meetings/meeting-links/book', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingBookingResponse::fromArray($response->json());
+        return $this->requests->createMeetingLinksBook(body: $body)->send();
     }
 
     /**
@@ -80,9 +84,7 @@ final class MeetingsApi
      */
     public function getMeetingLinksBookAvailabilityPage(string $slug, string $timezone, ?int $monthOffset = null): \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityAndBusyTimes
     {
-        $response = $this->transport->request('GET', '/scheduler/2026-09/meetings/meeting-links/book/availability-page/' . rawurlencode((string) $slug), ['timezone' => $timezone, 'monthOffset' => $monthOffset], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityAndBusyTimes::fromArray($response->json());
+        return $this->requests->getMeetingLinksBookAvailabilityPage(slug: $slug, timezone: $timezone, monthOffset: $monthOffset)->send();
     }
 
     /**
@@ -92,8 +94,6 @@ final class MeetingsApi
      */
     public function getMeetingLinksBook(string $slug, string $timezone): \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalBookingInfo
     {
-        $response = $this->transport->request('GET', '/scheduler/2026-09/meetings/meeting-links/book/' . rawurlencode((string) $slug), ['timezone' => $timezone], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalBookingInfo::fromArray($response->json());
+        return $this->requests->getMeetingLinksBook(slug: $slug, timezone: $timezone)->send();
     }
 }

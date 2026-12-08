@@ -39,7 +39,7 @@ final class ExternalLinkFormField implements Model
                 isRequired: $data['isRequired'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalOption::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalOption::class),
                 type: $data['type'] ?? null,
             );
         } catch (\TypeError $e) {

@@ -32,7 +32,7 @@ final class ImportResult implements Model
         try {
             return new self(
                 duplicateRows: $data['duplicateRows'] ?? null,
-                errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Error::class)),
+                errors: Hydrator::models($data['errors'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Error::class),
                 rowLimitExceeded: $data['rowLimitExceeded'] ?? null,
                 rowsImported: $data['rowsImported'] ?? null,
             );

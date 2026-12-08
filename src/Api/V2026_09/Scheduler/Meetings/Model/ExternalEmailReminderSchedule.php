@@ -27,7 +27,7 @@ final class ExternalEmailReminderSchedule implements Model
     {
         try {
             return new self(
-                reminders: Hydrator::list($data['reminders'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalReminder::class)),
+                reminders: Hydrator::models($data['reminders'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalReminder::class),
                 shouldIncludeInviteDescription: $data['shouldIncludeInviteDescription'] ?? null,
             );
         } catch (\TypeError $e) {

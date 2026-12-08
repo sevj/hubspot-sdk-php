@@ -41,7 +41,7 @@ final class Pipeline implements Model
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 displayOrder: $data['displayOrder'] ?? null,
                 label: $data['label'] ?? null,
-                stages: Hydrator::list($data['stages'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::class)),
+                stages: Hydrator::models($data['stages'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::class),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {

@@ -37,7 +37,7 @@ final class MarketingEventCreateRequestParams implements Model
     {
         try {
             return new self(
-                customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class)),
+                customProperties: Hydrator::models($data['customProperties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class),
                 eventName: $data['eventName'] ?? null,
                 eventOrganizer: $data['eventOrganizer'] ?? null,
                 externalAccountId: $data['externalAccountId'] ?? null,

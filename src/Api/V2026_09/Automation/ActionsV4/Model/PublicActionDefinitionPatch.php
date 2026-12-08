@@ -18,7 +18,7 @@ final class PublicActionDefinitionPatch implements Model
      * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicExecutionTranslationRule>|null $executionRules
      * @param list<mixed>|null $inputFieldDependencies
      * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition>|null $inputFields
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels|null>|null $labels
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels>|null $labels
      * @param list<string>|null $objectTypes
      * @param list<\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\OutputFieldDefinition>|null $outputFields
      */
@@ -40,13 +40,13 @@ final class PublicActionDefinitionPatch implements Model
         try {
             return new self(
                 actionUrl: $data['actionUrl'] ?? null,
-                executionRules: Hydrator::list($data['executionRules'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicExecutionTranslationRule::class)),
+                executionRules: Hydrator::models($data['executionRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicExecutionTranslationRule::class),
                 inputFieldDependencies: $data['inputFieldDependencies'] ?? null,
-                inputFields: Hydrator::list($data['inputFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition::class)),
-                labels: Hydrator::map($data['labels'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels::class)),
+                inputFields: Hydrator::models($data['inputFields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicInputFieldDefinition::class),
+                labels: Hydrator::modelMap($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionLabels::class),
                 objectRequestOptions: Hydrator::model($data['objectRequestOptions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicObjectRequestOptions::class),
                 objectTypes: $data['objectTypes'] ?? null,
-                outputFields: Hydrator::list($data['outputFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\OutputFieldDefinition::class)),
+                outputFields: Hydrator::models($data['outputFields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\OutputFieldDefinition::class),
                 published: $data['published'] ?? null,
             );
         } catch (\TypeError $e) {

@@ -31,7 +31,7 @@ final class BatchReadInputSimplePublicObjectId implements Model
     {
         try {
             return new self(
-                inputs: Hydrator::list($data['inputs'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectId::class)),
+                inputs: Hydrator::models($data['inputs'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectId::class),
                 properties: $data['properties'] ?? null,
                 propertiesWithHistory: $data['propertiesWithHistory'] ?? null,
                 idProperty: $data['idProperty'] ?? null,

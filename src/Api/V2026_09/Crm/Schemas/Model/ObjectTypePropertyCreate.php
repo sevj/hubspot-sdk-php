@@ -60,7 +60,7 @@ final class ObjectTypePropertyCreate implements Model
                 hidden: $data['hidden'] ?? null,
                 numberDisplayHint: $data['numberDisplayHint'] ?? null,
                 optionSortStrategy: $data['optionSortStrategy'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class),
                 referencedObjectType: $data['referencedObjectType'] ?? null,
                 searchableInGlobalSearch: $data['searchableInGlobalSearch'] ?? null,
                 showCurrencySymbol: $data['showCurrencySymbol'] ?? null,

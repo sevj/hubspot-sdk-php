@@ -32,7 +32,7 @@ final class ListSearchResponse implements Model
         try {
             return new self(
                 hasMore: $data['hasMore'] ?? null,
-                lists: Hydrator::list($data['lists'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectListSearchResult::class)),
+                lists: Hydrator::models($data['lists'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicObjectListSearchResult::class),
                 offset: $data['offset'] ?? null,
                 total: $data['total'] ?? null,
             );

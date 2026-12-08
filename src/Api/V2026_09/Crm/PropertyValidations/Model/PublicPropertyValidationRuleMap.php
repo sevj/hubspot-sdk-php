@@ -30,7 +30,7 @@ final class PublicPropertyValidationRuleMap implements Model
         try {
             return new self(
                 propertyName: $data['propertyName'] ?? null,
-                propertyValidationRules: Hydrator::list($data['propertyValidationRules'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule::class)),
+                propertyValidationRules: Hydrator::models($data['propertyValidationRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

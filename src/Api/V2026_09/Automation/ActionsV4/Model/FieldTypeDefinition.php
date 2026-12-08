@@ -50,7 +50,7 @@ final class FieldTypeDefinition implements Model
                 helpText: $data['helpText'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\Option::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\Option::class),
                 optionsUrl: $data['optionsUrl'] ?? null,
                 referencedObjectType: $data['referencedObjectType'] ?? null,
                 schema: $data['schema'] ?? null,

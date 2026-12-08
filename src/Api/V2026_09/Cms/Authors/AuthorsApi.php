@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Authors;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class AuthorsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly AuthorsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new AuthorsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): AuthorsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class AuthorsApi
      */
     public function listAuthors(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\CollectionResponseWithTotalBlogAuthorForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\CollectionResponseWithTotalBlogAuthorForwardPaging::fromArray($response->json());
+        return $this->requests->listAuthors(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class AuthorsApi
      */
     public function createAuthor(\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor::fromArray($response->json());
+        return $this->requests->createAuthor(body: $body)->send();
     }
 
     /**
@@ -68,9 +74,7 @@ final class AuthorsApi
      */
     public function batchArchiveAuthors(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors::fromArray($response->json());
+        return $this->requests->batchArchiveAuthors(body: $body)->send();
     }
 
     /**
@@ -82,12 +86,7 @@ final class AuthorsApi
      */
     public function batchCreateAuthors(\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchInputBlogAuthor|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor|\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateAuthors(body: $body)->send();
     }
 
     /**
@@ -99,12 +98,7 @@ final class AuthorsApi
      */
     public function batchReadAuthors(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor|\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadAuthors(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -116,12 +110,7 @@ final class AuthorsApi
      */
     public function batchUpdateAuthors(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputJsonNode|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor|\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors/batch/update', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthor::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BatchResponseBlogAuthorWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateAuthors(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -132,7 +121,7 @@ final class AuthorsApi
      */
     public function attachAuthorsToLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\AttachToLangPrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/authors/multi-language/attach-to-lang-group', [], $body);
+        $this->requests->attachAuthorsToLangGroup(body: $body)->send();
     }
 
     /**
@@ -143,9 +132,7 @@ final class AuthorsApi
      */
     public function createAuthorsLanguageVariation(\Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthorCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/authors/multi-language/create-language-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor::fromArray($response->json());
+        return $this->requests->createAuthorsLanguageVariation(body: $body)->send();
     }
 
     /**
@@ -156,7 +143,7 @@ final class AuthorsApi
      */
     public function detachAuthorsFromLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\DetachFromLangGroupRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/authors/multi-language/detach-from-lang-group', [], $body);
+        $this->requests->detachAuthorsFromLangGroup(body: $body)->send();
     }
 
     /**
@@ -167,7 +154,7 @@ final class AuthorsApi
      */
     public function setAuthorsNewLangPrimary(\Sevj\HubSpot\Api\V2026_09\Model\SetNewLanguagePrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('PUT', '/cms/blogs/2026-09/authors/multi-language/set-new-lang-primary', [], $body);
+        $this->requests->setAuthorsNewLangPrimary(body: $body)->send();
     }
 
     /**
@@ -178,7 +165,7 @@ final class AuthorsApi
      */
     public function updateAuthorsLanguages(\Sevj\HubSpot\Api\V2026_09\Model\UpdateLanguagesRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/authors/multi-language/update-languages', [], $body);
+        $this->requests->updateAuthorsLanguages(body: $body)->send();
     }
 
     /**
@@ -188,9 +175,7 @@ final class AuthorsApi
      */
     public function getAuthor(string $objectId, ?bool $archived = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors/' . rawurlencode((string) $objectId), ['archived' => $archived, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor::fromArray($response->json());
+        return $this->requests->getAuthor(objectId: $objectId, archived: $archived, property: $property)->send();
     }
 
     /**
@@ -201,9 +186,7 @@ final class AuthorsApi
      */
     public function updateAuthor(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor
     {
-        $response = $this->transport->request('PATCH', '/cms/blogs/2026-09/authors/' . rawurlencode((string) $objectId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Authors\Model\BlogAuthor::fromArray($response->json());
+        return $this->requests->updateAuthor(objectId: $objectId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -213,6 +196,6 @@ final class AuthorsApi
      */
     public function deleteAuthor(string $objectId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/cms/blogs/2026-09/authors/' . rawurlencode((string) $objectId), ['archived' => $archived], null);
+        $this->requests->deleteAuthor(objectId: $objectId, archived: $archived)->send();
     }
 }

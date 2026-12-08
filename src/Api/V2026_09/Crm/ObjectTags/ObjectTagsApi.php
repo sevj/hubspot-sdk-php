@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ObjectTagsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ObjectTagsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ObjectTagsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ObjectTagsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ObjectTagsApi
      */
     public function list(string $objectTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\CollectionResponsePublicCrmObjectTagNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\CollectionResponsePublicCrmObjectTagNoPaging::fromArray($response->json());
+        return $this->requests->list(objectTypeId: $objectTypeId)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class ObjectTagsApi
      */
     public function create(string $objectTypeId, \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\CreatePublicCrmObjectTagRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag
     {
-        $response = $this->transport->request('POST', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag::fromArray($response->json());
+        return $this->requests->create(objectTypeId: $objectTypeId, body: $body)->send();
     }
 
     /**
@@ -51,9 +57,7 @@ final class ObjectTagsApi
      */
     public function get(string $objectTypeId, int $tagId): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag
     {
-        $response = $this->transport->request('GET', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $tagId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag::fromArray($response->json());
+        return $this->requests->get(objectTypeId: $objectTypeId, tagId: $tagId)->send();
     }
 
     /**
@@ -64,9 +68,7 @@ final class ObjectTagsApi
      */
     public function replace(string $objectTypeId, int $tagId, \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\ReplacePublicCrmObjectTagRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag
     {
-        $response = $this->transport->request('PUT', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $tagId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag::fromArray($response->json());
+        return $this->requests->replace(objectTypeId: $objectTypeId, tagId: $tagId, body: $body)->send();
     }
 
     /**
@@ -77,9 +79,7 @@ final class ObjectTagsApi
      */
     public function update(string $objectTypeId, int $tagId, \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PatchPublicCrmObjectTagRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag
     {
-        $response = $this->transport->request('PATCH', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $tagId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\Model\PublicCrmObjectTag::fromArray($response->json());
+        return $this->requests->update(objectTypeId: $objectTypeId, tagId: $tagId, body: $body)->send();
     }
 
     /**
@@ -89,6 +89,6 @@ final class ObjectTagsApi
      */
     public function delete(string $objectTypeId, int $tagId): void
     {
-        $this->transport->request('DELETE', '/crm/object-tags/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $tagId), [], null);
+        $this->requests->delete(objectTypeId: $objectTypeId, tagId: $tagId)->send();
     }
 }

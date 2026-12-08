@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Lists;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ListsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ListsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ListsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ListsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class ListsApi
      */
     public function getMany(?bool $includeFilters = null, ?array $listIds = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListsByIdResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09', ['includeFilters' => $includeFilters, 'listIds' => $listIds], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListsByIdResponse::fromArray($response->json());
+        return $this->requests->getMany(includeFilters: $includeFilters, listIds: $listIds)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class ListsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListCreateResponse
     {
-        $response = $this->transport->request('POST', '/crm/lists/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListCreateResponse::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -52,9 +58,7 @@ final class ListsApi
      */
     public function getFolders(?string $folderId = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/folders', ['folderId' => $folderId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse::fromArray($response->json());
+        return $this->requests->getFolders(folderId: $folderId)->send();
     }
 
     /**
@@ -65,9 +69,7 @@ final class ListsApi
      */
     public function createFolder(\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderCreateResponse
     {
-        $response = $this->transport->request('POST', '/crm/lists/2026-09/folders', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderCreateResponse::fromArray($response->json());
+        return $this->requests->createFolder(body: $body)->send();
     }
 
     /**
@@ -78,7 +80,7 @@ final class ListsApi
      */
     public function moveFoldersList(\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListMoveRequest|array $body): void
     {
-        $this->transport->request('PUT', '/crm/lists/2026-09/folders/move-list', [], $body);
+        $this->requests->moveFoldersList(body: $body)->send();
     }
 
     /**
@@ -88,7 +90,7 @@ final class ListsApi
      */
     public function deleteFolder(string $folderId): void
     {
-        $this->transport->request('DELETE', '/crm/lists/2026-09/folders/' . rawurlencode((string) $folderId), [], null);
+        $this->requests->deleteFolder(folderId: $folderId)->send();
     }
 
     /**
@@ -98,9 +100,7 @@ final class ListsApi
      */
     public function updateFolderMove(string $folderId, string $newParentFolderId): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/folders/' . rawurlencode((string) $folderId) . '/move/' . rawurlencode((string) $newParentFolderId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse::fromArray($response->json());
+        return $this->requests->updateFolderMove(folderId: $folderId, newParentFolderId: $newParentFolderId)->send();
     }
 
     /**
@@ -110,9 +110,7 @@ final class ListsApi
      */
     public function updateFolderRename(string $folderId, ?string $newFolderName = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/folders/' . rawurlencode((string) $folderId) . '/rename', ['newFolderName' => $newFolderName], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFolderFetchResponse::fromArray($response->json());
+        return $this->requests->updateFolderRename(folderId: $folderId, newFolderName: $newFolderName)->send();
     }
 
     /**
@@ -122,9 +120,7 @@ final class ListsApi
      */
     public function getIdmapping(?string $legacyListId = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/idmapping', ['legacyListId' => $legacyListId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping::fromArray($response->json());
+        return $this->requests->getIdmapping(legacyListId: $legacyListId)->send();
     }
 
     /**
@@ -135,9 +131,7 @@ final class ListsApi
      */
     public function createIdmapping(array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicBatchMigrationMapping
     {
-        $response = $this->transport->request('POST', '/crm/lists/2026-09/idmapping', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicBatchMigrationMapping::fromArray($response->json());
+        return $this->requests->createIdmapping(body: $body)->send();
     }
 
     /**
@@ -147,9 +141,7 @@ final class ListsApi
      */
     public function getObjectTypeIdName(string $objectTypeId, string $listName, ?bool $includeFilters = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFetchResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/object-type-id/' . rawurlencode((string) $objectTypeId) . '/name/' . rawurlencode((string) $listName), ['includeFilters' => $includeFilters], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFetchResponse::fromArray($response->json());
+        return $this->requests->getObjectTypeIdName(objectTypeId: $objectTypeId, listName: $listName, includeFilters: $includeFilters)->send();
     }
 
     /**
@@ -161,12 +153,7 @@ final class ListsApi
      */
     public function batchReadRecordsMemberships(\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\BatchInputRecordIdInput|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\BatchResponseRecordIdWithMemberships|\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\BatchResponseRecordIdWithMembershipsWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/lists/2026-09/records/memberships/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\BatchResponseRecordIdWithMemberships::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\BatchResponseRecordIdWithMembershipsWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadRecordsMemberships(body: $body)->send();
     }
 
     /**
@@ -176,9 +163,7 @@ final class ListsApi
      */
     public function listRecordMemberships(string $objectTypeId, string $recordId): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseRecordListMembership
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/records/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $recordId) . '/memberships', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseRecordListMembership::fromArray($response->json());
+        return $this->requests->listRecordMemberships(objectTypeId: $objectTypeId, recordId: $recordId)->send();
     }
 
     /**
@@ -189,9 +174,7 @@ final class ListsApi
      */
     public function search(\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSearchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSearchResponse
     {
-        $response = $this->transport->request('POST', '/crm/lists/2026-09/search', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSearchResponse::fromArray($response->json());
+        return $this->requests->search(body: $body)->send();
     }
 
     /**
@@ -201,9 +184,7 @@ final class ListsApi
      */
     public function get(string $listId, ?bool $includeFilters = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFetchResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/' . rawurlencode((string) $listId), ['includeFilters' => $includeFilters], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFetchResponse::fromArray($response->json());
+        return $this->requests->get(listId: $listId, includeFilters: $includeFilters)->send();
     }
 
     /**
@@ -213,7 +194,7 @@ final class ListsApi
      */
     public function delete(string $listId): void
     {
-        $this->transport->request('DELETE', '/crm/lists/2026-09/' . rawurlencode((string) $listId), [], null);
+        $this->requests->delete(listId: $listId)->send();
     }
 
     /**
@@ -223,9 +204,7 @@ final class ListsApi
      */
     public function listMemberships(string $listId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId::fromArray($response->json());
+        return $this->requests->listMemberships(listId: $listId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -249,7 +228,7 @@ final class ListsApi
      */
     public function deleteMemberships(string $listId): void
     {
-        $this->transport->request('DELETE', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships', [], null);
+        $this->requests->deleteMemberships(listId: $listId)->send();
     }
 
     /**
@@ -260,9 +239,7 @@ final class ListsApi
      */
     public function updateMembershipsAdd(string $listId, array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships/add', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse::fromArray($response->json());
+        return $this->requests->updateMembershipsAdd(listId: $listId, body: $body)->send();
     }
 
     /**
@@ -273,9 +250,7 @@ final class ListsApi
      */
     public function addMembershipsAndRemove(string $listId, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipChangeRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships/add-and-remove', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse::fromArray($response->json());
+        return $this->requests->addMembershipsAndRemove(listId: $listId, body: $body)->send();
     }
 
     /**
@@ -285,7 +260,7 @@ final class ListsApi
      */
     public function updateMembershipsAddFrom(string $listId, string $sourceListId): void
     {
-        $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships/add-from/' . rawurlencode((string) $sourceListId), [], null);
+        $this->requests->updateMembershipsAddFrom(listId: $listId, sourceListId: $sourceListId)->send();
     }
 
     /**
@@ -295,9 +270,7 @@ final class ListsApi
      */
     public function listMembershipsJoinOrder(string $listId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships/join-order', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId::fromArray($response->json());
+        return $this->requests->listMembershipsJoinOrder(listId: $listId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -322,9 +295,7 @@ final class ListsApi
      */
     public function updateMembershipsRemove(string $listId, array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/memberships/remove', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\MembershipsUpdateResponse::fromArray($response->json());
+        return $this->requests->updateMembershipsRemove(listId: $listId, body: $body)->send();
     }
 
     /**
@@ -334,7 +305,7 @@ final class ListsApi
      */
     public function restore(string $listId): void
     {
-        $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/restore', [], null);
+        $this->requests->restore(listId: $listId)->send();
     }
 
     /**
@@ -344,9 +315,7 @@ final class ListsApi
      */
     public function getScheduleConversion(string $listId): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListConversionResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/schedule-conversion', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListConversionResponse::fromArray($response->json());
+        return $this->requests->getScheduleConversion(listId: $listId)->send();
     }
 
     /**
@@ -356,9 +325,7 @@ final class ListsApi
      */
     public function updateScheduleConversion(string $listId, mixed $body): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListConversionResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/schedule-conversion', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListConversionResponse::fromArray($response->json());
+        return $this->requests->updateScheduleConversion(listId: $listId, body: $body)->send();
     }
 
     /**
@@ -368,7 +335,7 @@ final class ListsApi
      */
     public function deleteScheduleConversion(string $listId): void
     {
-        $this->transport->request('DELETE', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/schedule-conversion', [], null);
+        $this->requests->deleteScheduleConversion(listId: $listId)->send();
     }
 
     /**
@@ -378,9 +345,7 @@ final class ListsApi
      */
     public function getSizeAndEditsHistoryBetween(string $listId, ?\DateTimeImmutable $endDate = null, ?\DateTimeImmutable $startDate = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeAndEditHistoryResponse
     {
-        $response = $this->transport->request('GET', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/size-and-edits-history/between', ['endDate' => $endDate, 'startDate' => $startDate], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeAndEditHistoryResponse::fromArray($response->json());
+        return $this->requests->getSizeAndEditsHistoryBetween(listId: $listId, endDate: $endDate, startDate: $startDate)->send();
     }
 
     /**
@@ -391,9 +356,7 @@ final class ListsApi
      */
     public function updateListFilters(string $listId, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListFilterUpdateRequest|array $body, ?bool $enrollObjectsInWorkflows = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/update-list-filters', ['enrollObjectsInWorkflows' => $enrollObjectsInWorkflows], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListUpdateResponse::fromArray($response->json());
+        return $this->requests->updateListFilters(listId: $listId, body: $body, enrollObjectsInWorkflows: $enrollObjectsInWorkflows)->send();
     }
 
     /**
@@ -403,8 +366,6 @@ final class ListsApi
      */
     public function updateListName(string $listId, ?bool $includeFilters = null, ?string $listName = null): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/crm/lists/2026-09/' . rawurlencode((string) $listId) . '/update-list-name', ['includeFilters' => $includeFilters, 'listName' => $listName], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListUpdateResponse::fromArray($response->json());
+        return $this->requests->updateListName(listId: $listId, includeFilters: $includeFilters, listName: $listName)->send();
     }
 }

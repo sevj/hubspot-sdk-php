@@ -37,7 +37,7 @@ final class IntegratorObjectResult implements Model
                 actions: $data['actions'] ?? null,
                 linkUrl: $data['linkUrl'] ?? null,
                 title: $data['title'] ?? null,
-                tokens: Hydrator::list($data['tokens'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\ObjectToken::class)),
+                tokens: Hydrator::models($data['tokens'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\ObjectToken::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

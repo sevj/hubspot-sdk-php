@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class NotetakerConversationRecapApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly NotetakerConversationRecapRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new NotetakerConversationRecapRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): NotetakerConversationRecapRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,8 +36,6 @@ final class NotetakerConversationRecapApi
      */
     public function getConversationRecap(string $objectTypeId, string $objectId): \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapResponse
     {
-        $response = $this->transport->request('GET', '/notetaker/2026-09/conversation/recap/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $objectId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\ConversationRecapResponse::fromArray($response->json());
+        return $this->requests->getConversationRecap(objectTypeId: $objectTypeId, objectId: $objectId)->send();
     }
 }

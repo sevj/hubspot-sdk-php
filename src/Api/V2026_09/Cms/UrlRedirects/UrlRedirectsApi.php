@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class UrlRedirectsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly UrlRedirectsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new UrlRedirectsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): UrlRedirectsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class UrlRedirectsApi
      */
     public function list(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/url-redirects/2026-09', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class UrlRedirectsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMappingCreateRequestBody|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping
     {
-        $response = $this->transport->request('POST', '/cms/url-redirects/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -67,9 +73,7 @@ final class UrlRedirectsApi
      */
     public function getUrlMappings(): Response
     {
-        $response = $this->transport->request('GET', '/cms/url-redirects/2026-09/url-mappings', [], null);
-
-        return $response;
+        return $this->requests->getUrlMappings()->send();
     }
 
     /**
@@ -80,7 +84,7 @@ final class UrlRedirectsApi
      */
     public function createUrlMapping(\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array $body): void
     {
-        $this->transport->request('POST', '/cms/url-redirects/2026-09/url-mappings', [], $body);
+        $this->requests->createUrlMapping(body: $body)->send();
     }
 
     /**
@@ -90,9 +94,7 @@ final class UrlRedirectsApi
      */
     public function getUrlMapping(int $id): Response
     {
-        $response = $this->transport->request('GET', '/cms/url-redirects/2026-09/url-mappings/' . rawurlencode((string) $id), [], null);
-
-        return $response;
+        return $this->requests->getUrlMapping(id: $id)->send();
     }
 
     /**
@@ -102,7 +104,7 @@ final class UrlRedirectsApi
      */
     public function deleteUrlMapping(int $id): void
     {
-        $this->transport->request('DELETE', '/cms/url-redirects/2026-09/url-mappings/' . rawurlencode((string) $id), [], null);
+        $this->requests->deleteUrlMapping(id: $id)->send();
     }
 
     /**
@@ -112,9 +114,7 @@ final class UrlRedirectsApi
      */
     public function get(string $urlRedirectId): \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping
     {
-        $response = $this->transport->request('GET', '/cms/url-redirects/2026-09/' . rawurlencode((string) $urlRedirectId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping::fromArray($response->json());
+        return $this->requests->get(urlRedirectId: $urlRedirectId)->send();
     }
 
     /**
@@ -125,9 +125,7 @@ final class UrlRedirectsApi
      */
     public function update(string $urlRedirectId, \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping
     {
-        $response = $this->transport->request('PATCH', '/cms/url-redirects/2026-09/' . rawurlencode((string) $urlRedirectId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping::fromArray($response->json());
+        return $this->requests->update(urlRedirectId: $urlRedirectId, body: $body)->send();
     }
 
     /**
@@ -137,6 +135,6 @@ final class UrlRedirectsApi
      */
     public function delete(string $urlRedirectId): void
     {
-        $this->transport->request('DELETE', '/cms/url-redirects/2026-09/' . rawurlencode((string) $urlRedirectId), [], null);
+        $this->requests->delete(urlRedirectId: $urlRedirectId)->send();
     }
 }

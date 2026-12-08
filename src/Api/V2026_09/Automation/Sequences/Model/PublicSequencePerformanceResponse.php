@@ -37,10 +37,10 @@ final class PublicSequencePerformanceResponse implements Model
             return new self(
                 companyMetrics: Hydrator::model($data['companyMetrics'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceCompanyMetricsResponse::class),
                 sequenceId: $data['sequenceId'] ?? null,
-                statusByStep: Hydrator::list($data['statusByStep'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentStatusByStepResponse::class)),
-                steps: Hydrator::list($data['steps'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepPerformanceResponse::class)),
+                statusByStep: Hydrator::models($data['statusByStep'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentStatusByStepResponse::class),
+                steps: Hydrator::models($data['steps'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepPerformanceResponse::class),
                 summary: Hydrator::model($data['summary'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceSummaryResponse::class),
-                timeline: Hydrator::list($data['timeline'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceTimelinePointResponse::class)),
+                timeline: Hydrator::models($data['timeline'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceTimelinePointResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Owners;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class OwnersApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly OwnersRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new OwnersRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): OwnersRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class OwnersApi
      */
     public function list(?string $after = null, ?bool $archived = null, ?string $email = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging
     {
-        $response = $this->transport->request('GET', '/crm/owners/2026-09', ['after' => $after, 'archived' => $archived, 'email' => $email, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, archived: $archived, email: $email, limit: $limit)->send();
     }
 
     /**
@@ -53,8 +61,6 @@ final class OwnersApi
      */
     public function get(int $ownerId, ?bool $archived = null, ?string $idProperty = null): \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner
     {
-        $response = $this->transport->request('GET', '/crm/owners/2026-09/' . rawurlencode((string) $ownerId), ['archived' => $archived, 'idProperty' => $idProperty], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicOwner::fromArray($response->json());
+        return $this->requests->get(ownerId: $ownerId, archived: $archived, idProperty: $idProperty)->send();
     }
 }

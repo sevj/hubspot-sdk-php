@@ -31,7 +31,7 @@ final class CalculatedPropertyLimitResponse implements Model
     {
         try {
             return new self(
-                byObjectType: Hydrator::list($data['byObjectType'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\UsageForObjectType::class)),
+                byObjectType: Hydrator::models($data['byObjectType'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\UsageForObjectType::class),
                 overallLimit: $data['overallLimit'] ?? null,
                 overallPercentage: Hydrator::float($data['overallPercentage'] ?? null),
                 overallUsage: $data['overallUsage'] ?? null,

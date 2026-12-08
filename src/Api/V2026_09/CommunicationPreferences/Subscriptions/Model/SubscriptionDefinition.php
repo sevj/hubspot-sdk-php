@@ -49,7 +49,7 @@ final class SubscriptionDefinition implements Model
                 isInternal: $data['isInternal'] ?? null,
                 name: $data['name'] ?? null,
                 purpose: $data['purpose'] ?? null,
-                subscriptionTranslations: Hydrator::list($data['subscriptionTranslations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicSubscriptionTranslation::class)),
+                subscriptionTranslations: Hydrator::models($data['subscriptionTranslations'] ?? null, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicSubscriptionTranslation::class),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {

@@ -28,7 +28,7 @@ final class CollectionResponsePublicAuditInfoNoPaging implements Model
     {
         try {
             return new self(
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PublicAuditInfo::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PublicAuditInfo::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class SimplePublicObjectWithAssociations implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociatedId|null>|null $associations
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociatedId>|null $associations
      * @param array<string, string|null>|null $properties
      * @param array<string, list<\Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp>|null>|null $propertiesWithHistory
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning>|null $warnings
@@ -44,14 +44,14 @@ final class SimplePublicObjectWithAssociations implements Model
                 id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
                 archivedAt: Hydrator::dateTime($data['archivedAt'] ?? null),
-                associations: Hydrator::map($data['associations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociatedId::class)),
+                associations: Hydrator::modelMap($data['associations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociatedId::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 objectWriteTraceId: $data['objectWriteTraceId'] ?? null,
                 properties: $data['properties'] ?? null,
-                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::list($v, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class))),
+                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::models($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 url: $data['url'] ?? null,
-                warnings: Hydrator::list($data['warnings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning::class)),
+                warnings: Hydrator::models($data['warnings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

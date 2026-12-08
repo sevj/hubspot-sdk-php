@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class MulticurrencyApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly MulticurrencyRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new MulticurrencyRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): MulticurrencyRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class MulticurrencyApi
      */
     public function addCentralFxRatesCurrency(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CurrencyCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate
     {
-        $response = $this->transport->request('POST', '/settings/currencies/2026-09/central-fx-rates/add-currency', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::fromArray($response->json());
+        return $this->requests->addCentralFxRatesCurrency(body: $body)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class MulticurrencyApi
      */
     public function getCentralFxRatesInformation(): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CentralExchangeRatesInformation
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/central-fx-rates/information', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CentralExchangeRatesInformation::fromArray($response->json());
+        return $this->requests->getCentralFxRatesInformation()->send();
     }
 
     /**
@@ -51,9 +57,7 @@ final class MulticurrencyApi
      */
     public function listCentralFxRatesUnsupportedCurrencies(): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseCurrencyCodeInfoNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/central-fx-rates/unsupported-currencies', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseCurrencyCodeInfoNoPaging::fromArray($response->json());
+        return $this->requests->listCentralFxRatesUnsupportedCurrencies()->send();
     }
 
     /**
@@ -63,9 +67,7 @@ final class MulticurrencyApi
      */
     public function listCodes(): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseCurrencyCodeInfoNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/codes', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseCurrencyCodeInfoNoPaging::fromArray($response->json());
+        return $this->requests->listCodes()->send();
     }
 
     /**
@@ -75,9 +77,7 @@ final class MulticurrencyApi
      */
     public function getCompanyCurrency(): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CompanyCurrency
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/company-currency', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CompanyCurrency::fromArray($response->json());
+        return $this->requests->getCompanyCurrency()->send();
     }
 
     /**
@@ -88,9 +88,7 @@ final class MulticurrencyApi
      */
     public function updateCompanyCurrency(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CompanyCurrencyUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CompanyCurrency
     {
-        $response = $this->transport->request('PUT', '/settings/currencies/2026-09/company-currency', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CompanyCurrency::fromArray($response->json());
+        return $this->requests->updateCompanyCurrency(body: $body)->send();
     }
 
     /**
@@ -102,9 +100,7 @@ final class MulticurrencyApi
      */
     public function listExchangeRates(?string $after = null, ?string $fromCurrencyCode = null, ?int $limit = null, ?string $toCurrencyCode = null): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateForwardPaging
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/exchange-rates', ['after' => $after, 'fromCurrencyCode' => $fromCurrencyCode, 'limit' => $limit, 'toCurrencyCode' => $toCurrencyCode], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateForwardPaging::fromArray($response->json());
+        return $this->requests->listExchangeRates(after: $after, fromCurrencyCode: $fromCurrencyCode, limit: $limit, toCurrencyCode: $toCurrencyCode)->send();
     }
 
     /**
@@ -131,9 +127,7 @@ final class MulticurrencyApi
      */
     public function createExchangeRate(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRateCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate
     {
-        $response = $this->transport->request('POST', '/settings/currencies/2026-09/exchange-rates', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::fromArray($response->json());
+        return $this->requests->createExchangeRate(body: $body)->send();
     }
 
     /**
@@ -145,12 +139,7 @@ final class MulticurrencyApi
      */
     public function batchCreateExchangeRates(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchInputExchangeRateCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate|\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors
     {
-        $response = $this->transport->request('POST', '/settings/currencies/2026-09/exchange-rates/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateExchangeRates(body: $body)->send();
     }
 
     /**
@@ -162,12 +151,7 @@ final class MulticurrencyApi
      */
     public function batchReadExchangeRates(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicObjectId|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate|\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors
     {
-        $response = $this->transport->request('POST', '/settings/currencies/2026-09/exchange-rates/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadExchangeRates(body: $body)->send();
     }
 
     /**
@@ -179,12 +163,7 @@ final class MulticurrencyApi
      */
     public function batchUpdateExchangeRates(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchInputExchangeRateUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate|\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors
     {
-        $response = $this->transport->request('POST', '/settings/currencies/2026-09/exchange-rates/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRate::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\BatchResponseExchangeRateWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateExchangeRates(body: $body)->send();
     }
 
     /**
@@ -194,9 +173,7 @@ final class MulticurrencyApi
      */
     public function listExchangeRatesCurrent(): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/exchange-rates/current', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CollectionResponseExchangeRateNoPaging::fromArray($response->json());
+        return $this->requests->listExchangeRatesCurrent()->send();
     }
 
     /**
@@ -207,7 +184,7 @@ final class MulticurrencyApi
      */
     public function updateExchangeRatesVisibility(\Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\CurrencyPairUpdate|array $body): void
     {
-        $this->transport->request('POST', '/settings/currencies/2026-09/exchange-rates/update-visibility', [], $body);
+        $this->requests->updateExchangeRatesVisibility(body: $body)->send();
     }
 
     /**
@@ -217,9 +194,7 @@ final class MulticurrencyApi
      */
     public function getExchangeRate(string $exchangeRateId): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate
     {
-        $response = $this->transport->request('GET', '/settings/currencies/2026-09/exchange-rates/' . rawurlencode((string) $exchangeRateId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::fromArray($response->json());
+        return $this->requests->getExchangeRate(exchangeRateId: $exchangeRateId)->send();
     }
 
     /**
@@ -230,8 +205,6 @@ final class MulticurrencyApi
      */
     public function updateExchangeRate(string $exchangeRateId, \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRateMultiplier|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate
     {
-        $response = $this->transport->request('PATCH', '/settings/currencies/2026-09/exchange-rates/' . rawurlencode((string) $exchangeRateId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::fromArray($response->json());
+        return $this->requests->updateExchangeRate(exchangeRateId: $exchangeRateId, body: $body)->send();
     }
 }

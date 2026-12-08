@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PriceBooksApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PriceBooksRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PriceBooksRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PriceBooksRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PriceBooksApi
      */
     public function listPriceBooks(?string $after = null, ?bool $archived = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/commerce/price-books/2026-09/price-books', ['after' => $after, 'archived' => $archived, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging::fromArray($response->json());
+        return $this->requests->listPriceBooks(after: $after, archived: $archived, limit: $limit)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class PriceBooksApi
      */
     public function createPriceBook(\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse::fromArray($response->json());
+        return $this->requests->createPriceBook(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class PriceBooksApi
      */
     public function getPriceBook(int $priceBookId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse
     {
-        $response = $this->transport->request('GET', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse::fromArray($response->json());
+        return $this->requests->getPriceBook(priceBookId: $priceBookId, archived: $archived)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class PriceBooksApi
      */
     public function updatePriceBook(int $priceBookId, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse
     {
-        $response = $this->transport->request('PATCH', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse::fromArray($response->json());
+        return $this->requests->updatePriceBook(priceBookId: $priceBookId, body: $body)->send();
     }
 
     /**
@@ -90,7 +92,7 @@ final class PriceBooksApi
      */
     public function deletePriceBook(int $priceBookId): void
     {
-        $this->transport->request('DELETE', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId), [], null);
+        $this->requests->deletePriceBook(priceBookId: $priceBookId)->send();
     }
 
     /**
@@ -100,9 +102,7 @@ final class PriceBooksApi
      */
     public function activatePriceBook(int $priceBookId): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/activate', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse::fromArray($response->json());
+        return $this->requests->activatePriceBook(priceBookId: $priceBookId)->send();
     }
 
     /**
@@ -112,9 +112,7 @@ final class PriceBooksApi
      */
     public function deactivatePriceBook(int $priceBookId): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/deactivate', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookResponse::fromArray($response->json());
+        return $this->requests->deactivatePriceBook(priceBookId: $priceBookId)->send();
     }
 
     /**
@@ -125,9 +123,7 @@ final class PriceBooksApi
      */
     public function listPriceBookItems(int $priceBookId, ?string $after = null, ?int $limit = null, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items', ['after' => $after, 'limit' => $limit, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging::fromArray($response->json());
+        return $this->requests->listPriceBookItems(priceBookId: $priceBookId, after: $after, limit: $limit, properties: $properties)->send();
     }
 
     /**
@@ -153,9 +149,7 @@ final class PriceBooksApi
      */
     public function createPriceBookItem(int $priceBookId, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookAddProductRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse::fromArray($response->json());
+        return $this->requests->createPriceBookItem(priceBookId: $priceBookId, body: $body)->send();
     }
 
     /**
@@ -166,9 +160,7 @@ final class PriceBooksApi
      */
     public function batchArchivePriceBookItems(int $priceBookId, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectId|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponseSimplePublicObjectIdWithErrors
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponseSimplePublicObjectIdWithErrors::fromArray($response->json());
+        return $this->requests->batchArchivePriceBookItems(priceBookId: $priceBookId, body: $body)->send();
     }
 
     /**
@@ -180,12 +172,7 @@ final class PriceBooksApi
      */
     public function batchCreatePriceBookItems(int $priceBookId, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchInputPriceBookAddProductRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponse|\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreatePriceBookItems(priceBookId: $priceBookId, body: $body)->send();
     }
 
     /**
@@ -197,12 +184,7 @@ final class PriceBooksApi
      */
     public function batchUpdatePriceBookItems(int $priceBookId, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchInputPriceBookItemBatchUpdateInput|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponse|\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\BatchResponsePriceBookItemResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdatePriceBookItems(priceBookId: $priceBookId, body: $body)->send();
     }
 
     /**
@@ -213,9 +195,7 @@ final class PriceBooksApi
      */
     public function getPriceBookItem(int $priceBookId, int $priceBookItemId, ?bool $archived = null, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse
     {
-        $response = $this->transport->request('GET', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/' . rawurlencode((string) $priceBookItemId), ['archived' => $archived, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse::fromArray($response->json());
+        return $this->requests->getPriceBookItem(priceBookId: $priceBookId, priceBookItemId: $priceBookItemId, archived: $archived, properties: $properties)->send();
     }
 
     /**
@@ -226,9 +206,7 @@ final class PriceBooksApi
      */
     public function updatePriceBookItem(int $priceBookId, int $priceBookItemId, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemUpdateRequest|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse
     {
-        $response = $this->transport->request('PATCH', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/' . rawurlencode((string) $priceBookItemId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse::fromArray($response->json());
+        return $this->requests->updatePriceBookItem(priceBookId: $priceBookId, priceBookItemId: $priceBookItemId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -238,7 +216,7 @@ final class PriceBooksApi
      */
     public function deletePriceBookItem(int $priceBookId, int $priceBookItemId): void
     {
-        $this->transport->request('DELETE', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/items/' . rawurlencode((string) $priceBookItemId), [], null);
+        $this->requests->deletePriceBookItem(priceBookId: $priceBookId, priceBookItemId: $priceBookItemId)->send();
     }
 
     /**
@@ -248,8 +226,6 @@ final class PriceBooksApi
      */
     public function validatePriceBook(int $priceBookId): \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookValidateResponse
     {
-        $response = $this->transport->request('POST', '/commerce/price-books/2026-09/price-books/' . rawurlencode((string) $priceBookId) . '/validate', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookValidateResponse::fromArray($response->json());
+        return $this->requests->validatePriceBook(priceBookId: $priceBookId)->send();
     }
 }

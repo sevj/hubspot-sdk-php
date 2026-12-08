@@ -29,7 +29,7 @@ final class ExternalCalendarMeetingEventCreateRequest implements Model
     {
         try {
             return new self(
-                associations: Hydrator::list($data['associations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalAssociationCreateRequest::class)),
+                associations: Hydrator::models($data['associations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalAssociationCreateRequest::class),
                 emailReminderSchedule: Hydrator::model($data['emailReminderSchedule'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalEmailReminderSchedule::class),
                 properties: Hydrator::model($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCalendarMeetingEventCreateProperties::class),
                 timezone: $data['timezone'] ?? null,

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class SubscriptionResponse implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest|null>|null $actionOverrides
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest>|null $actionOverrides
      * @param list<'CREATE'|'UPDATE'|'DELETE'|'MERGE'|'RESTORE'|'ASSOCIATION_ADDED'|'ASSOCIATION_REMOVED'|'SNAPSHOT'|'APP_INSTALL'|'APP_UNINSTALL'|'ADDED_TO_LIST'|'REMOVED_FROM_LIST'|'GDPR_DELETE'>|null $actions
      * @param list<string>|null $associatedObjectTypeIds
      * @param list<int>|null $listIds
@@ -49,7 +49,7 @@ final class SubscriptionResponse implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                actionOverrides: Hydrator::map($data['actionOverrides'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest::class)),
+                actionOverrides: Hydrator::modelMap($data['actionOverrides'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest::class),
                 actions: $data['actions'] ?? null,
                 appId: $data['appId'] ?? null,
                 associatedObjectTypeIds: $data['associatedObjectTypeIds'] ?? null,

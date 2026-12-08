@@ -30,7 +30,7 @@ final class PublicWideStatusBulkResponse implements Model
         try {
             return new self(
                 subscriberIdString: $data['subscriberIdString'] ?? null,
-                wideStatuses: Hydrator::list($data['wideStatuses'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicWideStatus::class)),
+                wideStatuses: Hydrator::models($data['wideStatuses'] ?? null, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PublicWideStatus::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

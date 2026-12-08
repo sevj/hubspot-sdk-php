@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\BusinessUnits\BusinessUnits;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class BusinessUnitsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly BusinessUnitsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new BusinessUnitsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): BusinessUnitsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,8 +38,6 @@ final class BusinessUnitsApi
      */
     public function listBusinessUnitsUser(string $userId, ?array $name = null, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\BusinessUnits\BusinessUnits\Model\CollectionResponsePublicBusinessUnitNoPaging
     {
-        $response = $this->transport->request('GET', '/business-units/public/2026-09/business-units/user/' . rawurlencode((string) $userId), ['name' => $name, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\BusinessUnits\BusinessUnits\Model\CollectionResponsePublicBusinessUnitNoPaging::fromArray($response->json());
+        return $this->requests->listBusinessUnitsUser(userId: $userId, name: $name, properties: $properties)->send();
     }
 }

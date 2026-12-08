@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\TaxRates;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TaxRatesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TaxRatesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TaxRatesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TaxRatesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class TaxRatesApi
      */
     public function listTaxRates(?bool $active = null, ?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging
     {
-        $response = $this->transport->request('GET', '/tax-rates/2026-09/tax-rates', ['active' => $active, 'after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging::fromArray($response->json());
+        return $this->requests->listTaxRates(active: $active, after: $after, limit: $limit)->send();
     }
 
     /**
@@ -52,8 +60,6 @@ final class TaxRatesApi
      */
     public function getTaxRate(string $taxRateGroupId): \Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\PublicTaxRateGroup
     {
-        $response = $this->transport->request('GET', '/tax-rates/2026-09/tax-rates/' . rawurlencode((string) $taxRateGroupId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\PublicTaxRateGroup::fromArray($response->json());
+        return $this->requests->getTaxRate(taxRateGroupId: $taxRateGroupId)->send();
     }
 }

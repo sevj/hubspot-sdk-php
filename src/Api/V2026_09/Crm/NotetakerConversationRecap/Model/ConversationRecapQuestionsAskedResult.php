@@ -32,7 +32,7 @@ final class ConversationRecapQuestionsAskedResult implements Model
         try {
             return new self(
                 error: Hydrator::model($data['error'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
-                questionsAndAnswers: Hydrator::list($data['questionsAndAnswers'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\QuestionAndAnswer::class)),
+                questionsAndAnswers: Hydrator::models($data['questionsAndAnswers'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\Model\QuestionAndAnswer::class),
                 status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {

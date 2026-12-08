@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Account\AuditLogs;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class AuditLogsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly AuditLogsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new AuditLogsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): AuditLogsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,9 +38,7 @@ final class AuditLogsApi
      */
     public function listAuditLogs(?array $actingUserId = null, ?string $after = null, ?bool $fillFinalTimestamp = null, ?int $limit = null, ?\DateTimeImmutable $occurredAfter = null, ?\DateTimeImmutable $occurredBefore = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging
     {
-        $response = $this->transport->request('GET', '/account-info/2026-09/activity/audit-logs', ['actingUserId' => $actingUserId, 'after' => $after, 'fillFinalTimestamp' => $fillFinalTimestamp, 'limit' => $limit, 'occurredAfter' => $occurredAfter, 'occurredBefore' => $occurredBefore, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging::fromArray($response->json());
+        return $this->requests->listAuditLogs(actingUserId: $actingUserId, after: $after, fillFinalTimestamp: $fillFinalTimestamp, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, sort: $sort)->send();
     }
 
     /**
@@ -56,9 +64,7 @@ final class AuditLogsApi
      */
     public function listLogin(?string $after = null, ?int $limit = null, ?int $userId = null): \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging
     {
-        $response = $this->transport->request('GET', '/account-info/2026-09/activity/login', ['after' => $after, 'limit' => $limit, 'userId' => $userId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging::fromArray($response->json());
+        return $this->requests->listLogin(after: $after, limit: $limit, userId: $userId)->send();
     }
 
     /**
@@ -82,9 +88,7 @@ final class AuditLogsApi
      */
     public function listSecurity(?string $after = null, ?int $fromTimestamp = null, ?int $limit = null, ?int $toTimestamp = null, ?int $userId = null): \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging
     {
-        $response = $this->transport->request('GET', '/account-info/2026-09/activity/security', ['after' => $after, 'fromTimestamp' => $fromTimestamp, 'limit' => $limit, 'toTimestamp' => $toTimestamp, 'userId' => $userId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging::fromArray($response->json());
+        return $this->requests->listSecurity(after: $after, fromTimestamp: $fromTimestamp, limit: $limit, toTimestamp: $toTimestamp, userId: $userId)->send();
     }
 
     /**

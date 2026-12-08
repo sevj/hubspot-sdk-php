@@ -40,7 +40,7 @@ final class ExternalLegalConsentOptions implements Model
     {
         try {
             return new self(
-                communicationConsentCheckboxes: Hydrator::list($data['communicationConsentCheckboxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCommunicationConsentCheckbox::class)),
+                communicationConsentCheckboxes: Hydrator::models($data['communicationConsentCheckboxes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalCommunicationConsentCheckbox::class),
                 communicationConsentText: $data['communicationConsentText'] ?? null,
                 isLegitimateInterest: $data['isLegitimateInterest'] ?? null,
                 legitimateInterestLegalBasis: $data['legitimateInterestLegalBasis'] ?? null,

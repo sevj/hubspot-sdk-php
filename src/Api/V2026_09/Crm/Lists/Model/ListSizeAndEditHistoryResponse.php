@@ -31,7 +31,7 @@ final class ListSizeAndEditHistoryResponse implements Model
         try {
             return new self(
                 editHistory: Hydrator::list($data['editHistory'] ?? null, static fn (mixed $v) => Hydrator::dateTime($v)),
-                sizeHistory: Hydrator::list($data['sizeHistory'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeDataPoint::class)),
+                sizeHistory: Hydrator::models($data['sizeHistory'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ListSizeDataPoint::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

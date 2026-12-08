@@ -30,7 +30,7 @@ final class CollectionResponseFolder implements Model
         try {
             return new self(
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Paging::class),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

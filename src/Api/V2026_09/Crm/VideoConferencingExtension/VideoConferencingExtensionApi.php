@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class VideoConferencingExtensionApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly VideoConferencingExtensionRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new VideoConferencingExtensionRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): VideoConferencingExtensionRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class VideoConferencingExtensionApi
      */
     public function get(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\Model\ExternalSettings
     {
-        $response = $this->transport->request('GET', '/crm/extensions/videoconferencing/2026-09/settings/' . rawurlencode((string) $appId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\Model\ExternalSettings::fromArray($response->json());
+        return $this->requests->get(appId: $appId)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class VideoConferencingExtensionApi
      */
     public function update(int $appId, \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\Model\ExternalSettings|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\Model\ExternalSettings
     {
-        $response = $this->transport->request('PUT', '/crm/extensions/videoconferencing/2026-09/settings/' . rawurlencode((string) $appId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\Model\ExternalSettings::fromArray($response->json());
+        return $this->requests->update(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -51,6 +57,6 @@ final class VideoConferencingExtensionApi
      */
     public function delete(int $appId): void
     {
-        $this->transport->request('DELETE', '/crm/extensions/videoconferencing/2026-09/settings/' . rawurlencode((string) $appId), [], null);
+        $this->requests->delete(appId: $appId)->send();
     }
 }

@@ -28,7 +28,7 @@ final class PublicAssociationsForObject implements Model
         try {
             return new self(
                 to: Hydrator::model($data['to'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId::class),
-                types: Hydrator::list($data['types'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec::class)),
+                types: Hydrator::models($data['types'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

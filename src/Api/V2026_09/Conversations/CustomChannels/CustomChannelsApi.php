@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class CustomChannelsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly CustomChannelsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new CustomChannelsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): CustomChannelsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class CustomChannelsApi
      */
     public function list(?string $after = null, ?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel
     {
-        $response = $this->transport->request('GET', '/conversations/custom-channels/2026-09', ['after' => $after, 'defaultPageLength' => $defaultPageLength, 'limit' => $limit, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel::fromArray($response->json());
+        return $this->requests->list(after: $after, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class CustomChannelsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannelCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel
     {
-        $response = $this->transport->request('POST', '/conversations/custom-channels/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -67,9 +73,7 @@ final class CustomChannelsApi
      */
     public function get(int $channelId): \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel
     {
-        $response = $this->transport->request('GET', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel::fromArray($response->json());
+        return $this->requests->get(channelId: $channelId)->send();
     }
 
     /**
@@ -80,9 +84,7 @@ final class CustomChannelsApi
      */
     public function update(int $channelId, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannelPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel
     {
-        $response = $this->transport->request('PATCH', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel::fromArray($response->json());
+        return $this->requests->update(channelId: $channelId, body: $body)->send();
     }
 
     /**
@@ -92,7 +94,7 @@ final class CustomChannelsApi
      */
     public function delete(int $channelId): void
     {
-        $this->transport->request('DELETE', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId), [], null);
+        $this->requests->delete(channelId: $channelId)->send();
     }
 
     /**
@@ -103,9 +105,7 @@ final class CustomChannelsApi
      */
     public function updateChannelAccountStagingToken(int $channelId, string $accountToken, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelAccountStagingTokenUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelAccountStagingToken
     {
-        $response = $this->transport->request('PATCH', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/channel-account-staging-tokens/' . rawurlencode((string) $accountToken), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelAccountStagingToken::fromArray($response->json());
+        return $this->requests->updateChannelAccountStagingToken(channelId: $channelId, accountToken: $accountToken, body: $body)->send();
     }
 
     /**
@@ -118,9 +118,7 @@ final class CustomChannelsApi
      */
     public function listChannelAccounts(int $channelId, ?string $after = null, ?bool $archived = null, ?int $defaultPageLength = null, ?array $deliveryIdentifierType = null, ?array $deliveryIdentifierValue = null, ?int $limit = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount
     {
-        $response = $this->transport->request('GET', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/channel-accounts', ['after' => $after, 'archived' => $archived, 'defaultPageLength' => $defaultPageLength, 'deliveryIdentifierType' => $deliveryIdentifierType, 'deliveryIdentifierValue' => $deliveryIdentifierValue, 'limit' => $limit, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount::fromArray($response->json());
+        return $this->requests->listChannelAccounts(channelId: $channelId, after: $after, archived: $archived, defaultPageLength: $defaultPageLength, deliveryIdentifierType: $deliveryIdentifierType, deliveryIdentifierValue: $deliveryIdentifierValue, limit: $limit, sort: $sort)->send();
     }
 
     /**
@@ -148,9 +146,7 @@ final class CustomChannelsApi
      */
     public function createChannelAccount(int $channelId, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelAccountEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount
     {
-        $response = $this->transport->request('POST', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/channel-accounts', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount::fromArray($response->json());
+        return $this->requests->createChannelAccount(channelId: $channelId, body: $body)->send();
     }
 
     /**
@@ -160,9 +156,7 @@ final class CustomChannelsApi
      */
     public function getChannelAccount(int $channelId, int $channelAccountId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount
     {
-        $response = $this->transport->request('GET', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/channel-accounts/' . rawurlencode((string) $channelAccountId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount::fromArray($response->json());
+        return $this->requests->getChannelAccount(channelId: $channelId, channelAccountId: $channelAccountId, archived: $archived)->send();
     }
 
     /**
@@ -173,9 +167,7 @@ final class CustomChannelsApi
      */
     public function updateChannelAccount(int $channelId, int $channelAccountId, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelAccountUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount
     {
-        $response = $this->transport->request('PATCH', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/channel-accounts/' . rawurlencode((string) $channelAccountId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount::fromArray($response->json());
+        return $this->requests->updateChannelAccount(channelId: $channelId, channelAccountId: $channelAccountId, body: $body)->send();
     }
 
     /**
@@ -186,9 +178,7 @@ final class CustomChannelsApi
      */
     public function createMessages(int $channelId, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\ChannelIntegrationMessageEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage
     {
-        $response = $this->transport->request('POST', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/messages', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage::fromArray($response->json());
+        return $this->requests->createMessages(channelId: $channelId, body: $body)->send();
     }
 
     /**
@@ -198,9 +188,7 @@ final class CustomChannelsApi
      */
     public function getMessage(int $channelId, string $messageId): \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage
     {
-        $response = $this->transport->request('GET', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/messages/' . rawurlencode((string) $messageId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage::fromArray($response->json());
+        return $this->requests->getMessage(channelId: $channelId, messageId: $messageId)->send();
     }
 
     /**
@@ -211,8 +199,6 @@ final class CustomChannelsApi
      */
     public function updateMessage(int $channelId, string $messageId, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationMessageUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage
     {
-        $response = $this->transport->request('PATCH', '/conversations/custom-channels/2026-09/' . rawurlencode((string) $channelId) . '/messages/' . rawurlencode((string) $messageId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicConversationsMessage::fromArray($response->json());
+        return $this->requests->updateMessage(channelId: $channelId, messageId: $messageId, body: $body)->send();
     }
 }

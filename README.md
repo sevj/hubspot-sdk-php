@@ -28,6 +28,24 @@ foreach ($crm->deals()->listAll(limit: 100, properties: ['amount']) as $deal) {
 $crm->objects('2-1234567')->create(['properties' => ['name' => 'Custom object']]);
 ```
 
+### Prepared requests (send them yourself, e.g. concurrently)
+
+Every API has `prepare()`: the same methods, returning a `PendingRequest` instead of calling HubSpot.
+Send `$pending->request` (an authenticated PSR-7 request) with any client, then `parse()` the response into
+exactly what the direct method returns, typed exceptions and `onResponse()` listeners included.
+
+```php
+use GuzzleHttp\Promise\Utils;
+
+$guzzle = new GuzzleHttp\Client(['http_errors' => false]);
+$promises = [];
+foreach ($contactIds as $id) {
+    $pending = $crm->contacts()->prepare()->get($id, properties: ['email']);
+    $promises[$id] = $guzzle->sendAsync($pending->request)->then($pending->parse(...));
+}
+$contacts = Utils::unwrap($promises);   // [id => SimplePublicObjectWithAssociations]
+```
+
 ### Files and imports
 
 ```php

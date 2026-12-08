@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TranscriptionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TranscriptionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TranscriptionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TranscriptionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class TranscriptionsApi
      */
     public function createInboundCall(\Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/inbound-call', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CompletedThirdPartyCallResponse::fromArray($response->json());
+        return $this->requests->createInboundCall(body: $body)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class TranscriptionsApi
      */
     public function createTranscripts(\Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptCreateResponse
     {
-        $response = $this->transport->request('POST', '/crm/extensions/calling/2026-09/transcripts', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptCreateResponse::fromArray($response->json());
+        return $this->requests->createTranscripts(body: $body)->send();
     }
 
     /**
@@ -52,9 +58,7 @@ final class TranscriptionsApi
      */
     public function getTranscript(string $transcriptId): \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptResponse
     {
-        $response = $this->transport->request('GET', '/crm/extensions/calling/2026-09/transcripts/' . rawurlencode((string) $transcriptId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptResponse::fromArray($response->json());
+        return $this->requests->getTranscript(transcriptId: $transcriptId)->send();
     }
 
     /**
@@ -64,6 +68,6 @@ final class TranscriptionsApi
      */
     public function deleteTranscript(string $transcriptId): void
     {
-        $this->transport->request('DELETE', '/crm/extensions/calling/2026-09/transcripts/' . rawurlencode((string) $transcriptId), [], null);
+        $this->requests->deleteTranscript(transcriptId: $transcriptId)->send();
     }
 }

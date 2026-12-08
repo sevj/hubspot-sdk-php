@@ -34,7 +34,7 @@ final class ComboEventRule implements Model
                 count: $data['count'] ?? null,
                 eventTypeId: $data['eventTypeId'] ?? null,
                 lookbackWindowDays: $data['lookbackWindowDays'] ?? null,
-                propertyFilters: Hydrator::list($data['propertyFilters'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter::class)),
+                propertyFilters: Hydrator::models($data['propertyFilters'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyFilter::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

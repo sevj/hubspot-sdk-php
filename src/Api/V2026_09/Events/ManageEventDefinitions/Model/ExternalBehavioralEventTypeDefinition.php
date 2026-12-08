@@ -51,7 +51,7 @@ final class ExternalBehavioralEventTypeDefinition implements Model
             return new self(
                 id: $data['id'] ?? null,
                 archived: $data['archived'] ?? null,
-                associations: Hydrator::list($data['associations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\AssociationDefinition::class)),
+                associations: Hydrator::models($data['associations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\AssociationDefinition::class),
                 comboEventRules: Hydrator::model($data['comboEventRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdUserId: $data['createdUserId'] ?? null,
@@ -65,7 +65,7 @@ final class ExternalBehavioralEventTypeDefinition implements Model
                 objectTypeId: $data['objectTypeId'] ?? null,
                 primaryObject: $data['primaryObject'] ?? null,
                 primaryObjectId: $data['primaryObjectId'] ?? null,
-                properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Property::class)),
+                properties: Hydrator::models($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Property::class),
                 trackingType: $data['trackingType'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedUserId: $data['updatedUserId'] ?? null,

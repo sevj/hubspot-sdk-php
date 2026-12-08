@@ -35,11 +35,11 @@ final class PublicBudgetTotals implements Model
     {
         try {
             return new self(
-                budgetItems: Hydrator::list($data['budgetItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::class)),
+                budgetItems: Hydrator::models($data['budgetItems'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicBudgetItem::class),
                 budgetTotal: Hydrator::float($data['budgetTotal'] ?? null),
                 currencyCode: $data['currencyCode'] ?? null,
                 remainingBudget: Hydrator::float($data['remainingBudget'] ?? null),
-                spendItems: Hydrator::list($data['spendItems'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::class)),
+                spendItems: Hydrator::models($data['spendItems'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicSpendItem::class),
                 spendTotal: Hydrator::float($data['spendTotal'] ?? null),
             );
         } catch (\TypeError $e) {

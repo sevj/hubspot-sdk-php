@@ -34,7 +34,7 @@ final class MarketingEventPublicUpdateRequestV2 implements Model
     {
         try {
             return new self(
-                customProperties: Hydrator::list($data['customProperties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class)),
+                customProperties: Hydrator::models($data['customProperties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PropertyValue::class),
                 endDateTime: Hydrator::dateTime($data['endDateTime'] ?? null),
                 eventCancelled: $data['eventCancelled'] ?? null,
                 eventDescription: $data['eventDescription'] ?? null,

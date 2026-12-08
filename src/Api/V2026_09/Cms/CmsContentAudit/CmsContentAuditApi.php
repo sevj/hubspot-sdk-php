@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class CmsContentAuditApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly CmsContentAuditRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new CmsContentAuditRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): CmsContentAuditRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -31,9 +41,7 @@ final class CmsContentAuditApi
      */
     public function list(?string $after = null, ?string $before = null, ?array $eventType = null, ?int $limit = null, ?array $objectId = null, ?array $objectType = null, ?array $sort = null, ?array $userId = null): \Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog
     {
-        $response = $this->transport->request('GET', '/cms/audit-logs/2026-09', ['after' => $after, 'before' => $before, 'eventType' => $eventType, 'limit' => $limit, 'objectId' => $objectId, 'objectType' => $objectType, 'sort' => $sort, 'userId' => $userId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog::fromArray($response->json());
+        return $this->requests->list(after: $after, before: $before, eventType: $eventType, limit: $limit, objectId: $objectId, objectType: $objectType, sort: $sort, userId: $userId)->send();
     }
 
     /**
@@ -63,6 +71,6 @@ final class CmsContentAuditApi
      */
     public function export(\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CmsAuditLoggingExportSettings|array $body): void
     {
-        $this->transport->request('POST', '/cms/audit-logs/2026-09/export', [], $body);
+        $this->requests->export(body: $body)->send();
     }
 }

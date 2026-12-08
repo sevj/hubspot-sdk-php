@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class IndexedData implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedField|null>|null $fields
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedField>|null $fields
      * @param 'BLOG_POST'|'KNOWLEDGE_ARTICLE'|'LANDING_PAGE'|'LISTING_PAGE'|'SITE_PAGE'|'STRUCTURED_CONTENT'|null $type
      */
     public function __construct(
@@ -32,7 +32,7 @@ final class IndexedData implements Model
         try {
             return new self(
                 id: $data['id'] ?? null,
-                fields: Hydrator::map($data['fields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedField::class)),
+                fields: Hydrator::modelMap($data['fields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedField::class),
                 type: $data['type'] ?? null,
             );
         } catch (\TypeError $e) {

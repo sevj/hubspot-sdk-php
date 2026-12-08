@@ -33,9 +33,9 @@ final class AssociationRecordLimitResponse implements Model
     {
         try {
             return new self(
-                atLimitFromRecordSamples: Hydrator::list($data['atLimitFromRecordSamples'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AtLimitRecordSample::class)),
+                atLimitFromRecordSamples: Hydrator::models($data['atLimitFromRecordSamples'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AtLimitRecordSample::class),
                 limit: $data['limit'] ?? null,
-                nearLimitFromRecordSamples: Hydrator::list($data['nearLimitFromRecordSamples'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\NearLimitRecordSample::class)),
+                nearLimitFromRecordSamples: Hydrator::models($data['nearLimitFromRecordSamples'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\NearLimitRecordSample::class),
                 totalRecordsAtLimit: $data['totalRecordsAtLimit'] ?? null,
                 totalRecordsNearLimit: $data['totalRecordsNearLimit'] ?? null,
             );

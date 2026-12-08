@@ -52,7 +52,7 @@ final class HubDbTableV3 implements Model
                 allowChildTables: $data['allowChildTables'] ?? null,
                 allowPublicApiAccess: $data['allowPublicApiAccess'] ?? null,
                 columnCount: $data['columnCount'] ?? null,
-                columns: Hydrator::list($data['columns'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Column::class)),
+                columns: Hydrator::models($data['columns'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Column::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 createdBy: Hydrator::model($data['createdBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),
                 deleted: $data['deleted'] ?? null,

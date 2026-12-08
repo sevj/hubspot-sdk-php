@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class DatasourceIngestionApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly DatasourceIngestionRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new DatasourceIngestionRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): DatasourceIngestionRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,7 +38,7 @@ final class DatasourceIngestionApi
      */
     public function create(\Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $request = null): void
     {
-        $this->transport->request('POST', '/data-studio/data-source/2026-09', [], ['file' => $file, 'request' => $request], Body::MULTIPART);
+        $this->requests->create(file: $file, request: $request)->send();
     }
 
     /**
@@ -39,7 +49,7 @@ final class DatasourceIngestionApi
      */
     public function createJson(\Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceCreateRequest|array $body): void
     {
-        $this->transport->request('POST', '/data-studio/data-source/2026-09/json', [], $body);
+        $this->requests->createJson(body: $body)->send();
     }
 
     /**
@@ -49,9 +59,7 @@ final class DatasourceIngestionApi
      */
     public function get(int $datasourceId): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceGetResponse
     {
-        $response = $this->transport->request('GET', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceGetResponse::fromArray($response->json());
+        return $this->requests->get(datasourceId: $datasourceId)->send();
     }
 
     /**
@@ -63,9 +71,7 @@ final class DatasourceIngestionApi
      */
     public function replace(int $datasourceId, \Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $request = null): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], ['file' => $file, 'request' => $request], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse::fromArray($response->json());
+        return $this->requests->replace(datasourceId: $datasourceId, file: $file, request: $request)->send();
     }
 
     /**
@@ -76,9 +82,7 @@ final class DatasourceIngestionApi
      */
     public function update(int $datasourceId, \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceRenameRequest|array $body): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse
     {
-        $response = $this->transport->request('PATCH', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse::fromArray($response->json());
+        return $this->requests->update(datasourceId: $datasourceId, body: $body)->send();
     }
 
     /**
@@ -88,7 +92,7 @@ final class DatasourceIngestionApi
      */
     public function delete(int $datasourceId): void
     {
-        $this->transport->request('DELETE', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], null);
+        $this->requests->delete(datasourceId: $datasourceId)->send();
     }
 
     /**
@@ -99,9 +103,7 @@ final class DatasourceIngestionApi
      */
     public function createDataPush(int $datasourceId, \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataPushRequest|array $body): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataPushResponse
     {
-        $response = $this->transport->request('POST', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId) . '/data-push', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataPushResponse::fromArray($response->json());
+        return $this->requests->createDataPush(datasourceId: $datasourceId, body: $body)->send();
     }
 
     /**
@@ -112,8 +114,6 @@ final class DatasourceIngestionApi
      */
     public function updateJson(int $datasourceId, \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse
     {
-        $response = $this->transport->request('PUT', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId) . '/json', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse::fromArray($response->json());
+        return $this->requests->updateJson(datasourceId: $datasourceId, body: $body)->send();
     }
 }

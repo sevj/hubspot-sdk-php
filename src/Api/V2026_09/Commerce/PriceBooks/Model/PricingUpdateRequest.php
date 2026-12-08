@@ -26,7 +26,7 @@ final class PricingUpdateRequest implements Model
     {
         try {
             return new self(
-                prices: Hydrator::list($data['prices'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceUpdateEntry::class)),
+                prices: Hydrator::models($data['prices'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceUpdateEntry::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

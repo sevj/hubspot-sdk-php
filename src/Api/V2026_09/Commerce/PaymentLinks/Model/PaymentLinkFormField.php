@@ -38,7 +38,7 @@ final class PaymentLinkFormField implements Model
                 isRequired: $data['isRequired'] ?? null,
                 label: $data['label'] ?? null,
                 objectType: $data['objectType'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FormFieldOption::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FormFieldOption::class),
                 propertyName: $data['propertyName'] ?? null,
             );
         } catch (\TypeError $e) {

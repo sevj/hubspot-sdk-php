@@ -28,7 +28,7 @@ final class CollectionResponseExchangeRateNoPaging implements Model
     {
         try {
             return new self(
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Settings\Multicurrency\Model\ExchangeRate::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

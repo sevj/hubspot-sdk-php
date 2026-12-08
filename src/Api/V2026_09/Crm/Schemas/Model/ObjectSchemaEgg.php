@@ -44,7 +44,7 @@ final class ObjectSchemaEgg implements Model
                 associatedObjects: $data['associatedObjects'] ?? null,
                 labels: Hydrator::model($data['labels'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionLabels::class),
                 name: $data['name'] ?? null,
-                properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectTypePropertyCreate::class)),
+                properties: Hydrator::models($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectTypePropertyCreate::class),
                 requiredProperties: $data['requiredProperties'] ?? null,
                 searchableProperties: $data['searchableProperties'] ?? null,
                 secondaryDisplayProperties: $data['secondaryDisplayProperties'] ?? null,

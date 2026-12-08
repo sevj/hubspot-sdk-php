@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Hubdb;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class HubdbApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly HubdbRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new HubdbRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): HubdbRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class HubdbApi
      */
     public function listTables(?string $after = null, ?bool $archived = null, ?string $contentType = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?bool $isGetLocalizedSchema = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables', ['after' => $after, 'archived' => $archived, 'contentType' => $contentType, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'isGetLocalizedSchema' => $isGetLocalizedSchema, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3::fromArray($response->json());
+        return $this->requests->listTables(after: $after, archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,9 +63,7 @@ final class HubdbApi
      */
     public function createTable(\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3Request|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->createTable(body: $body)->send();
     }
 
     /**
@@ -68,9 +74,7 @@ final class HubdbApi
      */
     public function listTablesDraft(?string $after = null, ?bool $archived = null, ?string $contentType = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?bool $isGetLocalizedSchema = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/draft', ['after' => $after, 'archived' => $archived, 'contentType' => $contentType, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'isGetLocalizedSchema' => $isGetLocalizedSchema, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3::fromArray($response->json());
+        return $this->requests->listTablesDraft(after: $after, archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -95,9 +99,7 @@ final class HubdbApi
      */
     public function getTable(string $tableIdOrName, ?bool $archived = null, ?bool $includeForeignIds = null, ?bool $isGetLocalizedSchema = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName), ['archived' => $archived, 'includeForeignIds' => $includeForeignIds, 'isGetLocalizedSchema' => $isGetLocalizedSchema], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->getTable(tableIdOrName: $tableIdOrName, archived: $archived, includeForeignIds: $includeForeignIds, isGetLocalizedSchema: $isGetLocalizedSchema)->send();
     }
 
     /**
@@ -107,7 +109,7 @@ final class HubdbApi
      */
     public function deleteTable(string $tableIdOrName): void
     {
-        $this->transport->request('DELETE', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName), [], null);
+        $this->requests->deleteTable(tableIdOrName: $tableIdOrName)->send();
     }
 
     /**
@@ -117,9 +119,7 @@ final class HubdbApi
      */
     public function getTableDraft(string $tableIdOrName, ?bool $archived = null, ?bool $includeForeignIds = null, ?bool $isGetLocalizedSchema = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft', ['archived' => $archived, 'includeForeignIds' => $includeForeignIds, 'isGetLocalizedSchema' => $isGetLocalizedSchema], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->getTableDraft(tableIdOrName: $tableIdOrName, archived: $archived, includeForeignIds: $includeForeignIds, isGetLocalizedSchema: $isGetLocalizedSchema)->send();
     }
 
     /**
@@ -130,9 +130,7 @@ final class HubdbApi
      */
     public function updateTableDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3Request|array $body, ?bool $archived = null, ?bool $includeForeignIds = null, ?bool $isGetLocalizedSchema = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('PATCH', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft', ['archived' => $archived, 'includeForeignIds' => $includeForeignIds, 'isGetLocalizedSchema' => $isGetLocalizedSchema], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->updateTableDraft(tableIdOrName: $tableIdOrName, body: $body, archived: $archived, includeForeignIds: $includeForeignIds, isGetLocalizedSchema: $isGetLocalizedSchema)->send();
     }
 
     /**
@@ -143,9 +141,7 @@ final class HubdbApi
      */
     public function cloneTableDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableCloneRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->cloneTableDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -155,7 +151,7 @@ final class HubdbApi
      */
     public function exportTableDraft(string $tableIdOrName, ?string $format = null): void
     {
-        $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/export', ['format' => $format], null);
+        $this->requests->exportTableDraft(tableIdOrName: $tableIdOrName, format: $format)->send();
     }
 
     /**
@@ -167,9 +163,7 @@ final class HubdbApi
      */
     public function importTableDraft(string $tableIdOrName, \Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $config = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ImportResult
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/import', [], ['file' => $file, 'config' => $config], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ImportResult::fromArray($response->json());
+        return $this->requests->importTableDraft(tableIdOrName: $tableIdOrName, file: $file, config: $config)->send();
     }
 
     /**
@@ -179,9 +173,7 @@ final class HubdbApi
      */
     public function publishTableDraft(string $tableIdOrName, ?bool $includeForeignIds = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/publish', ['includeForeignIds' => $includeForeignIds], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->publishTableDraft(tableIdOrName: $tableIdOrName, includeForeignIds: $includeForeignIds)->send();
     }
 
     /**
@@ -191,9 +183,7 @@ final class HubdbApi
      */
     public function resetTableDraft(string $tableIdOrName, ?bool $includeForeignIds = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/reset', ['includeForeignIds' => $includeForeignIds], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->resetTableDraft(tableIdOrName: $tableIdOrName, includeForeignIds: $includeForeignIds)->send();
     }
 
     /**
@@ -203,7 +193,7 @@ final class HubdbApi
      */
     public function exportTable(string $tableIdOrName, ?string $format = null): void
     {
-        $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/export', ['format' => $format], null);
+        $this->requests->exportTable(tableIdOrName: $tableIdOrName, format: $format)->send();
     }
 
     /**
@@ -215,9 +205,7 @@ final class HubdbApi
      */
     public function getTableRows(string $tableIdOrName, ?string $after = null, ?bool $archived = null, ?int $limit = null, ?int $offset = null, ?array $properties = null, ?array $sort = null): mixed
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows', ['after' => $after, 'archived' => $archived, 'limit' => $limit, 'offset' => $offset, 'properties' => $properties, 'sort' => $sort], null);
-
-        return $response->decoded();
+        return $this->requests->getTableRows(tableIdOrName: $tableIdOrName, after: $after, archived: $archived, limit: $limit, offset: $offset, properties: $properties, sort: $sort)->send();
     }
 
     /**
@@ -228,9 +216,7 @@ final class HubdbApi
      */
     public function createTableRow(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3Request|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->createTableRow(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -242,12 +228,7 @@ final class HubdbApi
      */
     public function batchReadTableRows(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3|\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadTableRows(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -259,9 +240,7 @@ final class HubdbApi
      */
     public function getTableRowsDraft(string $tableIdOrName, ?string $after = null, ?bool $archived = null, ?int $limit = null, ?int $offset = null, ?array $properties = null, ?array $sort = null): mixed
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft', ['after' => $after, 'archived' => $archived, 'limit' => $limit, 'offset' => $offset, 'properties' => $properties, 'sort' => $sort], null);
-
-        return $response->decoded();
+        return $this->requests->getTableRowsDraft(tableIdOrName: $tableIdOrName, after: $after, archived: $archived, limit: $limit, offset: $offset, properties: $properties, sort: $sort)->send();
     }
 
     /**
@@ -272,9 +251,7 @@ final class HubdbApi
      */
     public function batchCloneTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchInputHubDbTableRowBatchCloneRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json());
+        return $this->requests->batchCloneTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -286,12 +263,7 @@ final class HubdbApi
      */
     public function batchCreateTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchInputHubDbTableRowV3Request|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3|\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -302,9 +274,7 @@ final class HubdbApi
      */
     public function batchPurgeTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/purge', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json());
+        return $this->requests->batchPurgeTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -316,12 +286,7 @@ final class HubdbApi
      */
     public function batchReadTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3|\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -333,12 +298,7 @@ final class HubdbApi
      */
     public function batchReplaceTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchInputHubDbTableRowV3BatchUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3|\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/replace', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReplaceTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -350,12 +310,7 @@ final class HubdbApi
      */
     public function batchUpdateTableRowsDraft(string $tableIdOrName, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchInputHubDbTableRowV3BatchUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3|\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/draft/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\BatchResponseHubDbTableRowV3WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateTableRowsDraft(tableIdOrName: $tableIdOrName, body: $body)->send();
     }
 
     /**
@@ -365,9 +320,7 @@ final class HubdbApi
      */
     public function getTableRow(string $tableIdOrName, string $rowId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->getTableRow(tableIdOrName: $tableIdOrName, rowId: $rowId, archived: $archived)->send();
     }
 
     /**
@@ -377,9 +330,7 @@ final class HubdbApi
      */
     public function getTableRowDraft(string $tableIdOrName, string $rowId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId) . '/draft', ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->getTableRowDraft(tableIdOrName: $tableIdOrName, rowId: $rowId, archived: $archived)->send();
     }
 
     /**
@@ -390,9 +341,7 @@ final class HubdbApi
      */
     public function replaceTableRowDraft(string $tableIdOrName, string $rowId, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3Request|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('PUT', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->replaceTableRowDraft(tableIdOrName: $tableIdOrName, rowId: $rowId, body: $body)->send();
     }
 
     /**
@@ -403,9 +352,7 @@ final class HubdbApi
      */
     public function updateTableRowDraft(string $tableIdOrName, string $rowId, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3Request|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('PATCH', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->updateTableRowDraft(tableIdOrName: $tableIdOrName, rowId: $rowId, body: $body)->send();
     }
 
     /**
@@ -415,7 +362,7 @@ final class HubdbApi
      */
     public function deleteTableRowDraft(string $tableIdOrName, string $rowId): void
     {
-        $this->transport->request('DELETE', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId) . '/draft', [], null);
+        $this->requests->deleteTableRowDraft(tableIdOrName: $tableIdOrName, rowId: $rowId)->send();
     }
 
     /**
@@ -425,9 +372,7 @@ final class HubdbApi
      */
     public function cloneTableRowDraft(string $tableIdOrName, string $rowId, ?string $name = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/rows/' . rawurlencode((string) $rowId) . '/draft/clone', ['name' => $name], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableRowV3::fromArray($response->json());
+        return $this->requests->cloneTableRowDraft(tableIdOrName: $tableIdOrName, rowId: $rowId, name: $name)->send();
     }
 
     /**
@@ -437,9 +382,7 @@ final class HubdbApi
      */
     public function unpublishTable(string $tableIdOrName, ?bool $includeForeignIds = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3
     {
-        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/unpublish', ['includeForeignIds' => $includeForeignIds], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3::fromArray($response->json());
+        return $this->requests->unpublishTable(tableIdOrName: $tableIdOrName, includeForeignIds: $includeForeignIds)->send();
     }
 
     /**
@@ -449,6 +392,6 @@ final class HubdbApi
      */
     public function deleteTableVersion(string $tableIdOrName, int $versionId): void
     {
-        $this->transport->request('DELETE', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/versions/' . rawurlencode((string) $versionId), [], null);
+        $this->requests->deleteTableVersion(tableIdOrName: $tableIdOrName, versionId: $versionId)->send();
     }
 }

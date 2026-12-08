@@ -32,9 +32,9 @@ final class ComboEventRuleBranch implements Model
     {
         try {
             return new self(
-                composingRules: Hydrator::list($data['composingRules'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRule::class)),
+                composingRules: Hydrator::models($data['composingRules'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRule::class),
                 operationType: $data['operationType'] ?? null,
-                ruleBranches: Hydrator::list($data['ruleBranches'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch::class)),
+                ruleBranches: Hydrator::models($data['ruleBranches'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ComboEventRuleBranch::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

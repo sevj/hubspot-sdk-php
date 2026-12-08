@@ -31,7 +31,7 @@ final class CollectionResponseWithTotalTagForwardPaging implements Model
         try {
             return new self(
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ForwardPaging::class),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\Tag::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\Tag::class),
                 total: $data['total'] ?? null,
             );
         } catch (\TypeError $e) {

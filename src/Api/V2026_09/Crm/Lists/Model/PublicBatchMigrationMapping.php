@@ -30,7 +30,7 @@ final class PublicBatchMigrationMapping implements Model
     {
         try {
             return new self(
-                legacyListIdsToIdsMapping: Hydrator::list($data['legacyListIdsToIdsMapping'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping::class)),
+                legacyListIdsToIdsMapping: Hydrator::models($data['legacyListIdsToIdsMapping'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicMigrationMapping::class),
                 missingLegacyListIds: $data['missingLegacyListIds'] ?? null,
             );
         } catch (\TypeError $e) {

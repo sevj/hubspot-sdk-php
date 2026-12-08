@@ -35,8 +35,8 @@ final class ObjectDefinitionResponse implements Model
             return new self(
                 objectTypeId: $data['objectTypeId'] ?? null,
                 objectTypeName: $data['objectTypeName'] ?? null,
-                properties: Hydrator::list($data['properties'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition::class)),
-                propertyGroups: Hydrator::list($data['propertyGroups'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\GroupView::class)),
+                properties: Hydrator::models($data['properties'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\PropertyDefinition::class),
+                propertyGroups: Hydrator::models($data['propertyGroups'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\GroupView::class),
                 schema: Hydrator::model($data['schema'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\InboundDbObjectType::class),
             );
         } catch (\TypeError $e) {

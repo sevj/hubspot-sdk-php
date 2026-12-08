@@ -29,7 +29,7 @@ final class ExternalLinkAvailabilityForDuration implements Model
     {
         try {
             return new self(
-                availabilities: Hydrator::list($data['availabilities'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingAvailability::class)),
+                availabilities: Hydrator::models($data['availabilities'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalMeetingAvailability::class),
                 meetingDurationMillis: $data['meetingDurationMillis'] ?? null,
             );
         } catch (\TypeError $e) {

@@ -28,7 +28,7 @@ final class MaskedSubstrings implements Model
     {
         try {
             return new self(
-                substrings: Hydrator::list($data['substrings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstring::class)),
+                substrings: Hydrator::models($data['substrings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\MaskedSubstring::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

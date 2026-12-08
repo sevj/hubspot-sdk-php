@@ -30,7 +30,7 @@ final class CollectionResponseForecastSubmissionEventForwardPaging implements Mo
         try {
             return new self(
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ForwardPaging::class),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\ForecastSubmissionEvent::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\ForecastSubmissionEvent::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

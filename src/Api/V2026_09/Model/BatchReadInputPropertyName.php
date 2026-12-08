@@ -31,7 +31,7 @@ final class BatchReadInputPropertyName implements Model
             return new self(
                 archived: $data['archived'] ?? null,
                 dataSensitivity: $data['dataSensitivity'] ?? null,
-                inputs: Hydrator::list($data['inputs'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PropertyName::class)),
+                inputs: Hydrator::models($data['inputs'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PropertyName::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -28,7 +28,7 @@ final class PortalFlagStateBatchResponse implements Model
     {
         try {
             return new self(
-                portalFlagStates: Hydrator::list($data['portalFlagStates'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse::class)),
+                portalFlagStates: Hydrator::models($data['portalFlagStates'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

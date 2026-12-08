@@ -34,7 +34,7 @@ final class ExternalBehavioralEventTypeDefinitionEgg implements Model
             return new self(
                 includeDefaultProperties: $data['includeDefaultProperties'] ?? null,
                 label: $data['label'] ?? null,
-                propertyDefinitions: Hydrator::list($data['propertyDefinitions'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventPropertyCreate::class)),
+                propertyDefinitions: Hydrator::models($data['propertyDefinitions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalBehavioralEventPropertyCreate::class),
                 customMatchingId: Hydrator::model($data['customMatchingId'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\ExternalObjectResolutionMappingRequest::class),
                 description: $data['description'] ?? null,
                 name: $data['name'] ?? null,

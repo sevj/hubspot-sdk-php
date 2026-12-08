@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PipelineGovernanceApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PipelineGovernanceRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PipelineGovernanceRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PipelineGovernanceRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PipelineGovernanceApi
      */
     public function get(string $objectTypeId, string $pipelineId): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules
     {
-        $response = $this->transport->request('GET', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules::fromArray($response->json());
+        return $this->requests->get(objectTypeId: $objectTypeId, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class PipelineGovernanceApi
      */
     public function replace(string $objectTypeId, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRulesUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules
     {
-        $response = $this->transport->request('PUT', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules::fromArray($response->json());
+        return $this->requests->replace(objectTypeId: $objectTypeId, pipelineId: $pipelineId, body: $body)->send();
     }
 
     /**
@@ -52,9 +58,7 @@ final class PipelineGovernanceApi
      */
     public function update(string $objectTypeId, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRulesPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules
     {
-        $response = $this->transport->request('PATCH', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineRules::fromArray($response->json());
+        return $this->requests->update(objectTypeId: $objectTypeId, pipelineId: $pipelineId, body: $body)->send();
     }
 
     /**
@@ -64,7 +68,7 @@ final class PipelineGovernanceApi
      */
     public function delete(string $objectTypeId, string $pipelineId): void
     {
-        $this->transport->request('DELETE', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId), [], null);
+        $this->requests->delete(objectTypeId: $objectTypeId, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -75,9 +79,7 @@ final class PipelineGovernanceApi
      */
     public function createApprovalsStart(string $objectTypeId, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicCreateApprovalRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectApprovalStatus
     {
-        $response = $this->transport->request('POST', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId) . '/approvals/start', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectApprovalStatus::fromArray($response->json());
+        return $this->requests->createApprovalsStart(objectTypeId: $objectTypeId, pipelineId: $pipelineId, body: $body)->send();
     }
 
     /**
@@ -87,9 +89,7 @@ final class PipelineGovernanceApi
      */
     public function getApproval(string $objectTypeId, string $pipelineId, int $objectId): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectApprovalStatus
     {
-        $response = $this->transport->request('GET', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId) . '/approvals/' . rawurlencode((string) $objectId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicObjectApprovalStatus::fromArray($response->json());
+        return $this->requests->getApproval(objectTypeId: $objectTypeId, pipelineId: $pipelineId, objectId: $objectId)->send();
     }
 
     /**
@@ -99,9 +99,7 @@ final class PipelineGovernanceApi
      */
     public function getStageEditPermissions(string $objectTypeId, string $pipelineId): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineStagePermissions
     {
-        $response = $this->transport->request('GET', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId) . '/stage-edit-permissions', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineStagePermissions::fromArray($response->json());
+        return $this->requests->getStageEditPermissions(objectTypeId: $objectTypeId, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -112,8 +110,6 @@ final class PipelineGovernanceApi
      */
     public function updateStageEditPermissions(string $objectTypeId, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineStagePermissionsUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineStagePermissions
     {
-        $response = $this->transport->request('PUT', '/crm/pipelines-rules/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $pipelineId) . '/stage-edit-permissions', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicPipelineStagePermissions::fromArray($response->json());
+        return $this->requests->updateStageEditPermissions(objectTypeId: $objectTypeId, pipelineId: $pipelineId, body: $body)->send();
     }
 }

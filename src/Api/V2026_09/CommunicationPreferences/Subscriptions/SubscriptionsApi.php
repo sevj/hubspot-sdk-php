@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SubscriptionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SubscriptionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SubscriptionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SubscriptionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class SubscriptionsApi
      */
     public function listDefinitions(?int $businessUnitId = null, ?bool $includeTranslations = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsSubscriptionDefinition
     {
-        $response = $this->transport->request('GET', '/communication-preferences/2026-09/definitions', ['businessUnitId' => $businessUnitId, 'includeTranslations' => $includeTranslations], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsSubscriptionDefinition::fromArray($response->json());
+        return $this->requests->listDefinitions(businessUnitId: $businessUnitId, includeTranslations: $includeTranslations)->send();
     }
 
     /**
@@ -41,12 +49,7 @@ final class SubscriptionsApi
      */
     public function batchReadStatuses(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, string $channel, ?int $businessUnitId = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatusBulkResponse|\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatusBulkResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/batch/read', ['channel' => $channel, 'businessUnitId' => $businessUnitId], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatusBulkResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatusBulkResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadStatuses(body: $body, channel: $channel, businessUnitId: $businessUnitId)->send();
     }
 
     /**
@@ -58,9 +61,7 @@ final class SubscriptionsApi
      */
     public function createStatusesBatchUnsubscribeAll(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, string $channel, ?int $businessUnitId = null, ?bool $verbose = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicBulkOptOutFromAllResponse
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/batch/unsubscribe-all', ['channel' => $channel, 'businessUnitId' => $businessUnitId, 'verbose' => $verbose], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicBulkOptOutFromAllResponse::fromArray($response->json());
+        return $this->requests->createStatusesBatchUnsubscribeAll(body: $body, channel: $channel, businessUnitId: $businessUnitId, verbose: $verbose)->send();
     }
 
     /**
@@ -73,12 +74,7 @@ final class SubscriptionsApi
      */
     public function batchReadStatusesUnsubscribeAll(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, string $channel, ?int $businessUnitId = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicWideStatusBulkResponse|\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicWideStatusBulkResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/batch/unsubscribe-all/read', ['channel' => $channel, 'businessUnitId' => $businessUnitId], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicWideStatusBulkResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicWideStatusBulkResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadStatusesUnsubscribeAll(body: $body, channel: $channel, businessUnitId: $businessUnitId)->send();
     }
 
     /**
@@ -89,9 +85,7 @@ final class SubscriptionsApi
      */
     public function createStatusesBatchWrite(\Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchInputPublicStatusRequest|array $body): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatus
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/batch/write', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\BatchResponsePublicStatus::fromArray($response->json());
+        return $this->requests->createStatusesBatchWrite(body: $body)->send();
     }
 
     /**
@@ -102,9 +96,7 @@ final class SubscriptionsApi
      */
     public function listStatuse(string $subscriberIdString, string $channel, ?int $businessUnitId = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus
     {
-        $response = $this->transport->request('GET', '/communication-preferences/2026-09/statuses/' . rawurlencode((string) $subscriberIdString), ['channel' => $channel, 'businessUnitId' => $businessUnitId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus::fromArray($response->json());
+        return $this->requests->listStatuse(subscriberIdString: $subscriberIdString, channel: $channel, businessUnitId: $businessUnitId)->send();
     }
 
     /**
@@ -115,9 +107,7 @@ final class SubscriptionsApi
      */
     public function createStatuse(string $subscriberIdString, \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\PartialPublicStatusRequest|array $body): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/' . rawurlencode((string) $subscriberIdString), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus::fromArray($response->json());
+        return $this->requests->createStatuse(subscriberIdString: $subscriberIdString, body: $body)->send();
     }
 
     /**
@@ -128,9 +118,7 @@ final class SubscriptionsApi
      */
     public function listStatuseUnsubscribeAll(string $subscriberIdString, string $channel, ?int $businessUnitId = null, ?bool $verbose = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicWideStatus
     {
-        $response = $this->transport->request('GET', '/communication-preferences/2026-09/statuses/' . rawurlencode((string) $subscriberIdString) . '/unsubscribe-all', ['channel' => $channel, 'businessUnitId' => $businessUnitId, 'verbose' => $verbose], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicWideStatus::fromArray($response->json());
+        return $this->requests->listStatuseUnsubscribeAll(subscriberIdString: $subscriberIdString, channel: $channel, businessUnitId: $businessUnitId, verbose: $verbose)->send();
     }
 
     /**
@@ -141,8 +129,6 @@ final class SubscriptionsApi
      */
     public function createStatuseUnsubscribeAll(string $subscriberIdString, string $channel, ?int $businessUnitId = null, ?bool $verbose = null): \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus
     {
-        $response = $this->transport->request('POST', '/communication-preferences/2026-09/statuses/' . rawurlencode((string) $subscriberIdString) . '/unsubscribe-all', ['channel' => $channel, 'businessUnitId' => $businessUnitId, 'verbose' => $verbose], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\CommunicationPreferences\Subscriptions\Model\ActionResponseWithResultsPublicStatus::fromArray($response->json());
+        return $this->requests->createStatuseUnsubscribeAll(subscriberIdString: $subscriberIdString, channel: $channel, businessUnitId: $businessUnitId, verbose: $verbose)->send();
     }
 }

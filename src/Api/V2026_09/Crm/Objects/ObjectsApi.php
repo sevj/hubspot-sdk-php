@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Objects;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,13 +13,25 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ObjectsApi
 {
-    public function __construct(private readonly Transport $transport, private readonly string $objectType)
+    private readonly ObjectsRequests $requests;
+
+    public function __construct(Transport $transport, private readonly string $objectType)
     {
+        $this->requests = new ObjectsRequests($transport, $objectType);
     }
 
     public function objectType(): string
     {
         return $this->objectType;
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ObjectsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -34,9 +44,7 @@ final class ObjectsApi
      */
     public function list(?string $after = null, ?bool $archived = null, ?array $associations = null, ?int $limit = null, ?array $properties = null, ?array $propertiesWithHistory = null): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging
     {
-        $response = $this->transport->request('GET', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType), ['after' => $after, 'archived' => $archived, 'associations' => $associations, 'limit' => $limit, 'properties' => $properties, 'propertiesWithHistory' => $propertiesWithHistory], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, archived: $archived, associations: $associations, limit: $limit, properties: $properties, propertiesWithHistory: $propertiesWithHistory)->send();
     }
 
     /**
@@ -64,9 +72,7 @@ final class ObjectsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectInputForCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -77,7 +83,7 @@ final class ObjectsApi
      */
     public function batchArchive(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectId|array $body): void
     {
-        $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/batch/archive', [], $body);
+        $this->requests->batchArchive(body: $body)->send();
     }
 
     /**
@@ -89,12 +95,7 @@ final class ObjectsApi
      */
     public function batchCreate(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectBatchInputForCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreate(body: $body)->send();
     }
 
     /**
@@ -106,12 +107,7 @@ final class ObjectsApi
      */
     public function batchRead(\Sevj\HubSpot\Api\V2026_09\Model\BatchReadInputSimplePublicObjectId|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchRead(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -123,12 +119,7 @@ final class ObjectsApi
      */
     public function batchUpdate(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectBatchInput|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObject::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicObjectWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdate(body: $body)->send();
     }
 
     /**
@@ -140,12 +131,7 @@ final class ObjectsApi
      */
     public function batchUpsert(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectBatchInputUpsert|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicUpsertObject|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicUpsertObjectWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/batch/upsert', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicUpsertObject::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseSimplePublicUpsertObjectWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpsert(body: $body)->send();
     }
 
     /**
@@ -156,7 +142,7 @@ final class ObjectsApi
      */
     public function gdprDelete(\Sevj\HubSpot\Api\V2026_09\Model\PublicGdprDeleteInput|array $body): void
     {
-        $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/gdpr-delete', [], $body);
+        $this->requests->gdprDelete(body: $body)->send();
     }
 
     /**
@@ -167,9 +153,7 @@ final class ObjectsApi
      */
     public function merge(\Sevj\HubSpot\Api\V2026_09\Model\PublicMergeInput|array $body): \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/merge', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject::fromArray($response->json());
+        return $this->requests->merge(body: $body)->send();
     }
 
     /**
@@ -180,9 +164,7 @@ final class ObjectsApi
      */
     public function search(\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectSearchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject
     {
-        $response = $this->transport->request('POST', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/search', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject::fromArray($response->json());
+        return $this->requests->search(body: $body)->send();
     }
 
     /**
@@ -212,9 +194,7 @@ final class ObjectsApi
      */
     public function get(string $objectId, ?bool $archived = null, ?array $associations = null, ?string $idProperty = null, ?array $properties = null, ?array $propertiesWithHistory = null): \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectWithAssociations
     {
-        $response = $this->transport->request('GET', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId), ['archived' => $archived, 'associations' => $associations, 'idProperty' => $idProperty, 'properties' => $properties, 'propertiesWithHistory' => $propertiesWithHistory], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectWithAssociations::fromArray($response->json());
+        return $this->requests->get(objectId: $objectId, archived: $archived, associations: $associations, idProperty: $idProperty, properties: $properties, propertiesWithHistory: $propertiesWithHistory)->send();
     }
 
     /**
@@ -225,9 +205,7 @@ final class ObjectsApi
      */
     public function update(string $objectId, \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectInput|array $body, ?string $idProperty = null): \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject
     {
-        $response = $this->transport->request('PATCH', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId), ['idProperty' => $idProperty], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject::fromArray($response->json());
+        return $this->requests->update(objectId: $objectId, body: $body, idProperty: $idProperty)->send();
     }
 
     /**
@@ -237,7 +215,7 @@ final class ObjectsApi
      */
     public function delete(string $objectId): void
     {
-        $this->transport->request('DELETE', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId), [], null);
+        $this->requests->delete(objectId: $objectId)->send();
     }
 
     /**
@@ -247,9 +225,7 @@ final class ObjectsApi
      */
     public function listAssociations(string $objectId, string $toObjectType, ?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging
     {
-        $response = $this->transport->request('GET', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/' . rawurlencode((string) $toObjectType), ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging::fromArray($response->json());
+        return $this->requests->listAssociations(objectId: $objectId, toObjectType: $toObjectType, after: $after, limit: $limit)->send();
     }
 
     /**
@@ -273,9 +249,7 @@ final class ObjectsApi
      */
     public function associateDefault(string $objectId, string $toObjectType, string $toObjectId): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation
     {
-        $response = $this->transport->request('PUT', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/default/' . rawurlencode((string) $toObjectType) . '/' . rawurlencode((string) $toObjectId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation::fromArray($response->json());
+        return $this->requests->associateDefault(objectId: $objectId, toObjectType: $toObjectType, toObjectId: $toObjectId)->send();
     }
 
     /**
@@ -286,9 +260,7 @@ final class ObjectsApi
      */
     public function associate(string $objectId, string $toObjectType, string $toObjectId, array $body): \Sevj\HubSpot\Api\V2026_09\Model\LabelsBetweenObjectPair
     {
-        $response = $this->transport->request('PUT', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/' . rawurlencode((string) $toObjectType) . '/' . rawurlencode((string) $toObjectId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\LabelsBetweenObjectPair::fromArray($response->json());
+        return $this->requests->associate(objectId: $objectId, toObjectType: $toObjectType, toObjectId: $toObjectId, body: $body)->send();
     }
 
     /**
@@ -298,6 +270,6 @@ final class ObjectsApi
      */
     public function dissociate(string $objectId, string $toObjectType, string $toObjectId): void
     {
-        $this->transport->request('DELETE', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/' . rawurlencode((string) $toObjectType) . '/' . rawurlencode((string) $toObjectId), [], null);
+        $this->requests->dissociate(objectId: $objectId, toObjectType: $toObjectType, toObjectId: $toObjectId)->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Files\Files;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class FilesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly FilesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new FilesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): FilesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,9 +38,7 @@ final class FilesApi
      */
     public function upload(\Sevj\HubSpot\Runtime\File|array|null $file = null, ?string $charsetHunch = null, ?string $fileName = null, ?string $folderId = null, ?string $folderPath = null, string|array|null $options = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
     {
-        $response = $this->transport->request('POST', '/files/2026-09/files', [], ['file' => $file, 'charsetHunch' => $charsetHunch, 'fileName' => $fileName, 'folderId' => $folderId, 'folderPath' => $folderPath, 'options' => $options], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
+        return $this->requests->upload(file: $file, charsetHunch: $charsetHunch, fileName: $fileName, folderId: $folderId, folderPath: $folderPath, options: $options)->send();
     }
 
     /**
@@ -41,9 +49,7 @@ final class FilesApi
      */
     public function createFilesImportFromUrlAsync(\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\ImportFromUrlInput|array $body): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\ImportFromUrlTaskLocator
     {
-        $response = $this->transport->request('POST', '/files/2026-09/files/import-from-url/async', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\ImportFromUrlTaskLocator::fromArray($response->json());
+        return $this->requests->createFilesImportFromUrlAsync(body: $body)->send();
     }
 
     /**
@@ -53,9 +59,7 @@ final class FilesApi
      */
     public function getFilesImportFromUrlAsyncTaskStatus(string $taskId): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FileActionResponse
     {
-        $response = $this->transport->request('GET', '/files/2026-09/files/import-from-url/async/tasks/' . rawurlencode((string) $taskId) . '/status', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FileActionResponse::fromArray($response->json());
+        return $this->requests->getFilesImportFromUrlAsyncTaskStatus(taskId: $taskId)->send();
     }
 
     /**
@@ -69,9 +73,7 @@ final class FilesApi
      */
     public function searchFiles(?string $after = null, ?bool $allowsAnonymousAccess = null, ?string $before = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdAtGte = null, ?\DateTimeImmutable $createdAtLte = null, ?string $encoding = null, ?\DateTimeImmutable $expiresAt = null, ?\DateTimeImmutable $expiresAtGte = null, ?\DateTimeImmutable $expiresAtLte = null, ?string $extension = null, ?string $fileMd5 = null, ?int $height = null, ?int $heightGte = null, ?int $heightLte = null, ?int $idGte = null, ?int $idLte = null, ?array $ids = null, ?bool $isUsableInContent = null, ?int $limit = null, ?string $name = null, ?array $parentFolderIds = null, ?string $path = null, ?array $properties = null, ?int $size = null, ?int $sizeGte = null, ?int $sizeLte = null, ?array $sort = null, ?string $type = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedAtGte = null, ?\DateTimeImmutable $updatedAtLte = null, ?string $url = null, ?int $width = null, ?int $widthGte = null, ?int $widthLte = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile
     {
-        $response = $this->transport->request('GET', '/files/2026-09/files/search', ['after' => $after, 'allowsAnonymousAccess' => $allowsAnonymousAccess, 'before' => $before, 'createdAt' => $createdAt, 'createdAtGte' => $createdAtGte, 'createdAtLte' => $createdAtLte, 'encoding' => $encoding, 'expiresAt' => $expiresAt, 'expiresAtGte' => $expiresAtGte, 'expiresAtLte' => $expiresAtLte, 'extension' => $extension, 'fileMd5' => $fileMd5, 'height' => $height, 'heightGte' => $heightGte, 'heightLte' => $heightLte, 'idGte' => $idGte, 'idLte' => $idLte, 'ids' => $ids, 'isUsableInContent' => $isUsableInContent, 'limit' => $limit, 'name' => $name, 'parentFolderIds' => $parentFolderIds, 'path' => $path, 'properties' => $properties, 'size' => $size, 'sizeGte' => $sizeGte, 'sizeLte' => $sizeLte, 'sort' => $sort, 'type' => $type, 'updatedAt' => $updatedAt, 'updatedAtGte' => $updatedAtGte, 'updatedAtLte' => $updatedAtLte, 'url' => $url, 'width' => $width, 'widthGte' => $widthGte, 'widthLte' => $widthLte], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile::fromArray($response->json());
+        return $this->requests->searchFiles(after: $after, allowsAnonymousAccess: $allowsAnonymousAccess, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, encoding: $encoding, expiresAt: $expiresAt, expiresAtGte: $expiresAtGte, expiresAtLte: $expiresAtLte, extension: $extension, fileMd5: $fileMd5, height: $height, heightGte: $heightGte, heightLte: $heightLte, idGte: $idGte, idLte: $idLte, ids: $ids, isUsableInContent: $isUsableInContent, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, size: $size, sizeGte: $sizeGte, sizeLte: $sizeLte, sort: $sort, type: $type, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, url: $url, width: $width, widthGte: $widthGte, widthLte: $widthLte)->send();
     }
 
     /**
@@ -100,9 +102,7 @@ final class FilesApi
      */
     public function getFilesStat(string $path, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FileStat
     {
-        $response = $this->transport->request('GET', '/files/2026-09/files/stat/' . rawurlencode((string) $path), ['properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FileStat::fromArray($response->json());
+        return $this->requests->getFilesStat(path: $path, properties: $properties)->send();
     }
 
     /**
@@ -113,9 +113,7 @@ final class FilesApi
      */
     public function getFile(string $fileId, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
     {
-        $response = $this->transport->request('GET', '/files/2026-09/files/' . rawurlencode((string) $fileId), ['properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
+        return $this->requests->getFile(fileId: $fileId, properties: $properties)->send();
     }
 
     /**
@@ -127,9 +125,7 @@ final class FilesApi
      */
     public function replaceFile(string $fileId, \Sevj\HubSpot\Runtime\File|array|null $file = null, ?string $charsetHunch = null, string|array|null $options = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
     {
-        $response = $this->transport->request('PUT', '/files/2026-09/files/' . rawurlencode((string) $fileId), [], ['file' => $file, 'charsetHunch' => $charsetHunch, 'options' => $options], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
+        return $this->requests->replaceFile(fileId: $fileId, file: $file, charsetHunch: $charsetHunch, options: $options)->send();
     }
 
     /**
@@ -140,9 +136,7 @@ final class FilesApi
      */
     public function updateFile(string $fileId, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FileUpdateInput|array $body): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
     {
-        $response = $this->transport->request('PATCH', '/files/2026-09/files/' . rawurlencode((string) $fileId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
+        return $this->requests->updateFile(fileId: $fileId, body: $body)->send();
     }
 
     /**
@@ -152,7 +146,7 @@ final class FilesApi
      */
     public function deleteFile(string $fileId): void
     {
-        $this->transport->request('DELETE', '/files/2026-09/files/' . rawurlencode((string) $fileId), [], null);
+        $this->requests->deleteFile(fileId: $fileId)->send();
     }
 
     /**
@@ -162,7 +156,7 @@ final class FilesApi
      */
     public function getFileDownload(string $fileId): void
     {
-        $this->transport->request('GET', '/files/2026-09/files/' . rawurlencode((string) $fileId) . '/download', [], null);
+        $this->requests->getFileDownload(fileId: $fileId)->send();
     }
 
     /**
@@ -172,7 +166,7 @@ final class FilesApi
      */
     public function gdprFileDelete(string $fileId): void
     {
-        $this->transport->request('DELETE', '/files/2026-09/files/' . rawurlencode((string) $fileId) . '/gdpr-delete', [], null);
+        $this->requests->gdprFileDelete(fileId: $fileId)->send();
     }
 
     /**
@@ -183,9 +177,7 @@ final class FilesApi
      */
     public function getFileSignedUrl(string $fileId, ?int $expirationSeconds = null, ?string $size = null, ?bool $upscale = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\SignedUrl
     {
-        $response = $this->transport->request('GET', '/files/2026-09/files/' . rawurlencode((string) $fileId) . '/signed-url', ['expirationSeconds' => $expirationSeconds, 'size' => $size, 'upscale' => $upscale], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\SignedUrl::fromArray($response->json());
+        return $this->requests->getFileSignedUrl(fileId: $fileId, expirationSeconds: $expirationSeconds, size: $size, upscale: $upscale)->send();
     }
 
     /**
@@ -196,9 +188,7 @@ final class FilesApi
      */
     public function createFolders(\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderInput|array $body): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder
     {
-        $response = $this->transport->request('POST', '/files/2026-09/folders', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder::fromArray($response->json());
+        return $this->requests->createFolders(body: $body)->send();
     }
 
     /**
@@ -212,9 +202,7 @@ final class FilesApi
      */
     public function searchFolders(?string $after = null, ?string $before = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdAtGte = null, ?\DateTimeImmutable $createdAtLte = null, ?int $idGte = null, ?int $idLte = null, ?array $ids = null, ?int $limit = null, ?string $name = null, ?array $parentFolderIds = null, ?string $path = null, ?array $properties = null, ?array $sort = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedAtGte = null, ?\DateTimeImmutable $updatedAtLte = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder
     {
-        $response = $this->transport->request('GET', '/files/2026-09/folders/search', ['after' => $after, 'before' => $before, 'createdAt' => $createdAt, 'createdAtGte' => $createdAtGte, 'createdAtLte' => $createdAtLte, 'idGte' => $idGte, 'idLte' => $idLte, 'ids' => $ids, 'limit' => $limit, 'name' => $name, 'parentFolderIds' => $parentFolderIds, 'path' => $path, 'properties' => $properties, 'sort' => $sort, 'updatedAt' => $updatedAt, 'updatedAtGte' => $updatedAtGte, 'updatedAtLte' => $updatedAtLte], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder::fromArray($response->json());
+        return $this->requests->searchFolders(after: $after, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, idGte: $idGte, idLte: $idLte, ids: $ids, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, sort: $sort, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte)->send();
     }
 
     /**
@@ -243,9 +231,7 @@ final class FilesApi
      */
     public function getFolder(string $folderId, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder
     {
-        $response = $this->transport->request('GET', '/files/2026-09/folders/' . rawurlencode((string) $folderId), ['properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder::fromArray($response->json());
+        return $this->requests->getFolder(folderId: $folderId, properties: $properties)->send();
     }
 
     /**
@@ -256,9 +242,7 @@ final class FilesApi
      */
     public function updateFolder(string $folderId, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderUpdateInput|array $body): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder
     {
-        $response = $this->transport->request('PATCH', '/files/2026-09/folders/' . rawurlencode((string) $folderId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder::fromArray($response->json());
+        return $this->requests->updateFolder(folderId: $folderId, body: $body)->send();
     }
 
     /**
@@ -268,6 +252,6 @@ final class FilesApi
      */
     public function deleteFolder(string $folderId): void
     {
-        $this->transport->request('DELETE', '/files/2026-09/folders/' . rawurlencode((string) $folderId), [], null);
+        $this->requests->deleteFolder(folderId: $folderId)->send();
     }
 }

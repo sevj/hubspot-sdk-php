@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Events\SendEventCompletions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SendEventCompletionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SendEventCompletionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SendEventCompletionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SendEventCompletionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,7 +37,7 @@ final class SendEventCompletionsApi
      */
     public function send(\Sevj\HubSpot\Api\V2026_09\Events\SendEventCompletions\Model\BehavioralEventHttpCompletionRequest|array $body): void
     {
-        $this->transport->request('POST', '/events/2026-09/send', [], $body);
+        $this->requests->send(body: $body)->send();
     }
 
     /**
@@ -38,6 +48,6 @@ final class SendEventCompletionsApi
      */
     public function createSendBatch(\Sevj\HubSpot\Api\V2026_09\Events\SendEventCompletions\Model\BatchedBehavioralEventHttpCompletionRequest|array $body): void
     {
-        $this->transport->request('POST', '/events/2026-09/send/batch', [], $body);
+        $this->requests->createSendBatch(body: $body)->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Conversations\Conversations;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ConversationsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ConversationsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ConversationsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ConversationsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,12 +38,7 @@ final class ConversationsApi
      */
     public function batchReadActors(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\BatchResponsePublicActor|\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\BatchResponsePublicActorWithErrors
     {
-        $response = $this->transport->request('POST', '/conversations/conversations/2026-09/actors/batch/read', ['property' => $property], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\BatchResponsePublicActor::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\BatchResponsePublicActorWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadActors(body: $body, property: $property)->send();
     }
 
     /**
@@ -43,9 +48,7 @@ final class ConversationsApi
      */
     public function getActor(string $actorId, ?string $property = null): mixed
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/actors/' . rawurlencode((string) $actorId), ['property' => $property], null);
-
-        return $response->decoded();
+        return $this->requests->getActor(actorId: $actorId, property: $property)->send();
     }
 
     /**
@@ -58,9 +61,7 @@ final class ConversationsApi
      */
     public function listChannelAccounts(?string $after = null, ?bool $archived = null, ?array $channelId = null, ?int $defaultPageLength = null, ?array $inboxId = null, ?int $limit = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/channel-accounts', ['after' => $after, 'archived' => $archived, 'channelId' => $channelId, 'defaultPageLength' => $defaultPageLength, 'inboxId' => $inboxId, 'limit' => $limit, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount::fromArray($response->json());
+        return $this->requests->listChannelAccounts(after: $after, archived: $archived, channelId: $channelId, defaultPageLength: $defaultPageLength, inboxId: $inboxId, limit: $limit, sort: $sort)->send();
     }
 
     /**
@@ -87,9 +88,7 @@ final class ConversationsApi
      */
     public function getChannelAccount(int $channelAccountId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/channel-accounts/' . rawurlencode((string) $channelAccountId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount::fromArray($response->json());
+        return $this->requests->getChannelAccount(channelAccountId: $channelAccountId, archived: $archived)->send();
     }
 
     /**
@@ -100,9 +99,7 @@ final class ConversationsApi
      */
     public function listChannels(?string $after = null, ?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/channels', ['after' => $after, 'defaultPageLength' => $defaultPageLength, 'limit' => $limit, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel::fromArray($response->json());
+        return $this->requests->listChannels(after: $after, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort)->send();
     }
 
     /**
@@ -127,9 +124,7 @@ final class ConversationsApi
      */
     public function getChannel(int $channelId): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/channels/' . rawurlencode((string) $channelId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel::fromArray($response->json());
+        return $this->requests->getChannel(channelId: $channelId)->send();
     }
 
     /**
@@ -140,9 +135,7 @@ final class ConversationsApi
      */
     public function listInboxes(?string $after = null, ?bool $archived = null, ?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/inboxes', ['after' => $after, 'archived' => $archived, 'defaultPageLength' => $defaultPageLength, 'limit' => $limit, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox::fromArray($response->json());
+        return $this->requests->listInboxes(after: $after, archived: $archived, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort)->send();
     }
 
     /**
@@ -167,9 +160,7 @@ final class ConversationsApi
      */
     public function getInbox(int $inboxId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicInbox
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/inboxes/' . rawurlencode((string) $inboxId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicInbox::fromArray($response->json());
+        return $this->requests->getInbox(inboxId: $inboxId, archived: $archived)->send();
     }
 
     /**
@@ -183,9 +174,7 @@ final class ConversationsApi
      */
     public function listThreads(?string $after = null, ?bool $archived = null, ?int $associatedContactId = null, ?int $associatedTicketId = null, ?array $association = null, ?array $inboxId = null, ?\DateTimeImmutable $latestMessageTimestampAfter = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?string $threadStatus = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/threads', ['after' => $after, 'archived' => $archived, 'associatedContactId' => $associatedContactId, 'associatedTicketId' => $associatedTicketId, 'association' => $association, 'inboxId' => $inboxId, 'latestMessageTimestampAfter' => $latestMessageTimestampAfter, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'threadStatus' => $threadStatus], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging::fromArray($response->json());
+        return $this->requests->listThreads(after: $after, archived: $archived, associatedContactId: $associatedContactId, associatedTicketId: $associatedTicketId, association: $association, inboxId: $inboxId, latestMessageTimestampAfter: $latestMessageTimestampAfter, limit: $limit, property: $property, sort: $sort, threadStatus: $threadStatus)->send();
     }
 
     /**
@@ -214,9 +203,7 @@ final class ConversationsApi
      */
     public function getThread(int $threadId, ?bool $archived = null, ?array $association = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId), ['archived' => $archived, 'association' => $association, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread::fromArray($response->json());
+        return $this->requests->getThread(threadId: $threadId, archived: $archived, association: $association, property: $property)->send();
     }
 
     /**
@@ -227,9 +214,7 @@ final class ConversationsApi
      */
     public function updateThread(int $threadId, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThreadUpdateRequest|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread
     {
-        $response = $this->transport->request('PATCH', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread::fromArray($response->json());
+        return $this->requests->updateThread(threadId: $threadId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -239,7 +224,7 @@ final class ConversationsApi
      */
     public function deleteThread(int $threadId): void
     {
-        $this->transport->request('DELETE', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId), [], null);
+        $this->requests->deleteThread(threadId: $threadId)->send();
     }
 
     /**
@@ -250,9 +235,7 @@ final class ConversationsApi
      */
     public function updateThreadAssignee(int $threadId, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThreadAssignRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread
     {
-        $response = $this->transport->request('PUT', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/assignee', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread::fromArray($response->json());
+        return $this->requests->updateThreadAssignee(threadId: $threadId, body: $body)->send();
     }
 
     /**
@@ -262,7 +245,7 @@ final class ConversationsApi
      */
     public function deleteThreadAssignee(int $threadId): void
     {
-        $this->transport->request('DELETE', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/assignee', [], null);
+        $this->requests->deleteThreadAssignee(threadId: $threadId)->send();
     }
 
     /**
@@ -273,9 +256,7 @@ final class ConversationsApi
      */
     public function listThreadMessages(int $threadId, ?string $after = null, ?bool $archived = null, ?int $limit = null, ?string $property = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/messages', ['after' => $after, 'archived' => $archived, 'limit' => $limit, 'property' => $property, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging::fromArray($response->json());
+        return $this->requests->listThreadMessages(threadId: $threadId, after: $after, archived: $archived, limit: $limit, property: $property, sort: $sort)->send();
     }
 
     /**
@@ -300,9 +281,7 @@ final class ConversationsApi
      */
     public function createThreadMessage(int $threadId, mixed $body): mixed
     {
-        $response = $this->transport->request('POST', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/messages', [], $body);
-
-        return $response->decoded();
+        return $this->requests->createThreadMessage(threadId: $threadId, body: $body)->send();
     }
 
     /**
@@ -312,9 +291,7 @@ final class ConversationsApi
      */
     public function getThreadMessage(int $threadId, string $messageId, ?string $property = null): mixed
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/messages/' . rawurlencode((string) $messageId), ['property' => $property], null);
-
-        return $response->decoded();
+        return $this->requests->getThreadMessage(threadId: $threadId, messageId: $messageId, property: $property)->send();
     }
 
     /**
@@ -324,8 +301,6 @@ final class ConversationsApi
      */
     public function getThreadMessageOriginalContent(int $threadId, string $messageId, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicMessageContent
     {
-        $response = $this->transport->request('GET', '/conversations/conversations/2026-09/threads/' . rawurlencode((string) $threadId) . '/messages/' . rawurlencode((string) $messageId) . '/original-content', ['property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicMessageContent::fromArray($response->json());
+        return $this->requests->getThreadMessageOriginalContent(threadId: $threadId, messageId: $messageId, property: $property)->send();
     }
 }

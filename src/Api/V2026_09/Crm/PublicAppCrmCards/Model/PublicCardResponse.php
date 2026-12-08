@@ -37,7 +37,7 @@ final class PublicCardResponse implements Model
             return new self(
                 id: $data['id'] ?? null,
                 actions: Hydrator::model($data['actions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardActions::class),
-                auditHistory: Hydrator::list($data['auditHistory'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardAuditResponse::class)),
+                auditHistory: Hydrator::models($data['auditHistory'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardAuditResponse::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 display: Hydrator::model($data['display'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardDisplayBody::class),
                 fetch: Hydrator::model($data['fetch'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardFetchBody::class),

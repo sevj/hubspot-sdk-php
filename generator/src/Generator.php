@@ -37,7 +37,7 @@ final class Generator
         $apiEmitter = new ApiEmitter($types, $version, $this->overrides);
         $operations = 0;
         foreach ($apis as $fqcn => $api) {
-            $files[$fqcn] = $apiEmitter->emit($api);
+            $files += $apiEmitter->emit($api);
             $operations += count($api->operations);
         }
         $files += (new ClientEmitter($version, $versionNs))->emit($apis);

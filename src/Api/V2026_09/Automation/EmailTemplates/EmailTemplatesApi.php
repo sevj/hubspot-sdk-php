@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class EmailTemplatesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly EmailTemplatesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new EmailTemplatesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): EmailTemplatesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class EmailTemplatesApi
      */
     public function list(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging
     {
-        $response = $this->transport->request('GET', '/automation/email-templates/2026-09', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class EmailTemplatesApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplateInput|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate
     {
-        $response = $this->transport->request('POST', '/automation/email-templates/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class EmailTemplatesApi
      */
     public function listFolders(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging
     {
-        $response = $this->transport->request('GET', '/automation/email-templates/2026-09/folders', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging::fromArray($response->json());
+        return $this->requests->listFolders(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -91,9 +95,7 @@ final class EmailTemplatesApi
      */
     public function get(int $templateId): \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate
     {
-        $response = $this->transport->request('GET', '/automation/email-templates/2026-09/' . rawurlencode((string) $templateId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate::fromArray($response->json());
+        return $this->requests->get(templateId: $templateId)->send();
     }
 
     /**
@@ -104,8 +106,6 @@ final class EmailTemplatesApi
      */
     public function update(int $templateId, \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplateUpdate|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate
     {
-        $response = $this->transport->request('PATCH', '/automation/email-templates/2026-09/' . rawurlencode((string) $templateId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\PublicTemplate::fromArray($response->json());
+        return $this->requests->update(templateId: $templateId, body: $body)->send();
     }
 }

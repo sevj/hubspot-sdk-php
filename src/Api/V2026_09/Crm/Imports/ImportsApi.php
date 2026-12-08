@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Imports;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ImportsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ImportsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ImportsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ImportsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ImportsApi
      */
     public function list(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/crm/imports/2026-09', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportResponseForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -54,9 +62,7 @@ final class ImportsApi
      */
     public function create(\Sevj\HubSpot\Runtime\File|array|null $files = null, string|array|null $importRequest = null): \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportResponse
     {
-        $response = $this->transport->request('POST', '/crm/imports/2026-09', [], ['files' => $files, 'importRequest' => $importRequest], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportResponse::fromArray($response->json());
+        return $this->requests->create(files: $files, importRequest: $importRequest)->send();
     }
 
     /**
@@ -66,9 +72,7 @@ final class ImportsApi
      */
     public function get(int $importId): \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportResponse
     {
-        $response = $this->transport->request('GET', '/crm/imports/2026-09/' . rawurlencode((string) $importId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicImportResponse::fromArray($response->json());
+        return $this->requests->get(importId: $importId)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class ImportsApi
      */
     public function cancel(int $importId): \Sevj\HubSpot\Api\V2026_09\Model\ActionResponse
     {
-        $response = $this->transport->request('POST', '/crm/imports/2026-09/' . rawurlencode((string) $importId) . '/cancel', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\ActionResponse::fromArray($response->json());
+        return $this->requests->cancel(importId: $importId)->send();
     }
 
     /**
@@ -90,9 +92,7 @@ final class ImportsApi
      */
     public function listErrors(int $importId, ?string $after = null, ?bool $includeErrorMessage = null, ?bool $includeRowData = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportErrorForwardPaging
     {
-        $response = $this->transport->request('GET', '/crm/imports/2026-09/' . rawurlencode((string) $importId) . '/errors', ['after' => $after, 'includeErrorMessage' => $includeErrorMessage, 'includeRowData' => $includeRowData, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\CollectionResponsePublicImportErrorForwardPaging::fromArray($response->json());
+        return $this->requests->listErrors(importId: $importId, after: $after, includeErrorMessage: $includeErrorMessage, includeRowData: $includeRowData, limit: $limit)->send();
     }
 
     /**

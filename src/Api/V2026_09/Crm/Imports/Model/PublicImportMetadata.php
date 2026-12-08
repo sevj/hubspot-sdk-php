@@ -34,7 +34,7 @@ final class PublicImportMetadata implements Model
             return new self(
                 counters: $data['counters'] ?? null,
                 fileIds: $data['fileIds'] ?? null,
-                objectLists: Hydrator::list($data['objectLists'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicObjectListRecord::class)),
+                objectLists: Hydrator::models($data['objectLists'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Imports\Model\PublicObjectListRecord::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

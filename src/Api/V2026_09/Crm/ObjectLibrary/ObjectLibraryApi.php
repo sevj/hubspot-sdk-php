@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ObjectLibraryApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ObjectLibraryRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ObjectLibraryRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ObjectLibraryRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ObjectLibraryApi
      */
     public function listEnablements(): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\Model\PortalObjectTypeEnablementPublicResponse
     {
-        $response = $this->transport->request('GET', '/crm/object-library/2026-09/enablement', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\Model\PortalObjectTypeEnablementPublicResponse::fromArray($response->json());
+        return $this->requests->listEnablements()->send();
     }
 
     /**
@@ -38,8 +46,6 @@ final class ObjectLibraryApi
      */
     public function getEnablement(string $objectTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\Model\ObjectTypeEnablementPublicResponse
     {
-        $response = $this->transport->request('GET', '/crm/object-library/2026-09/enablement/' . rawurlencode((string) $objectTypeId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\Model\ObjectTypeEnablementPublicResponse::fromArray($response->json());
+        return $this->requests->getEnablement(objectTypeId: $objectTypeId)->send();
     }
 }

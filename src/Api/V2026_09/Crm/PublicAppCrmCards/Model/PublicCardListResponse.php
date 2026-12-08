@@ -28,7 +28,7 @@ final class PublicCardListResponse implements Model
     {
         try {
             return new self(
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\PublicCardResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

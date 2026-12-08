@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PublicAppFeatureFlagsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PublicAppFeatureFlagsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PublicAppFeatureFlagsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PublicAppFeatureFlagsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function getFlagsAll(int $appId): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagsForAppResponse
     {
-        $response = $this->transport->request('GET', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/all', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagsForAppResponse::fromArray($response->json());
+        return $this->requests->getFlagsAll(appId: $appId)->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function getFlag(int $appId, string $flagName): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse
     {
-        $response = $this->transport->request('GET', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse::fromArray($response->json());
+        return $this->requests->getFlag(appId: $appId, flagName: $flagName)->send();
     }
 
     /**
@@ -51,9 +57,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function updateFlag(int $appId, string $flagName, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagPutRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse
     {
-        $response = $this->transport->request('PUT', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse::fromArray($response->json());
+        return $this->requests->updateFlag(appId: $appId, flagName: $flagName, body: $body)->send();
     }
 
     /**
@@ -63,9 +67,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function deleteFlag(int $appId, string $flagName): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse
     {
-        $response = $this->transport->request('DELETE', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\FlagResponse::fromArray($response->json());
+        return $this->requests->deleteFlag(appId: $appId, flagName: $flagName)->send();
     }
 
     /**
@@ -75,9 +77,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function getFlagPortals(int $appId, string $flagName, ?int $limit = null, ?int $startPortalId = null): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse
     {
-        $response = $this->transport->request('GET', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals', ['limit' => $limit, 'startPortalId' => $startPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse::fromArray($response->json());
+        return $this->requests->getFlagPortals(appId: $appId, flagName: $flagName, limit: $limit, startPortalId: $startPortalId)->send();
     }
 
     /**
@@ -88,9 +88,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function batchDeleteFlagPortals(int $appId, string $flagName, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchDeleteRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse
     {
-        $response = $this->transport->request('POST', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals/batch/delete', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse::fromArray($response->json());
+        return $this->requests->batchDeleteFlagPortals(appId: $appId, flagName: $flagName, body: $body)->send();
     }
 
     /**
@@ -101,9 +99,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function batchUpsertFlagPortals(int $appId, string $flagName, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchPutRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse
     {
-        $response = $this->transport->request('POST', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals/batch/upsert', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateBatchResponse::fromArray($response->json());
+        return $this->requests->batchUpsertFlagPortals(appId: $appId, flagName: $flagName, body: $body)->send();
     }
 
     /**
@@ -113,9 +109,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function getFlagPortal(int $appId, string $flagName, int $portalId): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse
     {
-        $response = $this->transport->request('GET', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals/' . rawurlencode((string) $portalId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse::fromArray($response->json());
+        return $this->requests->getFlagPortal(appId: $appId, flagName: $flagName, portalId: $portalId)->send();
     }
 
     /**
@@ -126,9 +120,7 @@ final class PublicAppFeatureFlagsApi
      */
     public function updateFlagPortal(int $appId, string $flagName, int $portalId, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStatePutRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse
     {
-        $response = $this->transport->request('PUT', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals/' . rawurlencode((string) $portalId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse::fromArray($response->json());
+        return $this->requests->updateFlagPortal(appId: $appId, flagName: $flagName, portalId: $portalId, body: $body)->send();
     }
 
     /**
@@ -138,8 +130,6 @@ final class PublicAppFeatureFlagsApi
      */
     public function deleteFlagPortal(int $appId, string $flagName, int $portalId): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse
     {
-        $response = $this->transport->request('DELETE', '/feature-flags/2026-09/' . rawurlencode((string) $appId) . '/flags/' . rawurlencode((string) $flagName) . '/portals/' . rawurlencode((string) $portalId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\Model\PortalFlagStateResponse::fromArray($response->json());
+        return $this->requests->deleteFlagPortal(appId: $appId, flagName: $flagName, portalId: $portalId)->send();
     }
 }

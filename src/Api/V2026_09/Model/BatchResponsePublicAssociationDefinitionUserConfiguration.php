@@ -38,7 +38,7 @@ final class BatchResponsePublicAssociationDefinitionUserConfiguration implements
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
                 links: $data['links'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUserConfiguration::class),
                 startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
                 status: $data['status'] ?? null,
             );

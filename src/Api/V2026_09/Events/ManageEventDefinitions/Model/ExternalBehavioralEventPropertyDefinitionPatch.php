@@ -34,7 +34,7 @@ final class ExternalBehavioralEventPropertyDefinitionPatch implements Model
                 displayOrder: $data['displayOrder'] ?? null,
                 hidden: $data['hidden'] ?? null,
                 label: $data['label'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

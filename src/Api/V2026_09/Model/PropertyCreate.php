@@ -64,7 +64,7 @@ final class PropertyCreate implements Model
                 hasUniqueValue: $data['hasUniqueValue'] ?? null,
                 hidden: $data['hidden'] ?? null,
                 numberDisplayHint: $data['numberDisplayHint'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\OptionInput::class),
                 referencedObjectType: $data['referencedObjectType'] ?? null,
                 showCurrencySymbol: $data['showCurrencySymbol'] ?? null,
                 textDisplayHint: $data['textDisplayHint'] ?? null,

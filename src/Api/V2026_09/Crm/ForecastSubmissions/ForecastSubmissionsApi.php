@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ForecastSubmissionsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ForecastSubmissionsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ForecastSubmissionsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ForecastSubmissionsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ForecastSubmissionsApi
      */
     public function listEvents(?string $after = null, ?int $limit = null, ?int $occurredAfter = null, ?int $occurredBefore = null): \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\CollectionResponseForecastSubmissionEventForwardPaging
     {
-        $response = $this->transport->request('GET', '/forecast-submissions/2026-09/events', ['after' => $after, 'limit' => $limit, 'occurredAfter' => $occurredAfter, 'occurredBefore' => $occurredBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\CollectionResponseForecastSubmissionEventForwardPaging::fromArray($response->json());
+        return $this->requests->listEvents(after: $after, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore)->send();
     }
 
     /**

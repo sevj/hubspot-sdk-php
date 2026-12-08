@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Posts;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PostsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PostsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PostsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PostsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,9 +38,7 @@ final class PostsApi
      */
     public function getAuthorsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getAuthorsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -42,9 +50,7 @@ final class PostsApi
      */
     public function getAuthorsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/authors/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getAuthorsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,9 +61,7 @@ final class PostsApi
      */
     public function listPosts(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging::fromArray($response->json());
+        return $this->requests->listPosts(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -83,9 +87,7 @@ final class PostsApi
      */
     public function createPost(\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->createPost(body: $body)->send();
     }
 
     /**
@@ -96,9 +98,7 @@ final class PostsApi
      */
     public function batchArchivePosts(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors::fromArray($response->json());
+        return $this->requests->batchArchivePosts(body: $body)->send();
     }
 
     /**
@@ -110,12 +110,7 @@ final class PostsApi
      */
     public function batchCreatePosts(\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchInputBlogPost|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost|\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreatePosts(body: $body)->send();
     }
 
     /**
@@ -127,12 +122,7 @@ final class PostsApi
      */
     public function batchReadPosts(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost|\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/batch/read', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadPosts(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -144,12 +134,7 @@ final class PostsApi
      */
     public function batchUpdatePosts(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputJsonNode|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost|\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/batch/update', ['archived' => $archived], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPost::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BatchResponseBlogPostWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdatePosts(body: $body, archived: $archived)->send();
     }
 
     /**
@@ -160,9 +145,7 @@ final class PostsApi
      */
     public function clonePosts(\Sevj\HubSpot\Api\V2026_09\Model\ContentCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->clonePosts(body: $body)->send();
     }
 
     /**
@@ -174,9 +157,7 @@ final class PostsApi
      */
     public function getPostsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getPostsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -188,9 +169,7 @@ final class PostsApi
      */
     public function getPostsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getPostsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -201,7 +180,7 @@ final class PostsApi
      */
     public function attachPostsToLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\AttachToLangPrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/multi-language/attach-to-lang-group', [], $body);
+        $this->requests->attachPostsToLangGroup(body: $body)->send();
     }
 
     /**
@@ -212,9 +191,7 @@ final class PostsApi
      */
     public function createPostsLanguageVariation(\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPostLanguageCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/multi-language/create-language-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->createPostsLanguageVariation(body: $body)->send();
     }
 
     /**
@@ -225,7 +202,7 @@ final class PostsApi
      */
     public function detachPostsFromLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\DetachFromLangGroupRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/multi-language/detach-from-lang-group', [], $body);
+        $this->requests->detachPostsFromLangGroup(body: $body)->send();
     }
 
     /**
@@ -236,7 +213,7 @@ final class PostsApi
      */
     public function setPostsNewLangPrimary(\Sevj\HubSpot\Api\V2026_09\Model\SetNewLanguagePrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('PUT', '/cms/blogs/2026-09/posts/multi-language/set-new-lang-primary', [], $body);
+        $this->requests->setPostsNewLangPrimary(body: $body)->send();
     }
 
     /**
@@ -247,7 +224,7 @@ final class PostsApi
      */
     public function updatePostsLanguages(\Sevj\HubSpot\Api\V2026_09\Model\UpdateLanguagesRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/multi-language/update-languages', [], $body);
+        $this->requests->updatePostsLanguages(body: $body)->send();
     }
 
     /**
@@ -258,7 +235,7 @@ final class PostsApi
      */
     public function schedulePosts(\Sevj\HubSpot\Api\V2026_09\Model\ContentScheduleRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/schedule', [], $body);
+        $this->requests->schedulePosts(body: $body)->send();
     }
 
     /**
@@ -268,9 +245,7 @@ final class PostsApi
      */
     public function getPost(string $objectId, ?bool $archived = null, ?string $property = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId), ['archived' => $archived, 'property' => $property], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->getPost(objectId: $objectId, archived: $archived, property: $property)->send();
     }
 
     /**
@@ -281,9 +256,7 @@ final class PostsApi
      */
     public function updatePost(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('PATCH', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->updatePost(objectId: $objectId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -293,7 +266,7 @@ final class PostsApi
      */
     public function deletePost(string $objectId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId), ['archived' => $archived], null);
+        $this->requests->deletePost(objectId: $objectId, archived: $archived)->send();
     }
 
     /**
@@ -303,9 +276,7 @@ final class PostsApi
      */
     public function getPostDraft(string $objectId): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->getPostDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -316,9 +287,7 @@ final class PostsApi
      */
     public function updatePostDraft(string $objectId, \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('PATCH', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->updatePostDraft(objectId: $objectId, body: $body)->send();
     }
 
     /**
@@ -328,7 +297,7 @@ final class PostsApi
      */
     public function pushLivePostDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/draft/push-live', [], null);
+        $this->requests->pushLivePostDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -338,7 +307,7 @@ final class PostsApi
      */
     public function resetPostDraft(string $objectId): void
     {
-        $this->transport->request('POST', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/draft/reset', [], null);
+        $this->requests->resetPostDraft(objectId: $objectId)->send();
     }
 
     /**
@@ -348,9 +317,7 @@ final class PostsApi
      */
     public function listPostRevisions(string $objectId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion::fromArray($response->json());
+        return $this->requests->listPostRevisions(objectId: $objectId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -374,9 +341,7 @@ final class PostsApi
      */
     public function getPostRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPostVersion
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPostVersion::fromArray($response->json());
+        return $this->requests->getPostRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -386,9 +351,7 @@ final class PostsApi
      */
     public function restorePostRevision(string $objectId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->restorePostRevision(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -398,9 +361,7 @@ final class PostsApi
      */
     public function restorePostRevisionToDraft(string $objectId, int $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
-        $response = $this->transport->request('POST', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore-to-draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json());
+        return $this->requests->restorePostRevisionToDraft(objectId: $objectId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -412,9 +373,7 @@ final class PostsApi
      */
     public function getTagsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/tags/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getTagsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -426,8 +385,6 @@ final class PostsApi
      */
     public function getTagsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
     {
-        $response = $this->transport->request('GET', '/cms/blogs/2026-09/tags/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return $response->json();
+        return $this->requests->getTagsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 }

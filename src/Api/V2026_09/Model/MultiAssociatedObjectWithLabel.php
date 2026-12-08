@@ -29,7 +29,7 @@ final class MultiAssociatedObjectWithLabel implements Model
     {
         try {
             return new self(
-                associationTypes: Hydrator::list($data['associationTypes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpecWithLabel::class)),
+                associationTypes: Hydrator::models($data['associationTypes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpecWithLabel::class),
                 toObjectId: $data['toObjectId'] ?? null,
             );
         } catch (\TypeError $e) {

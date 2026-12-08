@@ -37,7 +37,7 @@ final class PublicPipelineStagePermissions implements Model
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 objectTypeId: $data['objectTypeId'] ?? null,
                 pipelineId: $data['pipelineId'] ?? null,
-                stages: Hydrator::list($data['stages'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermission::class)),
+                stages: Hydrator::models($data['stages'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermission::class),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {

@@ -26,7 +26,7 @@ final class PublicPipelineStagePermissionsUpdateRequest implements Model
     {
         try {
             return new self(
-                stages: Hydrator::list($data['stages'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermissionRequest::class)),
+                stages: Hydrator::models($data['stages'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\Model\PublicStagePermissionRequest::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

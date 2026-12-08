@@ -30,7 +30,7 @@ final class EventVisibilityResponse implements Model
         try {
             return new self(
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
-                visibilitySettings: Hydrator::list($data['visibilitySettings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange::class)),
+                visibilitySettings: Hydrator::models($data['visibilitySettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

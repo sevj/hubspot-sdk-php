@@ -110,7 +110,7 @@ final class InboundDbObjectType implements Model
                 readScopeName: $data['readScopeName'] ?? null,
                 requiredProperties: $data['requiredProperties'] ?? null,
                 restorable: $data['restorable'] ?? null,
-                scopeMappings: Hydrator::list($data['scopeMappings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ScopeMapping::class)),
+                scopeMappings: Hydrator::models($data['scopeMappings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ScopeMapping::class),
                 secondaryDisplayLabelPropertyNames: $data['secondaryDisplayLabelPropertyNames'] ?? null,
                 singularForm: $data['singularForm'] ?? null,
                 status: $data['status'] ?? null,

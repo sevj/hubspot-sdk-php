@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\AppUninstalls;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class AppUninstallsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly AppUninstallsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new AppUninstallsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): AppUninstallsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,6 +36,6 @@ final class AppUninstallsApi
      */
     public function deleteExternalInstall(): void
     {
-        $this->transport->request('DELETE', '/appinstalls/2026-09/external-install', [], null);
+        $this->requests->deleteExternalInstall()->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class MarketingEventsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly MarketingEventsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new MarketingEventsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): MarketingEventsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class MarketingEventsApi
      */
     public function list(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -52,9 +60,7 @@ final class MarketingEventsApi
      */
     public function listAssociatedListsByExternalId(string $externalAccountId, string $externalEventId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalPublicList
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $externalAccountId) . '/' . rawurlencode((string) $externalEventId) . '/lists', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalPublicList::fromArray($response->json());
+        return $this->requests->listAssociatedListsByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId)->send();
     }
 
     /**
@@ -64,7 +70,7 @@ final class MarketingEventsApi
      */
     public function associateListByExternalId(string $externalAccountId, string $externalEventId, string $listId): void
     {
-        $this->transport->request('PUT', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $externalAccountId) . '/' . rawurlencode((string) $externalEventId) . '/lists/' . rawurlencode((string) $listId), [], null);
+        $this->requests->associateListByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId, listId: $listId)->send();
     }
 
     /**
@@ -74,7 +80,7 @@ final class MarketingEventsApi
      */
     public function dissociateListByExternalId(string $externalAccountId, string $externalEventId, string $listId): void
     {
-        $this->transport->request('DELETE', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $externalAccountId) . '/' . rawurlencode((string) $externalEventId) . '/lists/' . rawurlencode((string) $listId), [], null);
+        $this->requests->dissociateListByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId, listId: $listId)->send();
     }
 
     /**
@@ -84,9 +90,7 @@ final class MarketingEventsApi
      */
     public function listAssociatedLists(string $marketingEventId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalPublicList
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $marketingEventId) . '/lists', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalPublicList::fromArray($response->json());
+        return $this->requests->listAssociatedLists(marketingEventId: $marketingEventId)->send();
     }
 
     /**
@@ -96,7 +100,7 @@ final class MarketingEventsApi
      */
     public function associateList(string $marketingEventId, string $listId): void
     {
-        $this->transport->request('PUT', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $marketingEventId) . '/lists/' . rawurlencode((string) $listId), [], null);
+        $this->requests->associateList(marketingEventId: $marketingEventId, listId: $listId)->send();
     }
 
     /**
@@ -106,7 +110,7 @@ final class MarketingEventsApi
      */
     public function dissociateList(string $marketingEventId, string $listId): void
     {
-        $this->transport->request('DELETE', '/marketing/marketing-events/2026-09/associations/' . rawurlencode((string) $marketingEventId) . '/lists/' . rawurlencode((string) $listId), [], null);
+        $this->requests->dissociateList(marketingEventId: $marketingEventId, listId: $listId)->send();
     }
 
     /**
@@ -117,9 +121,7 @@ final class MarketingEventsApi
      */
     public function recordAttendanceByExternalId(string $externalEventId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventSubscriber|array $body, ?string $externalAccountId = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberVidResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/attendance/' . rawurlencode((string) $externalEventId) . '/' . rawurlencode((string) $subscriberState) . '/create', ['externalAccountId' => $externalAccountId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberVidResponse::fromArray($response->json());
+        return $this->requests->recordAttendanceByExternalId(externalEventId: $externalEventId, subscriberState: $subscriberState, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -130,9 +132,7 @@ final class MarketingEventsApi
      */
     public function recordAttendanceByEmailAndExternalId(string $externalEventId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventEmailSubscriber|array $body, ?string $externalAccountId = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberEmailResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/attendance/' . rawurlencode((string) $externalEventId) . '/' . rawurlencode((string) $subscriberState) . '/email-create', ['externalAccountId' => $externalAccountId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberEmailResponse::fromArray($response->json());
+        return $this->requests->recordAttendanceByEmailAndExternalId(externalEventId: $externalEventId, subscriberState: $subscriberState, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -143,7 +143,7 @@ final class MarketingEventsApi
      */
     public function batchArchive(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventPublicObjectIdDeleteRequest|array $body): void
     {
-        $this->transport->request('POST', '/marketing/marketing-events/2026-09/batch/archive', [], $body);
+        $this->requests->batchArchive(body: $body)->send();
     }
 
     /**
@@ -155,12 +155,7 @@ final class MarketingEventsApi
      */
     public function batchUpdate(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventPublicUpdateRequestFullV2|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponseV2|\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponseV2WithErrors
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponseV2::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponseV2WithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdate(body: $body)->send();
     }
 
     /**
@@ -171,9 +166,7 @@ final class MarketingEventsApi
      */
     public function createEvents(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventCreateRequestParams|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/events', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse::fromArray($response->json());
+        return $this->requests->createEvents(body: $body)->send();
     }
 
     /**
@@ -184,7 +177,7 @@ final class MarketingEventsApi
      */
     public function deleteEvents(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventExternalUniqueIdentifier|array $body): void
     {
-        $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/delete', [], $body);
+        $this->requests->deleteEvents(body: $body)->send();
     }
 
     /**
@@ -194,9 +187,7 @@ final class MarketingEventsApi
      */
     public function searchEvents(string $q): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseSearchPublicResponseWrapperNoPaging
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/events/search', ['q' => $q], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseSearchPublicResponseWrapperNoPaging::fromArray($response->json());
+        return $this->requests->searchEvents(q: $q)->send();
     }
 
     /**
@@ -207,9 +198,7 @@ final class MarketingEventsApi
      */
     public function upsertEvents(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventCreateRequestParams|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/upsert', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseMarketingEventPublicDefaultResponse::fromArray($response->json());
+        return $this->requests->upsertEvents(body: $body)->send();
     }
 
     /**
@@ -219,9 +208,7 @@ final class MarketingEventsApi
      */
     public function getEvent(string $externalEventId, string $externalAccountId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicReadResponse
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId), ['externalAccountId' => $externalAccountId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicReadResponse::fromArray($response->json());
+        return $this->requests->getEvent(externalEventId: $externalEventId, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -232,9 +219,7 @@ final class MarketingEventsApi
      */
     public function replaceEvent(string $externalEventId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventCreateRequestParams|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponse
     {
-        $response = $this->transport->request('PUT', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponse::fromArray($response->json());
+        return $this->requests->replaceEvent(externalEventId: $externalEventId, body: $body)->send();
     }
 
     /**
@@ -245,9 +230,7 @@ final class MarketingEventsApi
      */
     public function updateEvent(string $externalEventId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventUpdateRequestParams|array $body, string $externalAccountId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponse
     {
-        $response = $this->transport->request('PATCH', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId), ['externalAccountId' => $externalAccountId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponse::fromArray($response->json());
+        return $this->requests->updateEvent(externalEventId: $externalEventId, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -257,7 +240,7 @@ final class MarketingEventsApi
      */
     public function deleteEvent(string $externalEventId, string $externalAccountId): void
     {
-        $this->transport->request('DELETE', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId), ['externalAccountId' => $externalAccountId], null);
+        $this->requests->deleteEvent(externalEventId: $externalEventId, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -267,9 +250,7 @@ final class MarketingEventsApi
      */
     public function cancelEvent(string $externalEventId, string $externalAccountId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId) . '/cancel', ['externalAccountId' => $externalAccountId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse::fromArray($response->json());
+        return $this->requests->cancelEvent(externalEventId: $externalEventId, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -280,9 +261,7 @@ final class MarketingEventsApi
      */
     public function completeEvent(string $externalEventId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventCompleteRequestParams|array $body, string $externalAccountId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId) . '/complete', ['externalAccountId' => $externalAccountId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventDefaultResponse::fromArray($response->json());
+        return $this->requests->completeEvent(externalEventId: $externalEventId, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -293,7 +272,7 @@ final class MarketingEventsApi
      */
     public function emailEventUpsert(string $externalEventId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventEmailSubscriber|array $body, string $externalAccountId): void
     {
-        $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId) . '/' . rawurlencode((string) $subscriberState) . '/email-upsert', ['externalAccountId' => $externalAccountId], $body);
+        $this->requests->emailEventUpsert(externalEventId: $externalEventId, subscriberState: $subscriberState, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -304,7 +283,7 @@ final class MarketingEventsApi
      */
     public function upsertEvent(string $externalEventId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventSubscriber|array $body, string $externalAccountId): void
     {
-        $this->transport->request('POST', '/marketing/marketing-events/2026-09/events/' . rawurlencode((string) $externalEventId) . '/' . rawurlencode((string) $subscriberState) . '/upsert', ['externalAccountId' => $externalAccountId], $body);
+        $this->requests->upsertEvent(externalEventId: $externalEventId, subscriberState: $subscriberState, body: $body, externalAccountId: $externalAccountId)->send();
     }
 
     /**
@@ -314,9 +293,7 @@ final class MarketingEventsApi
      */
     public function listParticipationsContactBreakdown(string $contactIdentifier, ?string $after = null, ?int $limit = null, ?string $state = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/participations/contacts/' . rawurlencode((string) $contactIdentifier) . '/breakdown', ['after' => $after, 'limit' => $limit, 'state' => $state], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown::fromArray($response->json());
+        return $this->requests->listParticipationsContactBreakdown(contactIdentifier: $contactIdentifier, after: $after, limit: $limit, state: $state)->send();
     }
 
     /**
@@ -340,9 +317,7 @@ final class MarketingEventsApi
      */
     public function getParticipationsByExternalId(string $externalAccountId, string $externalEventId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AttendanceCounters
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/participations/' . rawurlencode((string) $externalAccountId) . '/' . rawurlencode((string) $externalEventId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AttendanceCounters::fromArray($response->json());
+        return $this->requests->getParticipationsByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId)->send();
     }
 
     /**
@@ -352,9 +327,7 @@ final class MarketingEventsApi
      */
     public function listParticipationBreakdownByExternalId(string $externalAccountId, string $externalEventId, ?string $after = null, ?string $contactIdentifier = null, ?int $limit = null, ?string $state = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/participations/' . rawurlencode((string) $externalAccountId) . '/' . rawurlencode((string) $externalEventId) . '/breakdown', ['after' => $after, 'contactIdentifier' => $contactIdentifier, 'limit' => $limit, 'state' => $state], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown::fromArray($response->json());
+        return $this->requests->listParticipationBreakdownByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId, after: $after, contactIdentifier: $contactIdentifier, limit: $limit, state: $state)->send();
     }
 
     /**
@@ -378,9 +351,7 @@ final class MarketingEventsApi
      */
     public function getParticipations(int $marketingEventId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AttendanceCounters
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/participations/' . rawurlencode((string) $marketingEventId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\AttendanceCounters::fromArray($response->json());
+        return $this->requests->getParticipations(marketingEventId: $marketingEventId)->send();
     }
 
     /**
@@ -390,9 +361,7 @@ final class MarketingEventsApi
      */
     public function listParticipationBreakdown(int $marketingEventId, ?string $after = null, ?string $contactIdentifier = null, ?int $limit = null, ?string $state = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/participations/' . rawurlencode((string) $marketingEventId) . '/breakdown', ['after' => $after, 'contactIdentifier' => $contactIdentifier, 'limit' => $limit, 'state' => $state], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown::fromArray($response->json());
+        return $this->requests->listParticipationBreakdown(marketingEventId: $marketingEventId, after: $after, contactIdentifier: $contactIdentifier, limit: $limit, state: $state)->send();
     }
 
     /**
@@ -416,9 +385,7 @@ final class MarketingEventsApi
      */
     public function getSettings(int $appId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\EventDetailSettings
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $appId) . '/settings', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\EventDetailSettings::fromArray($response->json());
+        return $this->requests->getSettings(appId: $appId)->send();
     }
 
     /**
@@ -429,9 +396,7 @@ final class MarketingEventsApi
      */
     public function createSetting(int $appId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\EventDetailSettingsUrl|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\EventDetailSettings
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $appId) . '/settings', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\EventDetailSettings::fromArray($response->json());
+        return $this->requests->createSetting(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -441,9 +406,7 @@ final class MarketingEventsApi
      */
     public function listIdentifiers(string $externalEventId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalMarketingEventIdentifiersResponse
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $externalEventId) . '/identifiers', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalMarketingEventIdentifiersResponse::fromArray($response->json());
+        return $this->requests->listIdentifiers(externalEventId: $externalEventId)->send();
     }
 
     /**
@@ -453,9 +416,7 @@ final class MarketingEventsApi
      */
     public function get(string $objectId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicReadResponseV2
     {
-        $response = $this->transport->request('GET', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $objectId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicReadResponseV2::fromArray($response->json());
+        return $this->requests->get(objectId: $objectId)->send();
     }
 
     /**
@@ -466,9 +427,7 @@ final class MarketingEventsApi
      */
     public function update(string $objectId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicUpdateRequestV2|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponseV2
     {
-        $response = $this->transport->request('PATCH', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $objectId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\MarketingEventPublicDefaultResponseV2::fromArray($response->json());
+        return $this->requests->update(objectId: $objectId, body: $body)->send();
     }
 
     /**
@@ -478,7 +437,7 @@ final class MarketingEventsApi
      */
     public function delete(string $objectId): void
     {
-        $this->transport->request('DELETE', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $objectId), [], null);
+        $this->requests->delete(objectId: $objectId)->send();
     }
 
     /**
@@ -489,9 +448,7 @@ final class MarketingEventsApi
      */
     public function recordAttendance(string $objectId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventSubscriber|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberVidResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $objectId) . '/attendance/' . rawurlencode((string) $subscriberState) . '/create', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberVidResponse::fromArray($response->json());
+        return $this->requests->recordAttendance(objectId: $objectId, subscriberState: $subscriberState, body: $body)->send();
     }
 
     /**
@@ -502,8 +459,6 @@ final class MarketingEventsApi
      */
     public function recordAttendanceByEmail(string $objectId, string $subscriberState, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchInputMarketingEventEmailSubscriber|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberEmailResponse
     {
-        $response = $this->transport->request('POST', '/marketing/marketing-events/2026-09/' . rawurlencode((string) $objectId) . '/attendance/' . rawurlencode((string) $subscriberState) . '/email-create', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\BatchResponseSubscriberEmailResponse::fromArray($response->json());
+        return $this->requests->recordAttendanceByEmail(objectId: $objectId, subscriberState: $subscriberState, body: $body)->send();
     }
 }

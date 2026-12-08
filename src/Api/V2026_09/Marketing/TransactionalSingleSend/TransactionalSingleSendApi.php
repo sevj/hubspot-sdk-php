@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TransactionalSingleSendApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TransactionalSingleSendRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TransactionalSingleSendRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TransactionalSingleSendRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class TransactionalSingleSendApi
      */
     public function sendSingleEmail(\Sevj\HubSpot\Api\V2026_09\Model\PublicSingleSendRequestEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\EmailSendStatusView
     {
-        $response = $this->transport->request('POST', '/marketing/transactional/2026-09/single-email/send', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\EmailSendStatusView::fromArray($response->json());
+        return $this->requests->sendSingleEmail(body: $body)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class TransactionalSingleSendApi
      */
     public function listSmtpTokens(?string $after = null, ?string $campaignName = null, ?string $emailCampaignId = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging
     {
-        $response = $this->transport->request('GET', '/marketing/transactional/2026-09/smtp-tokens', ['after' => $after, 'campaignName' => $campaignName, 'emailCampaignId' => $emailCampaignId, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging::fromArray($response->json());
+        return $this->requests->listSmtpTokens(after: $after, campaignName: $campaignName, emailCampaignId: $emailCampaignId, limit: $limit)->send();
     }
 
     /**
@@ -66,9 +72,7 @@ final class TransactionalSingleSendApi
      */
     public function createSmtpToken(\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenRequestEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView
     {
-        $response = $this->transport->request('POST', '/marketing/transactional/2026-09/smtp-tokens', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView::fromArray($response->json());
+        return $this->requests->createSmtpToken(body: $body)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class TransactionalSingleSendApi
      */
     public function getSmtpToken(string $tokenId): \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView
     {
-        $response = $this->transport->request('GET', '/marketing/transactional/2026-09/smtp-tokens/' . rawurlencode((string) $tokenId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView::fromArray($response->json());
+        return $this->requests->getSmtpToken(tokenId: $tokenId)->send();
     }
 
     /**
@@ -90,7 +92,7 @@ final class TransactionalSingleSendApi
      */
     public function deleteSmtpToken(string $tokenId): void
     {
-        $this->transport->request('DELETE', '/marketing/transactional/2026-09/smtp-tokens/' . rawurlencode((string) $tokenId), [], null);
+        $this->requests->deleteSmtpToken(tokenId: $tokenId)->send();
     }
 
     /**
@@ -100,8 +102,6 @@ final class TransactionalSingleSendApi
      */
     public function passwordSmtpTokenReset(string $tokenId): \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView
     {
-        $response = $this->transport->request('POST', '/marketing/transactional/2026-09/smtp-tokens/' . rawurlencode((string) $tokenId) . '/password-reset', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\SmtpApiTokenView::fromArray($response->json());
+        return $this->requests->passwordSmtpTokenReset(tokenId: $tokenId)->send();
     }
 }

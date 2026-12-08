@@ -28,7 +28,7 @@ final class Filter implements Model
     {
         try {
             return new self(
-                conditions: Hydrator::list($data['conditions'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Condition::class)),
+                conditions: Hydrator::models($data['conditions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Condition::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

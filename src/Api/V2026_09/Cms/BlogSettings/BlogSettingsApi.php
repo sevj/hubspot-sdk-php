@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class BlogSettingsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly BlogSettingsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new BlogSettingsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): BlogSettingsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class BlogSettingsApi
      */
     public function listSettings(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlog
     {
-        $response = $this->transport->request('GET', '/cms/blog-settings/2026-09/settings', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlog::fromArray($response->json());
+        return $this->requests->listSettings(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -55,7 +63,7 @@ final class BlogSettingsApi
      */
     public function attachSettingsToLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\AttachToLangPrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blog-settings/2026-09/settings/multi-language/attach-to-lang-group', [], $body);
+        $this->requests->attachSettingsToLangGroup(body: $body)->send();
     }
 
     /**
@@ -66,9 +74,7 @@ final class BlogSettingsApi
      */
     public function createSettingsLanguageVariation(\Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\BlogLanguageCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog
     {
-        $response = $this->transport->request('POST', '/cms/blog-settings/2026-09/settings/multi-language/create-language-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog::fromArray($response->json());
+        return $this->requests->createSettingsLanguageVariation(body: $body)->send();
     }
 
     /**
@@ -79,7 +85,7 @@ final class BlogSettingsApi
      */
     public function detachSettingsFromLangGroup(\Sevj\HubSpot\Api\V2026_09\Model\DetachFromLangGroupRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blog-settings/2026-09/settings/multi-language/detach-from-lang-group', [], $body);
+        $this->requests->detachSettingsFromLangGroup(body: $body)->send();
     }
 
     /**
@@ -90,7 +96,7 @@ final class BlogSettingsApi
      */
     public function setSettingsNewLangPrimary(\Sevj\HubSpot\Api\V2026_09\Model\SetNewLanguagePrimaryRequestVnext|array $body): void
     {
-        $this->transport->request('PUT', '/cms/blog-settings/2026-09/settings/multi-language/set-new-lang-primary', [], $body);
+        $this->requests->setSettingsNewLangPrimary(body: $body)->send();
     }
 
     /**
@@ -101,7 +107,7 @@ final class BlogSettingsApi
      */
     public function updateSettingsLanguages(\Sevj\HubSpot\Api\V2026_09\Model\UpdateLanguagesRequestVnext|array $body): void
     {
-        $this->transport->request('POST', '/cms/blog-settings/2026-09/settings/multi-language/update-languages', [], $body);
+        $this->requests->updateSettingsLanguages(body: $body)->send();
     }
 
     /**
@@ -111,9 +117,7 @@ final class BlogSettingsApi
      */
     public function getSetting(string $blogId): \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog
     {
-        $response = $this->transport->request('GET', '/cms/blog-settings/2026-09/settings/' . rawurlencode((string) $blogId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\Blog::fromArray($response->json());
+        return $this->requests->getSetting(blogId: $blogId)->send();
     }
 
     /**
@@ -123,9 +127,7 @@ final class BlogSettingsApi
      */
     public function listSettingRevisions(string $blogId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlogVersion
     {
-        $response = $this->transport->request('GET', '/cms/blog-settings/2026-09/settings/' . rawurlencode((string) $blogId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\CollectionResponseWithTotalBlogVersion::fromArray($response->json());
+        return $this->requests->listSettingRevisions(blogId: $blogId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -149,8 +151,6 @@ final class BlogSettingsApi
      */
     public function getSettingRevision(string $blogId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\BlogVersion
     {
-        $response = $this->transport->request('GET', '/cms/blog-settings/2026-09/settings/' . rawurlencode((string) $blogId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\BlogSettings\Model\BlogVersion::fromArray($response->json());
+        return $this->requests->getSettingRevision(blogId: $blogId, revisionId: $revisionId)->send();
     }
 }

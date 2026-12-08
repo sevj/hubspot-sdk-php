@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\DealSplits;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class DealSplitsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly DealSplitsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new DealSplitsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): DealSplitsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,12 +38,7 @@ final class DealSplitsApi
      */
     public function read(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicObjectId|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplits|\Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplitsWithErrors
     {
-        $response = $this->transport->request('POST', '/deal-splits/2026-09/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplits::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplitsWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->read(body: $body)->send();
     }
 
     /**
@@ -45,11 +50,6 @@ final class DealSplitsApi
      */
     public function upsert(\Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\PublicDealSplitsBatchCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplits|\Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplitsWithErrors
     {
-        $response = $this->transport->request('POST', '/deal-splits/2026-09/batch/upsert', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplits::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\Model\BatchResponseDealToDealSplitsWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->upsert(body: $body)->send();
     }
 }

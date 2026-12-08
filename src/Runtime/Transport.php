@@ -10,6 +10,7 @@ use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Sevj\HubSpot\Runtime\Auth\Authenticator;
 use Sevj\HubSpot\Runtime\Exception\ApiException;
@@ -55,11 +56,25 @@ final class Transport
     }
 
     /**
+     * Builds and sends a request.
+     *
      * @param array<string, mixed> $query null values are dropped
      * @param mixed $body a Model, an array, a string (text/plain) or null
      * @param string $contentType one of the Body::* content types
      */
     public function request(string $method, string $path, array $query = [], mixed $body = null, string $contentType = Body::JSON): Response
+    {
+        return $this->send($this->build($method, $path, $query, $body, $contentType));
+    }
+
+    /**
+     * Builds an authenticated request without sending it.
+     *
+     * @param array<string, mixed> $query null values are dropped
+     * @param mixed $body a Model, an array, a string (text/plain) or null
+     * @param string $contentType one of the Body::* content types
+     */
+    public function build(string $method, string $path, array $query = [], mixed $body = null, string $contentType = Body::JSON): RequestInterface
     {
         $request = $this->requestFactory
             ->createRequest($method, rtrim($this->baseUri, '/') . $path . Query::build($query))
@@ -71,7 +86,7 @@ final class Transport
             $request = $request->withHeader('Content-Type', $type)->withBody($stream);
         }
 
-        return $this->send($this->authenticator->authenticate($request));
+        return $this->authenticator->authenticate($request);
     }
 
     public function send(RequestInterface $request): Response
@@ -82,6 +97,15 @@ final class Transport
             throw new TransportException($e->getMessage(), 0, $e);
         }
 
+        return $this->handle($request, $psr);
+    }
+
+    /**
+     * Processes a response to a request built by this transport, whoever sent it: runs the onResponse()
+     * listeners, then throws a typed ApiException for error statuses.
+     */
+    public function handle(RequestInterface $request, ResponseInterface $psr): Response
+    {
         $response = new Response($psr);
         if ($this->responseListeners !== []) {
             $state = $response->rateLimit();

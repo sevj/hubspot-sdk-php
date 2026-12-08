@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class WebhooksJournalApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly WebhooksJournalRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new WebhooksJournalRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): WebhooksJournalRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class WebhooksJournalApi
      */
     public function listJournalLocalBatchEarliest(int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/batch/earliest/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalLocalBatchEarliest(count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class WebhooksJournalApi
      */
     public function listJournalLocalBatchLatest(int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/batch/latest/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalLocalBatchLatest(count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -52,12 +58,7 @@ final class WebhooksJournalApi
      */
     public function batchReadJournalLocal(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/webhooks-journal/journal-local/2026-09/batch/read', ['installPortalId' => $installPortalId], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadJournalLocal(body: $body, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -67,9 +68,7 @@ final class WebhooksJournalApi
      */
     public function listJournalLocalBatchNext(string $offset, int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/batch/' . rawurlencode((string) $offset) . '/next/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalLocalBatchNext(offset: $offset, count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -79,9 +78,7 @@ final class WebhooksJournalApi
      */
     public function getJournalLocalEarliest(?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/earliest', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalLocalEarliest(installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -91,9 +88,7 @@ final class WebhooksJournalApi
      */
     public function getJournalLocalLatest(?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/latest', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalLocalLatest(installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -103,9 +98,7 @@ final class WebhooksJournalApi
      */
     public function getJournalLocalOffsetNext(string $offset, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/offset/' . rawurlencode((string) $offset) . '/next', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalLocalOffsetNext(offset: $offset, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -115,9 +108,7 @@ final class WebhooksJournalApi
      */
     public function getJournalLocalStatus(string $statusId): \Sevj\HubSpot\Api\V2026_09\Model\SnapshotStatusResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal-local/2026-09/status/' . rawurlencode((string) $statusId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SnapshotStatusResponse::fromArray($response->json());
+        return $this->requests->getJournalLocalStatus(statusId: $statusId)->send();
     }
 
     /**
@@ -127,9 +118,7 @@ final class WebhooksJournalApi
      */
     public function listJournalBatchEarliest(int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/batch/earliest/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalBatchEarliest(count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -139,9 +128,7 @@ final class WebhooksJournalApi
      */
     public function listJournalBatchLatest(int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/batch/latest/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalBatchLatest(count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -153,12 +140,7 @@ final class WebhooksJournalApi
      */
     public function batchReadJournal(\Sevj\HubSpot\Api\V2026_09\Model\BatchInputString|array $body, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/webhooks-journal/journal/2026-09/batch/read', ['installPortalId' => $installPortalId], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadJournal(body: $body, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -168,9 +150,7 @@ final class WebhooksJournalApi
      */
     public function listJournalBatchNext(string $offset, int $count, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/batch/' . rawurlencode((string) $offset) . '/next/' . rawurlencode((string) $count), ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseJournalFetchResponse::fromArray($response->json());
+        return $this->requests->listJournalBatchNext(offset: $offset, count: $count, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -180,9 +160,7 @@ final class WebhooksJournalApi
      */
     public function getJournalEarliest(?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/earliest', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalEarliest(installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -192,9 +170,7 @@ final class WebhooksJournalApi
      */
     public function getJournalLatest(?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/latest', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalLatest(installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -204,9 +180,7 @@ final class WebhooksJournalApi
      */
     public function getJournalOffsetNext(string $offset, ?int $installPortalId = null): \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/offset/' . rawurlencode((string) $offset) . '/next', ['installPortalId' => $installPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\JournalFetchResponse::fromArray($response->json());
+        return $this->requests->getJournalOffsetNext(offset: $offset, installPortalId: $installPortalId)->send();
     }
 
     /**
@@ -216,9 +190,7 @@ final class WebhooksJournalApi
      */
     public function getJournalStatus(string $statusId): \Sevj\HubSpot\Api\V2026_09\Model\SnapshotStatusResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/journal/2026-09/status/' . rawurlencode((string) $statusId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\SnapshotStatusResponse::fromArray($response->json());
+        return $this->requests->getJournalStatus(statusId: $statusId)->send();
     }
 
     /**
@@ -229,9 +201,7 @@ final class WebhooksJournalApi
      */
     public function createSnapshotsCrm(\Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotBatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotBatchResponse
     {
-        $response = $this->transport->request('POST', '/webhooks-journal/snapshots/2026-09/crm', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotBatchResponse::fromArray($response->json());
+        return $this->requests->createSnapshotsCrm(body: $body)->send();
     }
 
     /**
@@ -241,9 +211,7 @@ final class WebhooksJournalApi
      */
     public function listSubscriptions(): \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\CollectionResponseSubscriptionResponseNoPaging
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/subscriptions/2026-09', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\CollectionResponseSubscriptionResponseNoPaging::fromArray($response->json());
+        return $this->requests->listSubscriptions()->send();
     }
 
     /**
@@ -253,9 +221,7 @@ final class WebhooksJournalApi
      */
     public function createSubscription(mixed $body): \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\SubscriptionResponse
     {
-        $response = $this->transport->request('POST', '/webhooks-journal/subscriptions/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\SubscriptionResponse::fromArray($response->json());
+        return $this->requests->createSubscription(body: $body)->send();
     }
 
     /**
@@ -266,9 +232,7 @@ final class WebhooksJournalApi
      */
     public function createSubscriptionsFilters(\Sevj\HubSpot\Api\V2026_09\Model\FilterCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\FilterCreateResponse
     {
-        $response = $this->transport->request('POST', '/webhooks-journal/subscriptions/2026-09/filters', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\FilterCreateResponse::fromArray($response->json());
+        return $this->requests->createSubscriptionsFilters(body: $body)->send();
     }
 
     /**
@@ -279,9 +243,7 @@ final class WebhooksJournalApi
      */
     public function listSubscriptionsFiltersSubscription(int $subscriptionId): array
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/subscriptions/2026-09/filters/subscription/' . rawurlencode((string) $subscriptionId), [], null);
-
-        return Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\FilterResponse::class)) ?? [];
+        return $this->requests->listSubscriptionsFiltersSubscription(subscriptionId: $subscriptionId)->send();
     }
 
     /**
@@ -291,9 +253,7 @@ final class WebhooksJournalApi
      */
     public function getSubscriptionsFilter(int $filterId): \Sevj\HubSpot\Api\V2026_09\Model\FilterResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/subscriptions/2026-09/filters/' . rawurlencode((string) $filterId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\FilterResponse::fromArray($response->json());
+        return $this->requests->getSubscriptionsFilter(filterId: $filterId)->send();
     }
 
     /**
@@ -303,7 +263,7 @@ final class WebhooksJournalApi
      */
     public function deleteSubscriptionsFilter(int $filterId): void
     {
-        $this->transport->request('DELETE', '/webhooks-journal/subscriptions/2026-09/filters/' . rawurlencode((string) $filterId), [], null);
+        $this->requests->deleteSubscriptionsFilter(filterId: $filterId)->send();
     }
 
     /**
@@ -313,7 +273,7 @@ final class WebhooksJournalApi
      */
     public function deleteSubscriptionsPortal(int $portalId): void
     {
-        $this->transport->request('DELETE', '/webhooks-journal/subscriptions/2026-09/portals/' . rawurlencode((string) $portalId), [], null);
+        $this->requests->deleteSubscriptionsPortal(portalId: $portalId)->send();
     }
 
     /**
@@ -323,9 +283,7 @@ final class WebhooksJournalApi
      */
     public function getSubscription(int $subscriptionId): \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\SubscriptionResponse
     {
-        $response = $this->transport->request('GET', '/webhooks-journal/subscriptions/2026-09/' . rawurlencode((string) $subscriptionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\WebhooksJournal\WebhooksJournal\Model\SubscriptionResponse::fromArray($response->json());
+        return $this->requests->getSubscription(subscriptionId: $subscriptionId)->send();
     }
 
     /**
@@ -335,6 +293,6 @@ final class WebhooksJournalApi
      */
     public function deleteSubscription(int $subscriptionId): void
     {
-        $this->transport->request('DELETE', '/webhooks-journal/subscriptions/2026-09/' . rawurlencode((string) $subscriptionId), [], null);
+        $this->requests->deleteSubscription(subscriptionId: $subscriptionId)->send();
     }
 }

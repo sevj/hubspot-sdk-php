@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\Teams;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TeamsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TeamsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TeamsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TeamsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class TeamsApi
      */
     public function list(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/settings/teams/2026-09', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class TeamsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse
     {
-        $response = $this->transport->request('POST', '/settings/teams/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class TeamsApi
      */
     public function get(string $teamId): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse
     {
-        $response = $this->transport->request('GET', '/settings/teams/2026-09/' . rawurlencode((string) $teamId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse::fromArray($response->json());
+        return $this->requests->get(teamId: $teamId)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class TeamsApi
      */
     public function update(string $teamId, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse
     {
-        $response = $this->transport->request('PATCH', '/settings/teams/2026-09/' . rawurlencode((string) $teamId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamResponse::fromArray($response->json());
+        return $this->requests->update(teamId: $teamId, body: $body)->send();
     }
 
     /**
@@ -90,7 +92,7 @@ final class TeamsApi
      */
     public function delete(string $teamId): void
     {
-        $this->transport->request('DELETE', '/settings/teams/2026-09/' . rawurlencode((string) $teamId), [], null);
+        $this->requests->delete(teamId: $teamId)->send();
     }
 
     /**
@@ -100,9 +102,7 @@ final class TeamsApi
      */
     public function listMembers(string $teamId, ?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/settings/teams/2026-09/' . rawurlencode((string) $teamId) . '/members', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging::fromArray($response->json());
+        return $this->requests->listMembers(teamId: $teamId, after: $after, limit: $limit)->send();
     }
 
     /**
@@ -127,9 +127,7 @@ final class TeamsApi
      */
     public function createMember(string $teamId, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberAssignment|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberResponse
     {
-        $response = $this->transport->request('POST', '/settings/teams/2026-09/' . rawurlencode((string) $teamId) . '/members', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberResponse::fromArray($response->json());
+        return $this->requests->createMember(teamId: $teamId, body: $body)->send();
     }
 
     /**
@@ -140,9 +138,7 @@ final class TeamsApi
      */
     public function createMembersBatch(string $teamId, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\BatchInputTeamMemberAssignment|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\BatchResponseTeamMemberResponse
     {
-        $response = $this->transport->request('POST', '/settings/teams/2026-09/' . rawurlencode((string) $teamId) . '/members/batch', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\BatchResponseTeamMemberResponse::fromArray($response->json());
+        return $this->requests->createMembersBatch(teamId: $teamId, body: $body)->send();
     }
 
     /**
@@ -153,6 +149,6 @@ final class TeamsApi
      */
     public function deleteMember(string $teamId, string $userId, ?string $type = null): void
     {
-        $this->transport->request('DELETE', '/settings/teams/2026-09/' . rawurlencode((string) $teamId) . '/members/' . rawurlencode((string) $userId), ['type' => $type], null);
+        $this->requests->deleteMember(teamId: $teamId, userId: $userId, type: $type)->send();
     }
 }

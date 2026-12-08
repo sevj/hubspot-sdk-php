@@ -28,7 +28,7 @@ final class PublicAssociationMultiArchive implements Model
         try {
             return new self(
                 from: Hydrator::model($data['from'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId::class),
-                to: Hydrator::list($data['to'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId::class)),
+                to: Hydrator::models($data['to'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectId::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

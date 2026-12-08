@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class LimitsTrackingApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly LimitsTrackingRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new LimitsTrackingRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): LimitsTrackingRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class LimitsTrackingApi
      */
     public function listAssociationsLabels(?string $fromObjectTypeId = null, ?string $toObjectTypeId = null): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseAssociationLabelLimitResponseNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/associations/labels', ['fromObjectTypeId' => $fromObjectTypeId, 'toObjectTypeId' => $toObjectTypeId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseAssociationLabelLimitResponseNoPaging::fromArray($response->json());
+        return $this->requests->listAssociationsLabels(fromObjectTypeId: $fromObjectTypeId, toObjectTypeId: $toObjectTypeId)->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class LimitsTrackingApi
      */
     public function listAssociationsRecordsFrom(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseObjectTypeNearOrAtAssociationLimitNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/associations/records/from', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseObjectTypeNearOrAtAssociationLimitNoPaging::fromArray($response->json());
+        return $this->requests->listAssociationsRecordsFrom()->send();
     }
 
     /**
@@ -50,9 +56,7 @@ final class LimitsTrackingApi
      */
     public function listAssociationsRecordTo(string $fromObjectTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseObjectTypeNearOrAtAssociationLimitNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/associations/records/' . rawurlencode((string) $fromObjectTypeId) . '/to', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CollectionResponseObjectTypeNearOrAtAssociationLimitNoPaging::fromArray($response->json());
+        return $this->requests->listAssociationsRecordTo(fromObjectTypeId: $fromObjectTypeId)->send();
     }
 
     /**
@@ -62,9 +66,7 @@ final class LimitsTrackingApi
      */
     public function getAssociationsRecord(string $fromObjectTypeId, string $toObjectTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AssociationRecordLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/associations/records/' . rawurlencode((string) $fromObjectTypeId) . '/' . rawurlencode((string) $toObjectTypeId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\AssociationRecordLimitResponse::fromArray($response->json());
+        return $this->requests->getAssociationsRecord(fromObjectTypeId: $fromObjectTypeId, toObjectTypeId: $toObjectTypeId)->send();
     }
 
     /**
@@ -74,9 +76,7 @@ final class LimitsTrackingApi
      */
     public function getCalculatedProperties(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CalculatedPropertyLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/calculated-properties', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CalculatedPropertyLimitResponse::fromArray($response->json());
+        return $this->requests->getCalculatedProperties()->send();
     }
 
     /**
@@ -86,9 +86,7 @@ final class LimitsTrackingApi
      */
     public function getCustomObjectTypes(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomObjectLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/custom-object-types', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomObjectLimitResponse::fromArray($response->json());
+        return $this->requests->getCustomObjectTypes()->send();
     }
 
     /**
@@ -98,9 +96,7 @@ final class LimitsTrackingApi
      */
     public function getCustomProperties(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomPropertyLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/custom-properties', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\CustomPropertyLimitResponse::fromArray($response->json());
+        return $this->requests->getCustomProperties()->send();
     }
 
     /**
@@ -110,9 +106,7 @@ final class LimitsTrackingApi
      */
     public function getPipelines(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\PipelineLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/pipelines', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\PipelineLimitResponse::fromArray($response->json());
+        return $this->requests->getPipelines()->send();
     }
 
     /**
@@ -122,8 +116,6 @@ final class LimitsTrackingApi
      */
     public function getRecords(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\RecordLimitResponse
     {
-        $response = $this->transport->request('GET', '/crm/limits/2026-09/records', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\Model\RecordLimitResponse::fromArray($response->json());
+        return $this->requests->getRecords()->send();
     }
 }

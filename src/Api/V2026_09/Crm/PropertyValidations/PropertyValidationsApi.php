@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PropertyValidationsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PropertyValidationsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PropertyValidationsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PropertyValidationsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PropertyValidationsApi
      */
     public function listForObjectType(string $objectTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\CollectionResponsePublicPropertyValidationRuleMapNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/property-validations/2026-09/' . rawurlencode((string) $objectTypeId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\CollectionResponsePublicPropertyValidationRuleMapNoPaging::fromArray($response->json());
+        return $this->requests->listForObjectType(objectTypeId: $objectTypeId)->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class PropertyValidationsApi
      */
     public function listForProperty(string $objectTypeId, string $propertyName): \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\CollectionResponsePublicPropertyValidationRuleNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/property-validations/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $propertyName), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\CollectionResponsePublicPropertyValidationRuleNoPaging::fromArray($response->json());
+        return $this->requests->listForProperty(objectTypeId: $objectTypeId, propertyName: $propertyName)->send();
     }
 
     /**
@@ -50,9 +56,7 @@ final class PropertyValidationsApi
      */
     public function getRuleType(string $objectTypeId, string $propertyName, string $ruleType): \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule
     {
-        $response = $this->transport->request('GET', '/crm/property-validations/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $propertyName) . '/rule-type/' . rawurlencode((string) $ruleType), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRule::fromArray($response->json());
+        return $this->requests->getRuleType(objectTypeId: $objectTypeId, propertyName: $propertyName, ruleType: $ruleType)->send();
     }
 
     /**
@@ -63,6 +67,6 @@ final class PropertyValidationsApi
      */
     public function updateRuleType(string $objectTypeId, string $propertyName, string $ruleType, \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\Model\PublicPropertyValidationRuleUpdate|array $body): void
     {
-        $this->transport->request('PUT', '/crm/property-validations/2026-09/' . rawurlencode((string) $objectTypeId) . '/' . rawurlencode((string) $propertyName) . '/rule-type/' . rawurlencode((string) $ruleType), [], $body);
+        $this->requests->updateRuleType(objectTypeId: $objectTypeId, propertyName: $propertyName, ruleType: $ruleType, body: $body)->send();
     }
 }

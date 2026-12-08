@@ -31,7 +31,7 @@ final class Gradient implements Model
         try {
             return new self(
                 angle: Hydrator::model($data['angle'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Angle::class),
-                colors: Hydrator::list($data['colors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ColorStop::class)),
+                colors: Hydrator::models($data['colors'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ColorStop::class),
                 sideOrCorner: Hydrator::model($data['sideOrCorner'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\SideOrCorner::class),
             );
         } catch (\TypeError $e) {

@@ -39,7 +39,7 @@ final class PublicListFolder implements Model
             return new self(
                 id: $data['id'] ?? null,
                 childLists: $data['childLists'] ?? null,
-                childNodes: Hydrator::list($data['childNodes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder::class)),
+                childNodes: Hydrator::models($data['childNodes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\PublicListFolder::class),
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 name: $data['name'] ?? null,
                 parentFolderId: $data['parentFolderId'] ?? null,

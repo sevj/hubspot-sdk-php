@@ -31,7 +31,7 @@ final class PipelineInput implements Model
             return new self(
                 displayOrder: $data['displayOrder'] ?? null,
                 label: $data['label'] ?? null,
-                stages: Hydrator::list($data['stages'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStageInput::class)),
+                stages: Hydrator::models($data['stages'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStageInput::class),
                 pipelineId: $data['pipelineId'] ?? null,
             );
         } catch (\TypeError $e) {

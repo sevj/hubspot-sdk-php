@@ -30,7 +30,7 @@ final class CollectionResponseTeamMemberResponseForwardPaging implements Model
         try {
             return new self(
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ForwardPaging::class),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberResponse::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

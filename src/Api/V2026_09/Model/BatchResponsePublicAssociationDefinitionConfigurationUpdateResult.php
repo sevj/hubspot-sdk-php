@@ -38,7 +38,7 @@ final class BatchResponsePublicAssociationDefinitionConfigurationUpdateResult im
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
                 links: $data['links'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionConfigurationUpdateResult::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionConfigurationUpdateResult::class),
                 startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
                 status: $data['status'] ?? null,
             );

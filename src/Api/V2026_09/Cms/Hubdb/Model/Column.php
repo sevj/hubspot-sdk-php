@@ -18,8 +18,8 @@ final class Column implements Model
 {
     /**
      * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId>|null $foreignIds
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId|null>|null $foreignIdsById
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId|null>|null $foreignIdsByName
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId>|null $foreignIdsById
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId>|null $foreignIdsByName
      * @param list<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Option>|null $options
      * @param 'BOOLEAN'|'CODE'|'COMPOSITE'|'CTA'|'CURRENCY'|'DATE'|'DATETIME'|'EMBED'|'FILE'|'FOREIGN_ID'|'HUBSPOT_VIDEO'|'IMAGE'|'JSON'|'LOCATION'|'MULTISELECT'|'NULL'|'NUMBER'|'RICHTEXT'|'SELECT'|'TEXT'|'URL'|'VIDEO'|null $type
      */
@@ -58,14 +58,14 @@ final class Column implements Model
                 deleted: $data['deleted'] ?? null,
                 description: $data['description'] ?? null,
                 foreignColumnId: $data['foreignColumnId'] ?? null,
-                foreignIds: Hydrator::list($data['foreignIds'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
-                foreignIdsById: Hydrator::map($data['foreignIdsById'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
-                foreignIdsByName: Hydrator::map($data['foreignIdsByName'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class)),
+                foreignIds: Hydrator::models($data['foreignIds'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class),
+                foreignIdsById: Hydrator::modelMap($data['foreignIdsById'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class),
+                foreignIdsByName: Hydrator::modelMap($data['foreignIdsByName'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ForeignId::class),
                 foreignTableId: $data['foreignTableId'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
                 optionCount: $data['optionCount'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Option::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\Option::class),
                 type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 updatedBy: Hydrator::model($data['updatedBy'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\SimpleUser::class),

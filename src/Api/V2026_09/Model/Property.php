@@ -84,7 +84,7 @@ final class Property implements Model
                 modificationMetadata: Hydrator::model($data['modificationMetadata'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PropertyModificationMetadata::class),
                 name: $data['name'] ?? null,
                 numberDisplayHint: $data['numberDisplayHint'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\Option::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Option::class),
                 referencedObjectType: $data['referencedObjectType'] ?? null,
                 sensitiveDataCategories: $data['sensitiveDataCategories'] ?? null,
                 showCurrencySymbol: $data['showCurrencySymbol'] ?? null,

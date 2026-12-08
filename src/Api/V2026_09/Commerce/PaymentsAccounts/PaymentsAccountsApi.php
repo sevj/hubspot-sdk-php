@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Commerce\PaymentsAccounts;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PaymentsAccountsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PaymentsAccountsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PaymentsAccountsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PaymentsAccountsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,8 +36,6 @@ final class PaymentsAccountsApi
      */
     public function getStatus(): \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentsAccounts\Model\PaymentAccountView
     {
-        $response = $this->transport->request('GET', '/commerce/payment-accounts/2026-09/status', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentsAccounts\Model\PaymentAccountView::fromArray($response->json());
+        return $this->requests->getStatus()->send();
     }
 }

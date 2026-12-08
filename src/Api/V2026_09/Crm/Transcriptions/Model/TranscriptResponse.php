@@ -38,7 +38,7 @@ final class TranscriptResponse implements Model
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 engagementId: $data['engagementId'] ?? null,
                 transcriptSource: $data['transcriptSource'] ?? null,
-                transcriptUtterances: Hydrator::list($data['transcriptUtterances'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptUtterance::class)),
+                transcriptUtterances: Hydrator::models($data['transcriptUtterances'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\Model\TranscriptUtterance::class),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
             );
         } catch (\TypeError $e) {

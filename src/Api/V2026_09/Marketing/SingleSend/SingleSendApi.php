@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\SingleSend;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SingleSendApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SingleSendRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SingleSendRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SingleSendRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,8 +37,6 @@ final class SingleSendApi
      */
     public function singleSend(\Sevj\HubSpot\Api\V2026_09\Model\PublicSingleSendRequestEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\EmailSendStatusView
     {
-        $response = $this->transport->request('POST', '/marketing/email-campaigns/2026-09/single-send', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\EmailSendStatusView::fromArray($response->json());
+        return $this->requests->singleSend(body: $body)->send();
     }
 }

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class ExternalLinkAvailability implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityForDuration|null>|null $linkAvailabilityByDuration
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityForDuration>|null $linkAvailabilityByDuration
      */
     public function __construct(
         public readonly ?bool $hasMore = null,
@@ -30,7 +30,7 @@ final class ExternalLinkAvailability implements Model
         try {
             return new self(
                 hasMore: $data['hasMore'] ?? null,
-                linkAvailabilityByDuration: Hydrator::map($data['linkAvailabilityByDuration'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityForDuration::class)),
+                linkAvailabilityByDuration: Hydrator::modelMap($data['linkAvailabilityByDuration'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkAvailabilityForDuration::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `prepare()` on every API: build requests without sending them (`PendingRequest`), send them with your own
+  client (concurrently, from a queue...) and `parse()` the response into the typed result or exception.
+- Lists and maps of models never contain null entries.
+
 ## 0.1.0 - 2026-12-08
 
 First public release. Unofficial; the API may change before 1.0.

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class Styles implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles|null>|null $breakpointStyles
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles>|null $breakpointStyles
      * @param 'BOTTOM_CENTER'|'BOTTOM_LEFT'|'BOTTOM_RIGHT'|'MIDDLE_CENTER'|'MIDDLE_LEFT'|'MIDDLE_RIGHT'|'TOP_CENTER'|'TOP_LEFT'|'TOP_RIGHT'|null $flexboxPositioning
      * @param 'BOTTOM'|'MIDDLE'|'TOP'|null $verticalAlignment
      */
@@ -40,7 +40,7 @@ final class Styles implements Model
                 backgroundColor: Hydrator::model($data['backgroundColor'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Rgbacolor::class),
                 backgroundGradient: Hydrator::model($data['backgroundGradient'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Gradient::class),
                 backgroundImage: Hydrator::model($data['backgroundImage'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\BackgroundImage::class),
-                breakpointStyles: Hydrator::map($data['breakpointStyles'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles::class)),
+                breakpointStyles: Hydrator::modelMap($data['breakpointStyles'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\BreakpointStyles::class),
                 flexboxPositioning: $data['flexboxPositioning'] ?? null,
                 forceFullWidthSection: $data['forceFullWidthSection'] ?? null,
                 maxWidthSectionCentering: $data['maxWidthSectionCentering'] ?? null,

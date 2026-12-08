@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Associations;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class AssociationsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly AssociationsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new AssociationsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): AssociationsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class AssociationsApi
      */
     public function listAllDefinitionConfigurations(): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePublicAssociationDefinitionUserConfigurationNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/associations/2026-09/definitions/configurations/all', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePublicAssociationDefinitionUserConfigurationNoPaging::fromArray($response->json());
+        return $this->requests->listAllDefinitionConfigurations()->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class AssociationsApi
      */
     public function listDefinitionConfigurations(string $fromObjectType, string $toObjectType): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePublicAssociationDefinitionUserConfigurationNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/associations/2026-09/definitions/configurations/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePublicAssociationDefinitionUserConfigurationNoPaging::fromArray($response->json());
+        return $this->requests->listDefinitionConfigurations(fromObjectType: $fromObjectType, toObjectType: $toObjectType)->send();
     }
 
     /**
@@ -52,12 +58,7 @@ final class AssociationsApi
      */
     public function batchCreateDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationDefinitionConfigurationCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionUserConfiguration|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/definitions/configurations/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionUserConfiguration::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionUserConfigurationWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateDefinitionConfigurations(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -68,9 +69,7 @@ final class AssociationsApi
      */
     public function batchPurgeDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/definitions/configurations/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/purge', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json());
+        return $this->requests->batchPurgeDefinitionConfigurations(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -82,12 +81,7 @@ final class AssociationsApi
      */
     public function batchUpdateDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationDefinitionConfigurationUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionConfigurationUpdateResult|\Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionConfigurationUpdateResultWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/definitions/configurations/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionConfigurationUpdateResult::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicAssociationDefinitionConfigurationUpdateResultWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateDefinitionConfigurations(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -97,9 +91,7 @@ final class AssociationsApi
      */
     public function createHighUsageReport(int $userId): \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\ReportCreationResponse
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/usage/high-usage-report/' . rawurlencode((string) $userId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\ReportCreationResponse::fromArray($response->json());
+        return $this->requests->createHighUsageReport(userId: $userId)->send();
     }
 
     /**
@@ -110,9 +102,7 @@ final class AssociationsApi
      */
     public function batchArchive(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json());
+        return $this->requests->batchArchive(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -123,9 +113,7 @@ final class AssociationsApi
      */
     public function batchAssociateDefault(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicDefaultAssociationMultiPost|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicDefaultAssociation
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/associate/default', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicDefaultAssociation::fromArray($response->json());
+        return $this->requests->batchAssociateDefault(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -137,12 +125,7 @@ final class AssociationsApi
      */
     public function batchCreate(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponseLabelsBetweenObjectPair|\Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponseLabelsBetweenObjectPairWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponseLabelsBetweenObjectPair::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponseLabelsBetweenObjectPairWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreate(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -153,9 +136,7 @@ final class AssociationsApi
      */
     public function batchArchiveLabels(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/labels/archive', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json());
+        return $this->requests->batchArchiveLabels(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -167,12 +148,7 @@ final class AssociationsApi
      */
     public function batchRead(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicFetchAssociationsBatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicAssociationMultiWithLabel|\Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicAssociationMultiWithLabelWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicAssociationMultiWithLabel::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchResponsePublicAssociationMultiWithLabelWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchRead(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -182,9 +158,7 @@ final class AssociationsApi
      */
     public function listLabels(string $fromObjectType, string $toObjectType): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociationSpecWithLabelNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/labels', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociationSpecWithLabelNoPaging::fromArray($response->json());
+        return $this->requests->listLabels(fromObjectType: $fromObjectType, toObjectType: $toObjectType)->send();
     }
 
     /**
@@ -195,9 +169,7 @@ final class AssociationsApi
      */
     public function createLabel(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociationSpecWithLabelNoPaging
     {
-        $response = $this->transport->request('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/labels', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseAssociationSpecWithLabelNoPaging::fromArray($response->json());
+        return $this->requests->createLabel(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -208,7 +180,7 @@ final class AssociationsApi
      */
     public function updateLabels(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\PublicAssociationDefinitionUpdateRequest|array $body): void
     {
-        $this->transport->request('PUT', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/labels', [], $body);
+        $this->requests->updateLabels(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
 
     /**
@@ -218,6 +190,6 @@ final class AssociationsApi
      */
     public function deleteLabel(string $fromObjectType, string $toObjectType, int $associationTypeId): void
     {
-        $this->transport->request('DELETE', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/labels/' . rawurlencode((string) $associationTypeId), [], null);
+        $this->requests->deleteLabel(fromObjectType: $fromObjectType, toObjectType: $toObjectType, associationTypeId: $associationTypeId)->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Domains;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class DomainsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly DomainsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new DomainsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): DomainsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class DomainsApi
      */
     public function list(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Cms\Domains\Model\CollectionResponseWithTotalDomain
     {
-        $response = $this->transport->request('GET', '/cms/domains/2026-09', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Domains\Model\CollectionResponseWithTotalDomain::fromArray($response->json());
+        return $this->requests->list(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -54,8 +62,6 @@ final class DomainsApi
      */
     public function get(string $domainId): \Sevj\HubSpot\Api\V2026_09\Cms\Domains\Model\Domain
     {
-        $response = $this->transport->request('GET', '/cms/domains/2026-09/' . rawurlencode((string) $domainId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\Domains\Model\Domain::fromArray($response->json());
+        return $this->requests->get(domainId: $domainId)->send();
     }
 }

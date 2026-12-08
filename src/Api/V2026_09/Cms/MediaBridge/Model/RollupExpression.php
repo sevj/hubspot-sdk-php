@@ -36,7 +36,7 @@ final class RollupExpression implements Model
     {
         try {
             return new self(
-                associationTypes: Hydrator::list($data['associationTypes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec::class)),
+                associationTypes: Hydrator::models($data['associationTypes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec::class),
                 conditionalExpression: $data['conditionalExpression'] ?? null,
                 conditionalFormula: $data['conditionalFormula'] ?? null,
                 emptyRollupValue: $data['emptyRollupValue'] ?? null,

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class AggregateEmailStatistics implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData|null>|null $campaignAggregations
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData>|null $campaignAggregations
      * @param list<int>|null $emails
      */
     public function __construct(
@@ -32,7 +32,7 @@ final class AggregateEmailStatistics implements Model
         try {
             return new self(
                 aggregate: Hydrator::model($data['aggregate'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData::class),
-                campaignAggregations: Hydrator::map($data['campaignAggregations'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData::class)),
+                campaignAggregations: Hydrator::modelMap($data['campaignAggregations'] ?? null, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailStatisticsData::class),
                 emails: $data['emails'] ?? null,
             );
         } catch (\TypeError $e) {

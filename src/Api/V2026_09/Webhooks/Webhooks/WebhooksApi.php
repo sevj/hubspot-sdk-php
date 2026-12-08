@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class WebhooksApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly WebhooksRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new WebhooksRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): WebhooksRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class WebhooksApi
      */
     public function getSettings(int $appId): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SettingsResponse
     {
-        $response = $this->transport->request('GET', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/settings', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SettingsResponse::fromArray($response->json());
+        return $this->requests->getSettings(appId: $appId)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class WebhooksApi
      */
     public function updateSettings(int $appId, \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SettingsChangeRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SettingsResponse
     {
-        $response = $this->transport->request('PUT', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/settings', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SettingsResponse::fromArray($response->json());
+        return $this->requests->updateSettings(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -51,7 +57,7 @@ final class WebhooksApi
      */
     public function deleteSettings(int $appId): void
     {
-        $this->transport->request('DELETE', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/settings', [], null);
+        $this->requests->deleteSettings(appId: $appId)->send();
     }
 
     /**
@@ -61,9 +67,7 @@ final class WebhooksApi
      */
     public function listSubscriptions(int $appId): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionListResponse
     {
-        $response = $this->transport->request('GET', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionListResponse::fromArray($response->json());
+        return $this->requests->listSubscriptions(appId: $appId)->send();
     }
 
     /**
@@ -74,9 +78,7 @@ final class WebhooksApi
      */
     public function createSubscription(int $appId, \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse
     {
-        $response = $this->transport->request('POST', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse::fromArray($response->json());
+        return $this->requests->createSubscription(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -88,12 +90,7 @@ final class WebhooksApi
      */
     public function batchUpdateSubscriptions(int $appId, \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\BatchInputSubscriptionBatchUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\BatchResponseSubscriptionResponse|\Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\BatchResponseSubscriptionResponseWithErrors
     {
-        $response = $this->transport->request('POST', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions/batch/update', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\BatchResponseSubscriptionResponse::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\BatchResponseSubscriptionResponseWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchUpdateSubscriptions(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -103,9 +100,7 @@ final class WebhooksApi
      */
     public function getSubscription(int $appId, int $subscriptionId): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse
     {
-        $response = $this->transport->request('GET', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions/' . rawurlencode((string) $subscriptionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse::fromArray($response->json());
+        return $this->requests->getSubscription(appId: $appId, subscriptionId: $subscriptionId)->send();
     }
 
     /**
@@ -116,9 +111,7 @@ final class WebhooksApi
      */
     public function updateSubscription(int $appId, int $subscriptionId, \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionPatchRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse
     {
-        $response = $this->transport->request('PATCH', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions/' . rawurlencode((string) $subscriptionId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Webhooks\Webhooks\Model\SubscriptionResponse::fromArray($response->json());
+        return $this->requests->updateSubscription(appId: $appId, subscriptionId: $subscriptionId, body: $body)->send();
     }
 
     /**
@@ -128,6 +121,6 @@ final class WebhooksApi
      */
     public function deleteSubscription(int $appId, int $subscriptionId): void
     {
-        $this->transport->request('DELETE', '/app-webhooks/2026-09/' . rawurlencode((string) $appId) . '/subscriptions/' . rawurlencode((string) $subscriptionId), [], null);
+        $this->requests->deleteSubscription(appId: $appId, subscriptionId: $subscriptionId)->send();
     }
 }

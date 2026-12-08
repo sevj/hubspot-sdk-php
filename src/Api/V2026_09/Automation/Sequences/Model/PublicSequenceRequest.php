@@ -33,11 +33,11 @@ final class PublicSequenceRequest implements Model
     {
         try {
             return new self(
-                dependencies: Hydrator::list($data['dependencies'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyRequest::class)),
+                dependencies: Hydrator::models($data['dependencies'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepDependencyRequest::class),
                 dynamic: $data['dynamic'] ?? null,
                 name: $data['name'] ?? null,
                 settings: Hydrator::model($data['settings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceSettingsRequest::class),
-                steps: Hydrator::list($data['steps'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepRequest::class)),
+                steps: Hydrator::models($data['steps'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepRequest::class),
                 engagementTriggers: Hydrator::model($data['engagementTriggers'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEngagementTriggersRequest::class),
                 folderId: $data['folderId'] ?? null,
             );

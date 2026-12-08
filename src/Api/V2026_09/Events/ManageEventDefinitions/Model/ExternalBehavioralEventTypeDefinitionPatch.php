@@ -30,7 +30,7 @@ final class ExternalBehavioralEventTypeDefinitionPatch implements Model
     {
         try {
             return new self(
-                propertyOrder: Hydrator::list($data['propertyOrder'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyPatch::class)),
+                propertyOrder: Hydrator::models($data['propertyOrder'] ?? null, \Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\PropertyPatch::class),
                 description: $data['description'] ?? null,
                 detailTemplate: $data['detailTemplate'] ?? null,
                 headerTemplate: $data['headerTemplate'] ?? null,

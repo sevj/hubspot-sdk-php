@@ -35,7 +35,7 @@ final class CardDisplayProperty implements Model
                 dataType: $data['dataType'] ?? null,
                 label: $data['label'] ?? null,
                 name: $data['name'] ?? null,
-                options: Hydrator::list($data['options'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\DisplayOption::class)),
+                options: Hydrator::models($data['options'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\DisplayOption::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class ExternalMeetingsLinkSettings implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange|null>|null $availability
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange>|null $availability
      * @param list<int>|null $durations
      * @param list<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField>|null $formFields
      * @param 'FIFTEEN'|'FIVE'|'FORTY_FIVE'|'MEETING_DURATION'|'NINETY'|'ONE_HUNDRED_TWENTY'|'SIXTY'|'TEN'|'THIRTY'|'TWENTY'|null $startTimeIncrementMinutes
@@ -48,12 +48,12 @@ final class ExternalMeetingsLinkSettings implements Model
     {
         try {
             return new self(
-                availability: Hydrator::map($data['availability'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange::class)),
+                availability: Hydrator::modelMap($data['availability'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalClosedRange::class),
                 customAvailabilityEndDate: $data['customAvailabilityEndDate'] ?? null,
                 customAvailabilityStartDate: $data['customAvailabilityStartDate'] ?? null,
                 displayInfo: Hydrator::model($data['displayInfo'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkDisplayInfo::class),
                 durations: $data['durations'] ?? null,
-                formFields: Hydrator::list($data['formFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField::class)),
+                formFields: Hydrator::models($data['formFields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkFormField::class),
                 guestSettings: Hydrator::model($data['guestSettings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalGuestSettings::class),
                 language: $data['language'] ?? null,
                 legalConsentEnabled: $data['legalConsentEnabled'] ?? null,

@@ -36,7 +36,7 @@ final class PublicSearchResults implements Model
                 limit: $data['limit'] ?? null,
                 offset: $data['offset'] ?? null,
                 page: $data['page'] ?? null,
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\ContentSearchResult::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\ContentSearchResult::class),
                 searchTerm: $data['searchTerm'] ?? null,
                 total: $data['total'] ?? null,
             );

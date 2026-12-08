@@ -29,7 +29,7 @@ final class OembedDomainsCollectionResponse implements Model
     {
         try {
             return new self(
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel::class),
                 totalCount: $data['totalCount'] ?? null,
             );
         } catch (\TypeError $e) {

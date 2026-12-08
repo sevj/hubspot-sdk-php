@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ForecastTypesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ForecastTypesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ForecastTypesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ForecastTypesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ForecastTypesApi
      */
     public function getForecastTypes(): \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeSettingPublicResponse
     {
-        $response = $this->transport->request('GET', '/forecast-settings/2026-09/forecast-types', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeSettingPublicResponse::fromArray($response->json());
+        return $this->requests->getForecastTypes()->send();
     }
 
     /**
@@ -38,8 +46,6 @@ final class ForecastTypesApi
      */
     public function getForecastType(int $forecastTypeId): \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeSettingPublicResponse
     {
-        $response = $this->transport->request('GET', '/forecast-settings/2026-09/forecast-types/' . rawurlencode((string) $forecastTypeId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\Model\ForecastTypeSettingPublicResponse::fromArray($response->json());
+        return $this->requests->getForecastType(forecastTypeId: $forecastTypeId)->send();
     }
 }

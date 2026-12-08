@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\Sequences;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SequencesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SequencesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SequencesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SequencesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class SequencesApi
      */
     public function list(string $userId, ?string $after = null, ?int $limit = null, ?string $name = null): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09', ['userId' => $userId, 'after' => $after, 'limit' => $limit, 'name' => $name], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse::fromArray($response->json());
+        return $this->requests->list(userId: $userId, after: $after, limit: $limit, name: $name)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class SequencesApi
      */
     public function createEnrollments(\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentRequest|array $body, string $userId): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentLiteResponse
     {
-        $response = $this->transport->request('POST', '/automation/sequences/2026-09/enrollments', ['userId' => $userId], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentLiteResponse::fromArray($response->json());
+        return $this->requests->createEnrollments(body: $body, userId: $userId)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class SequencesApi
      */
     public function getEnrollmentsContact(string $contactId): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentResponse
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09/enrollments/contact/' . rawurlencode((string) $contactId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentResponse::fromArray($response->json());
+        return $this->requests->getEnrollmentsContact(contactId: $contactId)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class SequencesApi
      */
     public function createServiceaccountsEnrollments(\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentLiteResponse
     {
-        $response = $this->transport->request('POST', '/automation/sequences/2026-09/serviceaccounts/enrollments', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEnrollmentLiteResponse::fromArray($response->json());
+        return $this->requests->createServiceaccountsEnrollments(body: $body)->send();
     }
 
     /**
@@ -90,9 +92,7 @@ final class SequencesApi
      */
     public function listServiceaccountsSequences(?string $after = null, ?int $limit = null, ?string $name = null): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09/serviceaccounts/sequences', ['after' => $after, 'limit' => $limit, 'name' => $name], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse::fromArray($response->json());
+        return $this->requests->listServiceaccountsSequences(after: $after, limit: $limit, name: $name)->send();
     }
 
     /**
@@ -117,9 +117,7 @@ final class SequencesApi
      */
     public function createServiceaccountsSequence(\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicCreateSequenceResponse
     {
-        $response = $this->transport->request('POST', '/automation/sequences/2026-09/serviceaccounts/sequences', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicCreateSequenceResponse::fromArray($response->json());
+        return $this->requests->createServiceaccountsSequence(body: $body)->send();
     }
 
     /**
@@ -129,9 +127,7 @@ final class SequencesApi
      */
     public function getServiceaccountsSequence(string $sequenceId): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09/serviceaccounts/sequences/' . rawurlencode((string) $sequenceId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2::fromArray($response->json());
+        return $this->requests->getServiceaccountsSequence(sequenceId: $sequenceId)->send();
     }
 
     /**
@@ -142,9 +138,7 @@ final class SequencesApi
      */
     public function updateServiceaccountsSequence(string $sequenceId, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2
     {
-        $response = $this->transport->request('PUT', '/automation/sequences/2026-09/serviceaccounts/sequences/' . rawurlencode((string) $sequenceId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponseV2::fromArray($response->json());
+        return $this->requests->updateServiceaccountsSequence(sequenceId: $sequenceId, body: $body)->send();
     }
 
     /**
@@ -154,7 +148,7 @@ final class SequencesApi
      */
     public function deleteServiceaccountsSequence(string $sequenceId, ?bool $overrideActiveEnrollment = null): void
     {
-        $this->transport->request('DELETE', '/automation/sequences/2026-09/serviceaccounts/sequences/' . rawurlencode((string) $sequenceId), ['overrideActiveEnrollment' => $overrideActiveEnrollment], null);
+        $this->requests->deleteServiceaccountsSequence(sequenceId: $sequenceId, overrideActiveEnrollment: $overrideActiveEnrollment)->send();
     }
 
     /**
@@ -164,9 +158,7 @@ final class SequencesApi
      */
     public function getServiceaccountsSequencePerformance(string $sequenceId, ?string $timelineInterval = null): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceResponse
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09/serviceaccounts/sequences/' . rawurlencode((string) $sequenceId) . '/performance', ['timelineInterval' => $timelineInterval], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequencePerformanceResponse::fromArray($response->json());
+        return $this->requests->getServiceaccountsSequencePerformance(sequenceId: $sequenceId, timelineInterval: $timelineInterval)->send();
     }
 
     /**
@@ -176,8 +168,6 @@ final class SequencesApi
      */
     public function get(string $sequenceId, string $userId): \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponse
     {
-        $response = $this->transport->request('GET', '/automation/sequences/2026-09/' . rawurlencode((string) $sequenceId), ['userId' => $userId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceResponse::fromArray($response->json());
+        return $this->requests->get(sequenceId: $sequenceId, userId: $userId)->send();
     }
 }

@@ -29,7 +29,7 @@ final class PublicCardFetchBody implements Model
     {
         try {
             return new self(
-                objectTypes: Hydrator::list($data['objectTypes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardObjectTypeBody::class)),
+                objectTypes: Hydrator::models($data['objectTypes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\CardObjectTypeBody::class),
                 targetUrl: $data['targetUrl'] ?? null,
             );
         } catch (\TypeError $e) {

@@ -43,7 +43,7 @@ final class SimplePublicObject implements Model
                 createdAt: Hydrator::dateTime($data['createdAt'] ?? null),
                 objectWriteTraceId: $data['objectWriteTraceId'] ?? null,
                 properties: $data['properties'] ?? null,
-                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::list($v, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class))),
+                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::models($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 url: $data['url'] ?? null,
             );

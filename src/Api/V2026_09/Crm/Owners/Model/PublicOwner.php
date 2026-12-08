@@ -45,7 +45,7 @@ final class PublicOwner implements Model
                 email: $data['email'] ?? null,
                 firstName: $data['firstName'] ?? null,
                 lastName: $data['lastName'] ?? null,
-                teams: Hydrator::list($data['teams'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicTeam::class)),
+                teams: Hydrator::models($data['teams'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\PublicTeam::class),
                 type: $data['type'] ?? null,
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 userId: $data['userId'] ?? null,

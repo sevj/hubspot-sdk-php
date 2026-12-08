@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Pipelines;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PipelinesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PipelinesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PipelinesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PipelinesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PipelinesApi
      */
     public function list(string $objectType): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePipelineNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePipelineNoPaging::fromArray($response->json());
+        return $this->requests->list(objectType: $objectType)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class PipelinesApi
      */
     public function create(string $objectType, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineInput|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline
     {
-        $response = $this->transport->request('POST', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline::fromArray($response->json());
+        return $this->requests->create(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -51,9 +57,7 @@ final class PipelinesApi
      */
     public function get(string $objectType, string $pipelineId): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline::fromArray($response->json());
+        return $this->requests->get(objectType: $objectType, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -64,9 +68,7 @@ final class PipelinesApi
      */
     public function replace(string $objectType, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineReplaceInput|array $body, ?bool $validateDealStageUsagesBeforeDelete = null, ?bool $validateReferencesBeforeDelete = null): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline
     {
-        $response = $this->transport->request('PUT', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId), ['validateDealStageUsagesBeforeDelete' => $validateDealStageUsagesBeforeDelete, 'validateReferencesBeforeDelete' => $validateReferencesBeforeDelete], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline::fromArray($response->json());
+        return $this->requests->replace(objectType: $objectType, pipelineId: $pipelineId, body: $body, validateDealStageUsagesBeforeDelete: $validateDealStageUsagesBeforeDelete, validateReferencesBeforeDelete: $validateReferencesBeforeDelete)->send();
     }
 
     /**
@@ -77,9 +79,7 @@ final class PipelinesApi
      */
     public function update(string $objectType, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelinePatchInput|array $body, ?bool $validateDealStageUsagesBeforeDelete = null, ?bool $validateReferencesBeforeDelete = null): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline
     {
-        $response = $this->transport->request('PATCH', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId), ['validateDealStageUsagesBeforeDelete' => $validateDealStageUsagesBeforeDelete, 'validateReferencesBeforeDelete' => $validateReferencesBeforeDelete], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\Pipeline::fromArray($response->json());
+        return $this->requests->update(objectType: $objectType, pipelineId: $pipelineId, body: $body, validateDealStageUsagesBeforeDelete: $validateDealStageUsagesBeforeDelete, validateReferencesBeforeDelete: $validateReferencesBeforeDelete)->send();
     }
 
     /**
@@ -89,7 +89,7 @@ final class PipelinesApi
      */
     public function delete(string $objectType, string $pipelineId, ?bool $validateDealStageUsagesBeforeDelete = null, ?bool $validateReferencesBeforeDelete = null): void
     {
-        $this->transport->request('DELETE', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId), ['validateDealStageUsagesBeforeDelete' => $validateDealStageUsagesBeforeDelete, 'validateReferencesBeforeDelete' => $validateReferencesBeforeDelete], null);
+        $this->requests->delete(objectType: $objectType, pipelineId: $pipelineId, validateDealStageUsagesBeforeDelete: $validateDealStageUsagesBeforeDelete, validateReferencesBeforeDelete: $validateReferencesBeforeDelete)->send();
     }
 
     /**
@@ -99,9 +99,7 @@ final class PipelinesApi
      */
     public function listAudit(string $objectType, string $pipelineId): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePublicAuditInfoNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/audit', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePublicAuditInfoNoPaging::fromArray($response->json());
+        return $this->requests->listAudit(objectType: $objectType, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -111,9 +109,7 @@ final class PipelinesApi
      */
     public function listStages(string $objectType, string $pipelineId): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePipelineStageNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePipelineStageNoPaging::fromArray($response->json());
+        return $this->requests->listStages(objectType: $objectType, pipelineId: $pipelineId)->send();
     }
 
     /**
@@ -124,9 +120,7 @@ final class PipelinesApi
      */
     public function createStage(string $objectType, string $pipelineId, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStageInput|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage
     {
-        $response = $this->transport->request('POST', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::fromArray($response->json());
+        return $this->requests->createStage(objectType: $objectType, pipelineId: $pipelineId, body: $body)->send();
     }
 
     /**
@@ -136,9 +130,7 @@ final class PipelinesApi
      */
     public function getStage(string $objectType, string $pipelineId, string $stageId): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages/' . rawurlencode((string) $stageId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::fromArray($response->json());
+        return $this->requests->getStage(objectType: $objectType, pipelineId: $pipelineId, stageId: $stageId)->send();
     }
 
     /**
@@ -149,9 +141,7 @@ final class PipelinesApi
      */
     public function replaceStage(string $objectType, string $pipelineId, string $stageId, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStageReplaceInput|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage
     {
-        $response = $this->transport->request('PUT', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages/' . rawurlencode((string) $stageId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::fromArray($response->json());
+        return $this->requests->replaceStage(objectType: $objectType, pipelineId: $pipelineId, stageId: $stageId, body: $body)->send();
     }
 
     /**
@@ -162,9 +152,7 @@ final class PipelinesApi
      */
     public function updateStage(string $objectType, string $pipelineId, string $stageId, \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStagePatchInput|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage
     {
-        $response = $this->transport->request('PATCH', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages/' . rawurlencode((string) $stageId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\PipelineStage::fromArray($response->json());
+        return $this->requests->updateStage(objectType: $objectType, pipelineId: $pipelineId, stageId: $stageId, body: $body)->send();
     }
 
     /**
@@ -174,7 +162,7 @@ final class PipelinesApi
      */
     public function deleteStage(string $objectType, string $pipelineId, string $stageId, ?bool $validateReferencesBeforeDelete = null): void
     {
-        $this->transport->request('DELETE', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages/' . rawurlencode((string) $stageId), ['validateReferencesBeforeDelete' => $validateReferencesBeforeDelete], null);
+        $this->requests->deleteStage(objectType: $objectType, pipelineId: $pipelineId, stageId: $stageId, validateReferencesBeforeDelete: $validateReferencesBeforeDelete)->send();
     }
 
     /**
@@ -184,8 +172,6 @@ final class PipelinesApi
      */
     public function listStageAudit(string $objectType, string $pipelineId, string $stageId): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePublicAuditInfoNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/pipelines/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $pipelineId) . '/stages/' . rawurlencode((string) $stageId) . '/audit', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\Model\CollectionResponsePublicAuditInfoNoPaging::fromArray($response->json());
+        return $this->requests->listStageAudit(objectType: $objectType, pipelineId: $pipelineId, stageId: $stageId)->send();
     }
 }

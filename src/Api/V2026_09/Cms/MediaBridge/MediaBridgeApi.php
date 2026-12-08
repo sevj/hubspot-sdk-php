@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class MediaBridgeApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly MediaBridgeRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new MediaBridgeRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): MediaBridgeRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class MediaBridgeApi
      */
     public function createEventsAttentionSpan(\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\AttentionSpanEventRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\AttentionSpanEvent
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/events/attention-span', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\AttentionSpanEvent::fromArray($response->json());
+        return $this->requests->createEventsAttentionSpan(body: $body)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class MediaBridgeApi
      */
     public function createEventsMediaPlayed(\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedEventRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedEvent
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/events/media-played', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedEvent::fromArray($response->json());
+        return $this->requests->createEventsMediaPlayed(body: $body)->send();
     }
 
     /**
@@ -53,9 +59,7 @@ final class MediaBridgeApi
      */
     public function createEventsMediaPlayedPercent(\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedPercentageEventRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedPercentageEvent
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/events/media-played-percent', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaPlayedPercentageEvent::fromArray($response->json());
+        return $this->requests->createEventsMediaPlayedPercent(body: $body)->send();
     }
 
     /**
@@ -65,9 +69,7 @@ final class MediaBridgeApi
      */
     public function listProperty(int $appId, string $objectType, ?bool $archived = null, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CollectionResponsePropertyNoPaging
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType), ['archived' => $archived, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CollectionResponsePropertyNoPaging::fromArray($response->json());
+        return $this->requests->listProperty(appId: $appId, objectType: $objectType, archived: $archived, properties: $properties)->send();
     }
 
     /**
@@ -78,9 +80,7 @@ final class MediaBridgeApi
      */
     public function createProperty(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\PropertyCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property::fromArray($response->json());
+        return $this->requests->createProperty(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -91,7 +91,7 @@ final class MediaBridgeApi
      */
     public function batchArchiveProperty(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPropertyName|array $body): void
     {
-        $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/batch/archive', [], $body);
+        $this->requests->batchArchiveProperty(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -103,12 +103,7 @@ final class MediaBridgeApi
      */
     public function batchCreateProperty(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPropertyCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponseProperty|\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponsePropertyWithErrors
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponseProperty::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponsePropertyWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreateProperty(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -120,12 +115,7 @@ final class MediaBridgeApi
      */
     public function batchReadProperty(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchReadInputPropertyName|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponseProperty|\Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponsePropertyWithErrors
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/batch/read', [], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponseProperty::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BatchResponsePropertyWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchReadProperty(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -135,9 +125,7 @@ final class MediaBridgeApi
      */
     public function listPropertyGroups(int $appId, string $objectType): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePropertyGroupNoPaging
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/groups', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePropertyGroupNoPaging::fromArray($response->json());
+        return $this->requests->listPropertyGroups(appId: $appId, objectType: $objectType)->send();
     }
 
     /**
@@ -148,9 +136,7 @@ final class MediaBridgeApi
      */
     public function createPropertyGroup(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroupCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/groups', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->createPropertyGroup(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -160,9 +146,7 @@ final class MediaBridgeApi
      */
     public function getPropertyGroup(int $appId, string $objectType, string $groupName): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->getPropertyGroup(appId: $appId, objectType: $objectType, groupName: $groupName)->send();
     }
 
     /**
@@ -173,9 +157,7 @@ final class MediaBridgeApi
      */
     public function updatePropertyGroup(int $appId, string $objectType, string $groupName, \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroupUpdate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('PATCH', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->updatePropertyGroup(appId: $appId, objectType: $objectType, groupName: $groupName, body: $body)->send();
     }
 
     /**
@@ -185,7 +167,7 @@ final class MediaBridgeApi
      */
     public function deletePropertyGroup(int $appId, string $objectType, string $groupName): void
     {
-        $this->transport->request('DELETE', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), [], null);
+        $this->requests->deletePropertyGroup(appId: $appId, objectType: $objectType, groupName: $groupName)->send();
     }
 
     /**
@@ -195,9 +177,7 @@ final class MediaBridgeApi
      */
     public function getProperty(int $appId, string $objectType, string $propertyName, ?bool $archived = null, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), ['archived' => $archived, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property::fromArray($response->json());
+        return $this->requests->getProperty(appId: $appId, objectType: $objectType, propertyName: $propertyName, archived: $archived, properties: $properties)->send();
     }
 
     /**
@@ -208,9 +188,7 @@ final class MediaBridgeApi
      */
     public function updateProperty(int $appId, string $objectType, string $propertyName, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgePropertyUpdate|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property
     {
-        $response = $this->transport->request('PATCH', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\Property::fromArray($response->json());
+        return $this->requests->updateProperty(appId: $appId, objectType: $objectType, propertyName: $propertyName, body: $body)->send();
     }
 
     /**
@@ -220,7 +198,7 @@ final class MediaBridgeApi
      */
     public function deleteProperty(int $appId, string $objectType, string $propertyName): void
     {
-        $this->transport->request('DELETE', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/properties/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), [], null);
+        $this->requests->deleteProperty(appId: $appId, objectType: $objectType, propertyName: $propertyName)->send();
     }
 
     /**
@@ -230,9 +208,7 @@ final class MediaBridgeApi
      */
     public function listSchemas(int $appId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CollectionResponseObjectSchemaNoPaging
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/schemas', ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\CollectionResponseObjectSchemaNoPaging::fromArray($response->json());
+        return $this->requests->listSchemas(appId: $appId, archived: $archived)->send();
     }
 
     /**
@@ -242,9 +218,7 @@ final class MediaBridgeApi
      */
     public function getSchema(int $appId, string $objectType): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectSchema
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/schemas/' . rawurlencode((string) $objectType), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectSchema::fromArray($response->json());
+        return $this->requests->getSchema(appId: $appId, objectType: $objectType)->send();
     }
 
     /**
@@ -255,9 +229,7 @@ final class MediaBridgeApi
      */
     public function updateSchema(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinition
     {
-        $response = $this->transport->request('PATCH', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/schemas/' . rawurlencode((string) $objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinition::fromArray($response->json());
+        return $this->requests->updateSchema(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -268,9 +240,7 @@ final class MediaBridgeApi
      */
     public function createSchemaAssociations(int $appId, string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinitionEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/schemas/' . rawurlencode((string) $objectType) . '/associations', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition::fromArray($response->json());
+        return $this->requests->createSchemaAssociations(appId: $appId, objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -280,7 +250,7 @@ final class MediaBridgeApi
      */
     public function deleteSchemaAssociation(int $appId, string $objectType, string $associationId): void
     {
-        $this->transport->request('DELETE', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/schemas/' . rawurlencode((string) $objectType) . '/associations/' . rawurlencode((string) $associationId), [], null);
+        $this->requests->deleteSchemaAssociation(appId: $appId, objectType: $objectType, associationId: $associationId)->send();
     }
 
     /**
@@ -291,9 +261,7 @@ final class MediaBridgeApi
      */
     public function updateSettings(int $appId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderPartial|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderRegistrationResponse
     {
-        $response = $this->transport->request('PUT', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderRegistrationResponse::fromArray($response->json());
+        return $this->requests->updateSettings(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -303,9 +271,7 @@ final class MediaBridgeApi
      */
     public function getSettingsEventVisibility(int $appId): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityResponse
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/event-visibility', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityResponse::fromArray($response->json());
+        return $this->requests->getSettingsEventVisibility(appId: $appId)->send();
     }
 
     /**
@@ -316,9 +282,7 @@ final class MediaBridgeApi
      */
     public function updateSettingsEventVisibility(int $appId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange
     {
-        $response = $this->transport->request('PATCH', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/event-visibility', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\EventVisibilityChange::fromArray($response->json());
+        return $this->requests->updateSettingsEventVisibility(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -329,9 +293,7 @@ final class MediaBridgeApi
      */
     public function createSettingsObjectDefinitions(int $appId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BulkIntegratorObjectCreationResponse
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/object-definitions', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\BulkIntegratorObjectCreationResponse::fromArray($response->json());
+        return $this->requests->createSettingsObjectDefinitions(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -341,9 +303,7 @@ final class MediaBridgeApi
      */
     public function getSettingsObjectDefinition(int $appId, string $mediaType, ?bool $includeFullDefinition = null): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectDefinitionResponse
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/object-definitions/' . rawurlencode((string) $mediaType), ['includeFullDefinition' => $includeFullDefinition], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\ObjectDefinitionResponse::fromArray($response->json());
+        return $this->requests->getSettingsObjectDefinition(appId: $appId, mediaType: $mediaType, includeFullDefinition: $includeFullDefinition)->send();
     }
 
     /**
@@ -353,9 +313,7 @@ final class MediaBridgeApi
      */
     public function listSettingsOembedDomains(int $appId, ?int $domainPortalId = null): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OembedDomainsCollectionResponse
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/oembed-domains', ['domainPortalId' => $domainPortalId], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\OembedDomainsCollectionResponse::fromArray($response->json());
+        return $this->requests->listSettingsOembedDomains(appId: $appId, domainPortalId: $domainPortalId)->send();
     }
 
     /**
@@ -366,9 +324,7 @@ final class MediaBridgeApi
      */
     public function createSettingsOembedDomain(int $appId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/oembed-domains', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel::fromArray($response->json());
+        return $this->requests->createSettingsOembedDomain(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -378,7 +334,7 @@ final class MediaBridgeApi
      */
     public function deleteSettingsOembedDomains(int $appId, ?int $domainPortalId = null, ?int $id = null): void
     {
-        $this->transport->request('DELETE', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/oembed-domains', ['domainPortalId' => $domainPortalId, 'id' => $id], null);
+        $this->requests->deleteSettingsOembedDomains(appId: $appId, domainPortalId: $domainPortalId, id: $id)->send();
     }
 
     /**
@@ -388,9 +344,7 @@ final class MediaBridgeApi
      */
     public function getSettingsOembedDomain(int $appId, string $oEmbedDomainId): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel
     {
-        $response = $this->transport->request('GET', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/oembed-domains/' . rawurlencode((string) $oEmbedDomainId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel::fromArray($response->json());
+        return $this->requests->getSettingsOembedDomain(appId: $appId, oEmbedDomainId: $oEmbedDomainId)->send();
     }
 
     /**
@@ -401,9 +355,7 @@ final class MediaBridgeApi
      */
     public function updateSettingsOembedDomain(int $appId, string $oEmbedDomainId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel
     {
-        $response = $this->transport->request('PATCH', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/oembed-domains/' . rawurlencode((string) $oEmbedDomainId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorOembedDomainModel::fromArray($response->json());
+        return $this->requests->updateSettingsOembedDomain(appId: $appId, oEmbedDomainId: $oEmbedDomainId, body: $body)->send();
     }
 
     /**
@@ -416,9 +368,7 @@ final class MediaBridgeApi
      */
     public function registerSettings(int $appId, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderPartial|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderRegistrationResponse
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/register', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\MediaBridgeProviderRegistrationResponse::fromArray($response->json());
+        return $this->requests->registerSettings(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -428,8 +378,6 @@ final class MediaBridgeApi
      */
     public function createSettingsVideoAssociationDefinition(int $appId): \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition
     {
-        $response = $this->transport->request('POST', '/media-bridge/2026-09/' . rawurlencode((string) $appId) . '/settings/video-association-definition', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition::fromArray($response->json());
+        return $this->requests->createSettingsVideoAssociationDefinition(appId: $appId)->send();
     }
 }

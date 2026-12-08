@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Timeline;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TimelineApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TimelineRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TimelineRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TimelineRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class TimelineApi
      */
     public function createEvents(\Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\AppEventOccurrence|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\AppEventOccurrence
     {
-        $response = $this->transport->request('POST', '/integrators/timeline/2026-09/events', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\AppEventOccurrence::fromArray($response->json());
+        return $this->requests->createEvents(body: $body)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class TimelineApi
      */
     public function createEventsBatch(\Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\BatchInputAppEventOccurrence|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\BatchResponseAppEventOccurrence
     {
-        $response = $this->transport->request('POST', '/integrators/timeline/2026-09/events/batch', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\BatchResponseAppEventOccurrence::fromArray($response->json());
+        return $this->requests->createEventsBatch(body: $body)->send();
     }
 
     /**
@@ -53,8 +59,6 @@ final class TimelineApi
      */
     public function createTypesProjects(\Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\ExternalAppEventResolutionRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\AppEventResolutionResponse
     {
-        $response = $this->transport->request('POST', '/integrators/timeline/2026-09/types/projects', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\Model\AppEventResolutionResponse::fromArray($response->json());
+        return $this->requests->createTypesProjects(body: $body)->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class TasksSeriesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly TasksSeriesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new TasksSeriesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): TasksSeriesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class TasksSeriesApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\StartTaskSeriesBody|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse
     {
-        $response = $this->transport->request('POST', '/crm/task-series/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class TasksSeriesApi
      */
     public function get(int $taskId, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse
     {
-        $response = $this->transport->request('GET', '/crm/task-series/2026-09/' . rawurlencode((string) $taskId), ['properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse::fromArray($response->json());
+        return $this->requests->get(taskId: $taskId, properties: $properties)->send();
     }
 
     /**
@@ -53,9 +59,7 @@ final class TasksSeriesApi
      */
     public function update(int $taskId, \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\UpdateTaskSeriesBody|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse
     {
-        $response = $this->transport->request('PATCH', '/crm/task-series/2026-09/' . rawurlencode((string) $taskId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\Model\PublicTaskSeriesResponse::fromArray($response->json());
+        return $this->requests->update(taskId: $taskId, body: $body)->send();
     }
 
     /**
@@ -65,6 +69,6 @@ final class TasksSeriesApi
      */
     public function delete(int $taskId): void
     {
-        $this->transport->request('DELETE', '/crm/task-series/2026-09/' . rawurlencode((string) $taskId), [], null);
+        $this->requests->delete(taskId: $taskId)->send();
     }
 }

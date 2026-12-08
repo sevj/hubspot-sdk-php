@@ -30,7 +30,7 @@ final class CollectionResponsePublicAuditLog implements Model
         try {
             return new self(
                 paging: Hydrator::model($data['paging'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\Paging::class),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\PublicAuditLog::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\PublicAuditLog::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

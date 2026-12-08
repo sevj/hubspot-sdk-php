@@ -33,7 +33,7 @@ final class PublicObjectSearchRequest implements Model
     {
         try {
             return new self(
-                filterGroups: Hydrator::list($data['filterGroups'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\FilterGroup::class)),
+                filterGroups: Hydrator::models($data['filterGroups'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\FilterGroup::class),
                 after: $data['after'] ?? null,
                 limit: $data['limit'] ?? null,
                 properties: $data['properties'] ?? null,

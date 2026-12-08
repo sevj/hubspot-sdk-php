@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Conversations\VisitorIdentification;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class VisitorIdentificationApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly VisitorIdentificationRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new VisitorIdentificationRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): VisitorIdentificationRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,8 +37,6 @@ final class VisitorIdentificationApi
      */
     public function createTokens(\Sevj\HubSpot\Api\V2026_09\Conversations\VisitorIdentification\Model\IdentificationTokenGenerationRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Conversations\VisitorIdentification\Model\IdentificationTokenResponse
     {
-        $response = $this->transport->request('POST', '/visitor-identification/2026-09/tokens/create', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Conversations\VisitorIdentification\Model\IdentificationTokenResponse::fromArray($response->json());
+        return $this->requests->createTokens(body: $body)->send();
     }
 }

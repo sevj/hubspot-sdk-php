@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class UrlMappingsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly UrlMappingsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new UrlMappingsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): UrlMappingsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class UrlMappingsApi
      */
     public function listUrlMappings(): array
     {
-        $response = $this->transport->request('GET', '/url-mappings/2026-09/url-mappings', [], null);
-
-        return Hydrator::list($response->json(), static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping::class)) ?? [];
+        return $this->requests->listUrlMappings()->send();
     }
 
     /**
@@ -40,7 +48,7 @@ final class UrlMappingsApi
      */
     public function createUrlMapping(\Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping|array $body): void
     {
-        $this->transport->request('POST', '/url-mappings/2026-09/url-mappings', [], $body);
+        $this->requests->createUrlMapping(body: $body)->send();
     }
 
     /**
@@ -50,9 +58,7 @@ final class UrlMappingsApi
      */
     public function getUrlMapping(int $id): \Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping
     {
-        $response = $this->transport->request('GET', '/url-mappings/2026-09/url-mappings/' . rawurlencode((string) $id), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\UrlMappings\Model\UrlMapping::fromArray($response->json());
+        return $this->requests->getUrlMapping(id: $id)->send();
     }
 
     /**
@@ -62,6 +68,6 @@ final class UrlMappingsApi
      */
     public function deleteUrlMapping(int $id): void
     {
-        $this->transport->request('DELETE', '/url-mappings/2026-09/url-mappings/' . rawurlencode((string) $id), [], null);
+        $this->requests->deleteUrlMapping(id: $id)->send();
     }
 }

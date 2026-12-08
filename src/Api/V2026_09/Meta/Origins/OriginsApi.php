@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Meta\Origins;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class OriginsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly OriginsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new OriginsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): OriginsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -28,9 +38,7 @@ final class OriginsApi
      */
     public function listIpRanges(?array $direction = null, ?array $service = null): \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\CollectionResponseIpRangeNoPaging
     {
-        $response = $this->transport->request('GET', '/meta/network-origins/2026-09/ip-ranges', ['direction' => $direction, 'service' => $service], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\CollectionResponseIpRangeNoPaging::fromArray($response->json());
+        return $this->requests->listIpRanges(direction: $direction, service: $service)->send();
     }
 
     /**
@@ -42,9 +50,7 @@ final class OriginsApi
      */
     public function getIpRangesSimple(?array $direction = null, ?array $service = null): Response
     {
-        $response = $this->transport->request('GET', '/meta/network-origins/2026-09/ip-ranges/simple', ['direction' => $direction, 'service' => $service], null);
-
-        return $response;
+        return $this->requests->getIpRangesSimple(direction: $direction, service: $service)->send();
     }
 
     /**
@@ -54,9 +60,7 @@ final class OriginsApi
      */
     public function listIpRangesWebhookSubscription(int $appId): \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\CollectionResponseWebhookSubscriptionNoPaging
     {
-        $response = $this->transport->request('GET', '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/' . rawurlencode((string) $appId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\CollectionResponseWebhookSubscriptionNoPaging::fromArray($response->json());
+        return $this->requests->listIpRangesWebhookSubscription(appId: $appId)->send();
     }
 
     /**
@@ -67,9 +71,7 @@ final class OriginsApi
      */
     public function createIpRangesWebhookSubscription(int $appId, \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\WebhookSubscriptionRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\WebhookSubscription
     {
-        $response = $this->transport->request('POST', '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/' . rawurlencode((string) $appId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Meta\Origins\Model\WebhookSubscription::fromArray($response->json());
+        return $this->requests->createIpRangesWebhookSubscription(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -79,7 +81,7 @@ final class OriginsApi
      */
     public function deleteIpRangesWebhookSubscription(int $appId, int $subscriptionId): void
     {
-        $this->transport->request('DELETE', '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $subscriptionId), [], null);
+        $this->requests->deleteIpRangesWebhookSubscription(appId: $appId, subscriptionId: $subscriptionId)->send();
     }
 
     /**
@@ -89,6 +91,6 @@ final class OriginsApi
      */
     public function createIpRangesWebhookSubscriptionTest(int $appId, int $subscriptionId): void
     {
-        $this->transport->request('POST', '/meta/network-origins/2026-09/ip-ranges/webhook-subscriptions/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $subscriptionId) . '/test', [], null);
+        $this->requests->createIpRangesWebhookSubscriptionTest(appId: $appId, subscriptionId: $subscriptionId)->send();
     }
 }

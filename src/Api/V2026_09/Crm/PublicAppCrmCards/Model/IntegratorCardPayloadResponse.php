@@ -37,7 +37,7 @@ final class IntegratorCardPayloadResponse implements Model
                 allItemsLinkUrl: $data['allItemsLinkUrl'] ?? null,
                 cardLabel: $data['cardLabel'] ?? null,
                 responseVersion: $data['responseVersion'] ?? null,
-                sections: Hydrator::list($data['sections'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult::class)),
+                sections: Hydrator::models($data['sections'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\IntegratorObjectResult::class),
                 topLevelActions: Hydrator::model($data['topLevelActions'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\Model\TopLevelActions::class),
                 totalCount: $data['totalCount'] ?? null,
             );

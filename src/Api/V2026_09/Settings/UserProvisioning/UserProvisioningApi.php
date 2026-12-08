@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class UserProvisioningApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly UserProvisioningRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new UserProvisioningRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): UserProvisioningRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class UserProvisioningApi
      */
     public function list(?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicUserForwardPaging
     {
-        $response = $this->transport->request('GET', '/settings/users/2026-09', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicUserForwardPaging::fromArray($response->json());
+        return $this->requests->list(after: $after, limit: $limit)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class UserProvisioningApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\UserProvisionRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser
     {
-        $response = $this->transport->request('POST', '/settings/users/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class UserProvisioningApi
      */
     public function listRoles(): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicPermissionSetNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/users/2026-09/roles', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicPermissionSetNoPaging::fromArray($response->json());
+        return $this->requests->listRoles()->send();
     }
 
     /**
@@ -77,9 +81,7 @@ final class UserProvisioningApi
      */
     public function listSeats(): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicSeatNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/users/2026-09/seats', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicSeatNoPaging::fromArray($response->json());
+        return $this->requests->listSeats()->send();
     }
 
     /**
@@ -89,9 +91,7 @@ final class UserProvisioningApi
      */
     public function listTeams(): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicTeamNoPaging
     {
-        $response = $this->transport->request('GET', '/settings/users/2026-09/teams', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\CollectionResponsePublicTeamNoPaging::fromArray($response->json());
+        return $this->requests->listTeams()->send();
     }
 
     /**
@@ -102,9 +102,7 @@ final class UserProvisioningApi
      */
     public function get(string $userId, ?string $idProperty = null): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser
     {
-        $response = $this->transport->request('GET', '/settings/users/2026-09/' . rawurlencode((string) $userId), ['idProperty' => $idProperty], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser::fromArray($response->json());
+        return $this->requests->get(userId: $userId, idProperty: $idProperty)->send();
     }
 
     /**
@@ -116,9 +114,7 @@ final class UserProvisioningApi
      */
     public function update(string $userId, \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUserUpdate|array $body, ?string $idProperty = null): \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser
     {
-        $response = $this->transport->request('PUT', '/settings/users/2026-09/' . rawurlencode((string) $userId), ['idProperty' => $idProperty], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Settings\UserProvisioning\Model\PublicUser::fromArray($response->json());
+        return $this->requests->update(userId: $userId, body: $body, idProperty: $idProperty)->send();
     }
 
     /**
@@ -129,6 +125,6 @@ final class UserProvisioningApi
      */
     public function delete(string $userId, ?string $idProperty = null): void
     {
-        $this->transport->request('DELETE', '/settings/users/2026-09/' . rawurlencode((string) $userId), ['idProperty' => $idProperty], null);
+        $this->requests->delete(userId: $userId, idProperty: $idProperty)->send();
     }
 }

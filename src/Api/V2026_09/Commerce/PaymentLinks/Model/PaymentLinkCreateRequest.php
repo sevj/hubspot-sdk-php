@@ -62,11 +62,11 @@ final class PaymentLinkCreateRequest implements Model
         try {
             return new self(
                 acceptedPaymentMethods: $data['acceptedPaymentMethods'] ?? null,
-                additionalFormFields: Hydrator::list($data['additionalFormFields'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField::class)),
+                additionalFormFields: Hydrator::models($data['additionalFormFields'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkFormField::class),
                 currencyCode: $data['currencyCode'] ?? null,
                 enableDefaultCheckoutFees: $data['enableDefaultCheckoutFees'] ?? null,
                 feeObjectIds: $data['feeObjectIds'] ?? null,
-                fees: Hydrator::list($data['fees'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeRequest::class)),
+                fees: Hydrator::models($data['fees'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\FeeRequest::class),
                 includeEmailInSuccessRedirect: $data['includeEmailInSuccessRedirect'] ?? null,
                 isOneTimeUseEnabled: $data['isOneTimeUseEnabled'] ?? null,
                 lineItemObjectIds: $data['lineItemObjectIds'] ?? null,
@@ -74,7 +74,7 @@ final class PaymentLinkCreateRequest implements Model
                 paymentLinkName: $data['paymentLinkName'] ?? null,
                 state: $data['state'] ?? null,
                 taxObjectIds: $data['taxObjectIds'] ?? null,
-                taxes: Hydrator::list($data['taxes'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxRequest::class)),
+                taxes: Hydrator::models($data['taxes'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\TaxRequest::class),
                 automatedSalesTaxEnabled: $data['automatedSalesTaxEnabled'] ?? null,
                 businessUnitId: $data['businessUnitId'] ?? null,
                 collectFullBillingAddress: $data['collectFullBillingAddress'] ?? null,

@@ -28,7 +28,7 @@ final class TeamCreateRequest implements Model
     {
         try {
             return new self(
-                members: Hydrator::list($data['members'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberAssignment::class)),
+                members: Hydrator::models($data['members'] ?? null, \Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\TeamMemberAssignment::class),
                 name: $data['name'] ?? null,
                 parentTeamId: $data['parentTeamId'] ?? null,
             );

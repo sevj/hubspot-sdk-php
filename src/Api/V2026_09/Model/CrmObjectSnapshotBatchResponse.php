@@ -28,7 +28,7 @@ final class CrmObjectSnapshotBatchResponse implements Model
     {
         try {
             return new self(
-                snapshotResponses: Hydrator::list($data['snapshotResponses'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotResponse::class)),
+                snapshotResponses: Hydrator::models($data['snapshotResponses'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\CrmObjectSnapshotResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -47,10 +47,10 @@ final class SimplePublicUpsertObject implements Model
                 new: $data['new'] ?? null,
                 objectWriteTraceId: $data['objectWriteTraceId'] ?? null,
                 properties: $data['properties'] ?? null,
-                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::list($v, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class))),
+                propertiesWithHistory: Hydrator::map($data['propertiesWithHistory'] ?? null, static fn (mixed $v) => Hydrator::models($v, \Sevj\HubSpot\Api\V2026_09\Model\ValueWithTimestamp::class)),
                 updatedAt: Hydrator::dateTime($data['updatedAt'] ?? null),
                 url: $data['url'] ?? null,
-                warnings: Hydrator::list($data['warnings'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning::class)),
+                warnings: Hydrator::models($data['warnings'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectWarning::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

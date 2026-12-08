@@ -103,6 +103,11 @@ final class TypeMapper
     private function list(array $items, SpecFile $spec): Type
     {
         $inner = $this->map($items, $spec);
+        if ($inner->model !== null) {
+            $class = $inner->php;
+
+            return new Type('array', "list<{$inner->doc}>", static fn (string $e) => self::H . "::models({$e}, {$class}::class)");
+        }
         $hydrator = $inner->needsHydration()
             ? static fn (string $e) => self::H . "::list({$e}, static fn (mixed \$v) => " . $inner->hydrate('$v') . ')'
             : null;
@@ -115,6 +120,11 @@ final class TypeMapper
         $additional = $schema['additionalProperties'] ?? null;
         if (empty($schema['properties']) && is_array($additional) && $additional !== []) {
             $inner = $this->map($additional, $spec);
+            if ($inner->model !== null) {
+                $class = $inner->php;
+
+                return new Type('array', "array<string, {$inner->doc}>", static fn (string $e) => self::H . "::modelMap({$e}, {$class}::class)");
+            }
             // HubSpot sends null for empty values in maps (e.g. CRM properties), whatever the spec says.
             $hydrator = $inner->needsHydration()
                 ? static fn (string $e) => self::H . "::map({$e}, static fn (mixed \$v) => " . $inner->hydrate('$v') . ')'

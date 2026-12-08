@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\SourceCode;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SourceCodeApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SourceCodeRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SourceCodeRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SourceCodeRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class SourceCodeApi
      */
     public function createExtractAsync(\Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\FileExtractRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Model\TaskLocator
     {
-        $response = $this->transport->request('POST', '/cms/source-code/2026-09/extract/async', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\TaskLocator::fromArray($response->json());
+        return $this->requests->createExtractAsync(body: $body)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class SourceCodeApi
      */
     public function getExtractAsyncTaskStatus(int $taskId): \Sevj\HubSpot\Api\V2026_09\Model\ActionResponse
     {
-        $response = $this->transport->request('GET', '/cms/source-code/2026-09/extract/async/tasks/' . rawurlencode((string) $taskId) . '/status', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\ActionResponse::fromArray($response->json());
+        return $this->requests->getExtractAsyncTaskStatus(taskId: $taskId)->send();
     }
 
     /**
@@ -51,7 +57,7 @@ final class SourceCodeApi
      */
     public function getContent(string $environment, string $path): void
     {
-        $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], null);
+        $this->requests->getContent(environment: $environment, path: $path)->send();
     }
 
     /**
@@ -64,9 +70,7 @@ final class SourceCodeApi
      */
     public function createContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
     {
-        $response = $this->transport->request('POST', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
+        return $this->requests->createContent(environment: $environment, path: $path, file: $file)->send();
     }
 
     /**
@@ -77,9 +81,7 @@ final class SourceCodeApi
      */
     public function updateContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
     {
-        $response = $this->transport->request('PUT', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
+        return $this->requests->updateContent(environment: $environment, path: $path, file: $file)->send();
     }
 
     /**
@@ -89,7 +91,7 @@ final class SourceCodeApi
      */
     public function deleteContent(string $environment, string $path): void
     {
-        $this->transport->request('DELETE', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], null);
+        $this->requests->deleteContent(environment: $environment, path: $path)->send();
     }
 
     /**
@@ -99,9 +101,7 @@ final class SourceCodeApi
      */
     public function getMetadata(string $environment, string $path, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
     {
-        $response = $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/metadata/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), ['properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
+        return $this->requests->getMetadata(environment: $environment, path: $path, properties: $properties)->send();
     }
 
     /**
@@ -112,6 +112,6 @@ final class SourceCodeApi
      */
     public function validateContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): void
     {
-        $this->transport->request('POST', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/validate/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
+        $this->requests->validateContent(environment: $environment, path: $path, file: $file)->send();
     }
 }

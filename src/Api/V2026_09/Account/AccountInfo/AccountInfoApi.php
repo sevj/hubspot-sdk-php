@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Account\AccountInfo;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class AccountInfoApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly AccountInfoRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new AccountInfoRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): AccountInfoRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class AccountInfoApi
      */
     public function listApiUsageDailyPrivateApps(): \Sevj\HubSpot\Api\V2026_09\Account\AccountInfo\Model\CollectionResponseApiUsageNoPaging
     {
-        $response = $this->transport->request('GET', '/account-info/2026-09/api-usage/daily/private-apps', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Account\AccountInfo\Model\CollectionResponseApiUsageNoPaging::fromArray($response->json());
+        return $this->requests->listApiUsageDailyPrivateApps()->send();
     }
 
     /**
@@ -38,8 +46,6 @@ final class AccountInfoApi
      */
     public function getDetails(): \Sevj\HubSpot\Api\V2026_09\Account\AccountInfo\Model\PortalInformationResponseSeptember2026
     {
-        $response = $this->transport->request('GET', '/account-info/2026-09/details', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Account\AccountInfo\Model\PortalInformationResponseSeptember2026::fromArray($response->json());
+        return $this->requests->getDetails()->send();
     }
 }

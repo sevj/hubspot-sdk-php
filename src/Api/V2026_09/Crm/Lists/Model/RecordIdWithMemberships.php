@@ -32,7 +32,7 @@ final class RecordIdWithMemberships implements Model
             return new self(
                 objectTypeId: $data['objectTypeId'] ?? null,
                 recordId: $data['recordId'] ?? null,
-                recordListMemberships: Hydrator::list($data['recordListMemberships'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordListMembership::class)),
+                recordListMemberships: Hydrator::models($data['recordListMemberships'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordListMembership::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

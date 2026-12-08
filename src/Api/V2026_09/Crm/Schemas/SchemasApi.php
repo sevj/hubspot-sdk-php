@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Schemas;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SchemasApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SchemasRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SchemasRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SchemasRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class SchemasApi
      */
     public function listSchemas(?bool $archived = null, ?bool $includeAssociationDefinitions = null, ?bool $includeAuditMetadata = null, ?bool $includePropertyDefinitions = null): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging
     {
-        $response = $this->transport->request('GET', '/crm-object-schemas/2026-09/schemas', ['archived' => $archived, 'includeAssociationDefinitions' => $includeAssociationDefinitions, 'includeAuditMetadata' => $includeAuditMetadata, 'includePropertyDefinitions' => $includePropertyDefinitions], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging::fromArray($response->json());
+        return $this->requests->listSchemas(archived: $archived, includeAssociationDefinitions: $includeAssociationDefinitions, includeAuditMetadata: $includeAuditMetadata, includePropertyDefinitions: $includePropertyDefinitions)->send();
     }
 
     /**
@@ -39,9 +47,7 @@ final class SchemasApi
      */
     public function createSchema(\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema
     {
-        $response = $this->transport->request('POST', '/crm-object-schemas/2026-09/schemas', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema::fromArray($response->json());
+        return $this->requests->createSchema(body: $body)->send();
     }
 
     /**
@@ -52,9 +58,7 @@ final class SchemasApi
      */
     public function batchReadSchemas(\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging
     {
-        $response = $this->transport->request('POST', '/crm-object-schemas/2026-09/schemas/batch/read', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging::fromArray($response->json());
+        return $this->requests->batchReadSchemas(body: $body)->send();
     }
 
     /**
@@ -64,9 +68,7 @@ final class SchemasApi
      */
     public function getSchema(string $objectType, ?bool $includeAssociationDefinitions = null, ?bool $includeAuditMetadata = null, ?bool $includePropertyDefinitions = null): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema
     {
-        $response = $this->transport->request('GET', '/crm-object-schemas/2026-09/schemas/' . rawurlencode((string) $objectType), ['includeAssociationDefinitions' => $includeAssociationDefinitions, 'includeAuditMetadata' => $includeAuditMetadata, 'includePropertyDefinitions' => $includePropertyDefinitions], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema::fromArray($response->json());
+        return $this->requests->getSchema(objectType: $objectType, includeAssociationDefinitions: $includeAssociationDefinitions, includeAuditMetadata: $includeAuditMetadata, includePropertyDefinitions: $includePropertyDefinitions)->send();
     }
 
     /**
@@ -77,9 +79,7 @@ final class SchemasApi
      */
     public function updateSchema(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinitionPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinition
     {
-        $response = $this->transport->request('PATCH', '/crm-object-schemas/2026-09/schemas/' . rawurlencode((string) $objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\ObjectTypeDefinition::fromArray($response->json());
+        return $this->requests->updateSchema(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -89,7 +89,7 @@ final class SchemasApi
      */
     public function deleteSchema(string $objectType, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/crm-object-schemas/2026-09/schemas/' . rawurlencode((string) $objectType), ['archived' => $archived], null);
+        $this->requests->deleteSchema(objectType: $objectType, archived: $archived)->send();
     }
 
     /**
@@ -100,9 +100,7 @@ final class SchemasApi
      */
     public function createSchemaAssociations(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinitionEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition
     {
-        $response = $this->transport->request('POST', '/crm-object-schemas/2026-09/schemas/' . rawurlencode((string) $objectType) . '/associations', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\AssociationDefinition::fromArray($response->json());
+        return $this->requests->createSchemaAssociations(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -112,6 +110,6 @@ final class SchemasApi
      */
     public function deleteSchemaAssociation(string $objectType, string $associationIdentifier): void
     {
-        $this->transport->request('DELETE', '/crm-object-schemas/2026-09/schemas/' . rawurlencode((string) $objectType) . '/associations/' . rawurlencode((string) $associationIdentifier), [], null);
+        $this->requests->deleteSchemaAssociation(objectType: $objectType, associationIdentifier: $associationIdentifier)->send();
     }
 }

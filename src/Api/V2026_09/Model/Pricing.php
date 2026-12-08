@@ -30,7 +30,7 @@ final class Pricing implements Model
     {
         try {
             return new self(
-                prices: Hydrator::list($data['prices'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PriceEntry::class)),
+                prices: Hydrator::models($data['prices'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PriceEntry::class),
                 pricingModel: $data['pricingModel'] ?? null,
             );
         } catch (\TypeError $e) {

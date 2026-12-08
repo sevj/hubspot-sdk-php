@@ -41,7 +41,7 @@ final class PublicSequenceStepRequest implements Model
                 delayMillis: $data['delayMillis'] ?? null,
                 dynamic: $data['dynamic'] ?? null,
                 stepOrder: $data['stepOrder'] ?? null,
-                variants: Hydrator::list($data['variants'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepVariantRequest::class)),
+                variants: Hydrator::models($data['variants'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceStepVariantRequest::class),
                 delayMillisMax: $data['delayMillisMax'] ?? null,
                 delayMillisMin: $data['delayMillisMin'] ?? null,
                 emailPattern: Hydrator::model($data['emailPattern'] ?? null, \Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\PublicSequenceEmailPatternRequest::class),

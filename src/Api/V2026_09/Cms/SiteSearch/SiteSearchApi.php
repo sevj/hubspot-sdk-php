@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class SiteSearchApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly SiteSearchRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new SiteSearchRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): SiteSearchRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class SiteSearchApi
      */
     public function getIndexedData(string $contentId, ?string $type = null): \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedData
     {
-        $response = $this->transport->request('GET', '/cms/site-search/2026-09/indexed-data/' . rawurlencode((string) $contentId), ['type' => $type], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\IndexedData::fromArray($response->json());
+        return $this->requests->getIndexedData(contentId: $contentId, type: $type)->send();
     }
 
     /**
@@ -46,8 +54,6 @@ final class SiteSearchApi
      */
     public function search(?bool $analytics = null, ?bool $autocomplete = null, ?float $boostLimit = null, ?string $boostRecent = null, ?array $domain = null, ?array $groupId = null, ?string $hubdbQuery = null, ?string $language = null, ?string $length = null, ?int $limit = null, ?bool $matchPrefix = null, ?int $offset = null, ?array $pathPrefix = null, ?float $popularityBoost = null, ?array $property = null, ?string $q = null, ?int $tableId = null, ?array $type = null, ?array $types = null): \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\PublicSearchResults
     {
-        $response = $this->transport->request('GET', '/cms/site-search/2026-09/search', ['analytics' => $analytics, 'autocomplete' => $autocomplete, 'boostLimit' => $boostLimit, 'boostRecent' => $boostRecent, 'domain' => $domain, 'groupId' => $groupId, 'hubdbQuery' => $hubdbQuery, 'language' => $language, 'length' => $length, 'limit' => $limit, 'matchPrefix' => $matchPrefix, 'offset' => $offset, 'pathPrefix' => $pathPrefix, 'popularityBoost' => $popularityBoost, 'property' => $property, 'q' => $q, 'tableId' => $tableId, 'type' => $type, 'types' => $types], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Cms\SiteSearch\Model\PublicSearchResults::fromArray($response->json());
+        return $this->requests->search(analytics: $analytics, autocomplete: $autocomplete, boostLimit: $boostLimit, boostRecent: $boostRecent, domain: $domain, groupId: $groupId, hubdbQuery: $hubdbQuery, language: $language, length: $length, limit: $limit, matchPrefix: $matchPrefix, offset: $offset, pathPrefix: $pathPrefix, popularityBoost: $popularityBoost, property: $property, q: $q, tableId: $tableId, type: $type, types: $types)->send();
     }
 }

@@ -26,7 +26,7 @@ final class BatchInputRecordIdInput implements Model
     {
         try {
             return new self(
-                inputs: Hydrator::list($data['inputs'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordIdInput::class)),
+                inputs: Hydrator::models($data['inputs'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\RecordIdInput::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

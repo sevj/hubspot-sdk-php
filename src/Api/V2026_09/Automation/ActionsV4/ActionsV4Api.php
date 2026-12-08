@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ActionsV4Api
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ActionsV4Requests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ActionsV4Requests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ActionsV4Requests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ActionsV4Api
      */
     public function list(int $appId, ?string $after = null, ?bool $archived = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId), ['after' => $after, 'archived' => $archived, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging::fromArray($response->json());
+        return $this->requests->list(appId: $appId, after: $after, archived: $archived, limit: $limit)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class ActionsV4Api
      */
     public function create(int $appId, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinitionEgg|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition
     {
-        $response = $this->transport->request('POST', '/automation/actions/2026-09/' . rawurlencode((string) $appId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition::fromArray($response->json());
+        return $this->requests->create(appId: $appId, body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class ActionsV4Api
      */
     public function get(int $appId, string $definitionId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition::fromArray($response->json());
+        return $this->requests->get(appId: $appId, definitionId: $definitionId, archived: $archived)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class ActionsV4Api
      */
     public function update(int $appId, string $definitionId, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinitionPatch|array $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition
     {
-        $response = $this->transport->request('PATCH', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinition::fromArray($response->json());
+        return $this->requests->update(appId: $appId, definitionId: $definitionId, body: $body)->send();
     }
 
     /**
@@ -90,7 +92,7 @@ final class ActionsV4Api
      */
     public function delete(int $appId, string $definitionId): void
     {
-        $this->transport->request('DELETE', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId), [], null);
+        $this->requests->delete(appId: $appId, definitionId: $definitionId)->send();
     }
 
     /**
@@ -100,9 +102,7 @@ final class ActionsV4Api
      */
     public function listFunctions(int $appId, string $definitionId): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionFunctionIdentifierNoPaging
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionFunctionIdentifierNoPaging::fromArray($response->json());
+        return $this->requests->listFunctions(appId: $appId, definitionId: $definitionId)->send();
     }
 
     /**
@@ -112,9 +112,7 @@ final class ActionsV4Api
      */
     public function listFunctionsByType(int $appId, string $definitionId, string $functionType): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunction
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunction::fromArray($response->json());
+        return $this->requests->listFunctionsByType(appId: $appId, definitionId: $definitionId, functionType: $functionType)->send();
     }
 
     /**
@@ -124,9 +122,7 @@ final class ActionsV4Api
      */
     public function createFunction(int $appId, string $definitionId, string $functionType, string $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier
     {
-        $response = $this->transport->request('PUT', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType), [], $body, Body::TEXT);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::fromArray($response->json());
+        return $this->requests->createFunction(appId: $appId, definitionId: $definitionId, functionType: $functionType, body: $body)->send();
     }
 
     /**
@@ -136,7 +132,7 @@ final class ActionsV4Api
      */
     public function deleteFunctionByType(int $appId, string $definitionId, string $functionType): void
     {
-        $this->transport->request('DELETE', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType), [], null);
+        $this->requests->deleteFunctionByType(appId: $appId, definitionId: $definitionId, functionType: $functionType)->send();
     }
 
     /**
@@ -146,9 +142,7 @@ final class ActionsV4Api
      */
     public function getFunction(int $appId, string $definitionId, string $functionType, string $functionId): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunction
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType) . '/' . rawurlencode((string) $functionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunction::fromArray($response->json());
+        return $this->requests->getFunction(appId: $appId, definitionId: $definitionId, functionType: $functionType, functionId: $functionId)->send();
     }
 
     /**
@@ -158,9 +152,7 @@ final class ActionsV4Api
      */
     public function updateFunction(int $appId, string $definitionId, string $functionType, string $functionId, string $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier
     {
-        $response = $this->transport->request('PUT', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType) . '/' . rawurlencode((string) $functionId), [], $body, Body::TEXT);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::fromArray($response->json());
+        return $this->requests->updateFunction(appId: $appId, definitionId: $definitionId, functionType: $functionType, functionId: $functionId, body: $body)->send();
     }
 
     /**
@@ -170,7 +162,7 @@ final class ActionsV4Api
      */
     public function deleteFunction(int $appId, string $definitionId, string $functionType, string $functionId): void
     {
-        $this->transport->request('DELETE', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType) . '/' . rawurlencode((string) $functionId), [], null);
+        $this->requests->deleteFunction(appId: $appId, definitionId: $definitionId, functionType: $functionType, functionId: $functionId)->send();
     }
 
     /**
@@ -180,9 +172,7 @@ final class ActionsV4Api
      */
     public function getRequiresObject(int $appId, string $definitionId): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinitionRequiresObjectResponse
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/requires-object', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinitionRequiresObjectResponse::fromArray($response->json());
+        return $this->requests->getRequiresObject(appId: $appId, definitionId: $definitionId)->send();
     }
 
     /**
@@ -193,7 +183,7 @@ final class ActionsV4Api
      */
     public function createRequiresObject(int $appId, string $definitionId, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionDefinitionRequiresObjectRequest|array $body): void
     {
-        $this->transport->request('POST', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/requires-object', [], $body);
+        $this->requests->createRequiresObject(appId: $appId, definitionId: $definitionId, body: $body)->send();
     }
 
     /**
@@ -203,9 +193,7 @@ final class ActionsV4Api
      */
     public function listRevisions(int $appId, string $definitionId, ?string $after = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/revisions', ['after' => $after, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging::fromArray($response->json());
+        return $this->requests->listRevisions(appId: $appId, definitionId: $definitionId, after: $after, limit: $limit)->send();
     }
 
     /**
@@ -229,9 +217,7 @@ final class ActionsV4Api
      */
     public function getRevision(int $appId, string $definitionId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionRevision
     {
-        $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionRevision::fromArray($response->json());
+        return $this->requests->getRevision(appId: $appId, definitionId: $definitionId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -242,7 +228,7 @@ final class ActionsV4Api
      */
     public function completeCallbacks(\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\BatchInputCallbackCompletionBatchRequest|array $body): void
     {
-        $this->transport->request('POST', '/automation/actions/callbacks/2026-09/complete', [], $body);
+        $this->requests->completeCallbacks(body: $body)->send();
     }
 
     /**
@@ -253,6 +239,6 @@ final class ActionsV4Api
      */
     public function completeCallback(string $callbackId, \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CallbackCompletionRequest|array $body): void
     {
-        $this->transport->request('POST', '/automation/actions/callbacks/2026-09/' . rawurlencode((string) $callbackId) . '/complete', [], $body);
+        $this->requests->completeCallback(callbackId: $callbackId, body: $body)->send();
     }
 }

@@ -39,7 +39,7 @@ final class Error implements Model
                 category: $data['category'] ?? null,
                 context: $data['context'] ?? null,
                 correlationId: $data['correlationId'] ?? null,
-                errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail::class)),
+                errors: Hydrator::models($data['errors'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\ErrorDetail::class),
                 links: $data['links'] ?? null,
                 message: $data['message'] ?? null,
                 subCategory: $data['subCategory'] ?? null,

@@ -26,7 +26,7 @@ final class PreResolvedContacts implements Model
     {
         try {
             return new self(
-                contacts: Hydrator::list($data['contacts'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PreResolvedContact::class)),
+                contacts: Hydrator::models($data['contacts'] ?? null, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PreResolvedContact::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

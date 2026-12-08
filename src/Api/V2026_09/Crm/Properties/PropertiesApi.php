@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Properties;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PropertiesApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PropertiesRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PropertiesRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PropertiesRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -27,9 +37,7 @@ final class PropertiesApi
      */
     public function list(string $objectType, ?bool $archived = null, ?string $dataSensitivity = null, ?string $locale = null, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\CollectionResponsePropertyNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/properties/2026-09/' . rawurlencode((string) $objectType), ['archived' => $archived, 'dataSensitivity' => $dataSensitivity, 'locale' => $locale, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\CollectionResponsePropertyNoPaging::fromArray($response->json());
+        return $this->requests->list(objectType: $objectType, archived: $archived, dataSensitivity: $dataSensitivity, locale: $locale, properties: $properties)->send();
     }
 
     /**
@@ -40,9 +48,7 @@ final class PropertiesApi
      */
     public function create(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\PropertyCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\Property
     {
-        $response = $this->transport->request('POST', '/crm/properties/2026-09/' . rawurlencode((string) $objectType), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\Property::fromArray($response->json());
+        return $this->requests->create(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -53,7 +59,7 @@ final class PropertiesApi
      */
     public function batchArchive(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPropertyName|array $body): void
     {
-        $this->transport->request('POST', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/batch/archive', [], $body);
+        $this->requests->batchArchive(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -65,12 +71,7 @@ final class PropertiesApi
      */
     public function batchCreate(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPropertyCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponseProperty|\Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponsePropertyWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/batch/create', [], $body);
-
-        return match ($response->status()) {
-            201 => \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponseProperty::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponsePropertyWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchCreate(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -82,12 +83,7 @@ final class PropertiesApi
      */
     public function batchRead(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchReadInputPropertyName|array $body, ?string $locale = null): \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponseProperty|\Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponsePropertyWithErrors
     {
-        $response = $this->transport->request('POST', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/batch/read', ['locale' => $locale], $body);
-
-        return match ($response->status()) {
-            200 => \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponseProperty::fromArray($response->json()),
-            default => \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\BatchResponsePropertyWithErrors::fromArray($response->json()),
-        };
+        return $this->requests->batchRead(objectType: $objectType, body: $body, locale: $locale)->send();
     }
 
     /**
@@ -97,9 +93,7 @@ final class PropertiesApi
      */
     public function listGroups(string $objectType, ?string $locale = null): \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePropertyGroupNoPaging
     {
-        $response = $this->transport->request('GET', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/groups', ['locale' => $locale], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\CollectionResponsePropertyGroupNoPaging::fromArray($response->json());
+        return $this->requests->listGroups(objectType: $objectType, locale: $locale)->send();
     }
 
     /**
@@ -110,9 +104,7 @@ final class PropertiesApi
      */
     public function createGroup(string $objectType, \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroupCreate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('POST', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/groups', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->createGroup(objectType: $objectType, body: $body)->send();
     }
 
     /**
@@ -122,9 +114,7 @@ final class PropertiesApi
      */
     public function getGroup(string $objectType, string $groupName, ?string $locale = null): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('GET', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), ['locale' => $locale], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->getGroup(objectType: $objectType, groupName: $groupName, locale: $locale)->send();
     }
 
     /**
@@ -135,9 +125,7 @@ final class PropertiesApi
      */
     public function updateGroup(string $objectType, string $groupName, \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroupUpdate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup
     {
-        $response = $this->transport->request('PATCH', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\PropertyGroup::fromArray($response->json());
+        return $this->requests->updateGroup(objectType: $objectType, groupName: $groupName, body: $body)->send();
     }
 
     /**
@@ -147,7 +135,7 @@ final class PropertiesApi
      */
     public function deleteGroup(string $objectType, string $groupName): void
     {
-        $this->transport->request('DELETE', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/groups/' . rawurlencode((string) $groupName), [], null);
+        $this->requests->deleteGroup(objectType: $objectType, groupName: $groupName)->send();
     }
 
     /**
@@ -158,9 +146,7 @@ final class PropertiesApi
      */
     public function get(string $objectType, string $propertyName, ?bool $archived = null, ?string $dataSensitivity = null, ?string $locale = null, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Model\Property
     {
-        $response = $this->transport->request('GET', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), ['archived' => $archived, 'dataSensitivity' => $dataSensitivity, 'locale' => $locale, 'properties' => $properties], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\Property::fromArray($response->json());
+        return $this->requests->get(objectType: $objectType, propertyName: $propertyName, archived: $archived, dataSensitivity: $dataSensitivity, locale: $locale, properties: $properties)->send();
     }
 
     /**
@@ -171,9 +157,7 @@ final class PropertiesApi
      */
     public function update(string $objectType, string $propertyName, \Sevj\HubSpot\Api\V2026_09\Crm\Properties\Model\PropertyUpdate|array $body): \Sevj\HubSpot\Api\V2026_09\Model\Property
     {
-        $response = $this->transport->request('PATCH', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\Property::fromArray($response->json());
+        return $this->requests->update(objectType: $objectType, propertyName: $propertyName, body: $body)->send();
     }
 
     /**
@@ -183,6 +167,6 @@ final class PropertiesApi
      */
     public function delete(string $objectType, string $propertyName): void
     {
-        $this->transport->request('DELETE', '/crm/properties/2026-09/' . rawurlencode((string) $objectType) . '/' . rawurlencode((string) $propertyName), [], null);
+        $this->requests->delete(objectType: $objectType, propertyName: $propertyName)->send();
     }
 }

@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class PaymentLinksApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly PaymentLinksRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new PaymentLinksRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): PaymentLinksRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class PaymentLinksApi
      */
     public function listPaymentLinks(?string $after = null, ?bool $archived = null, ?int $createdAfter = null, ?int $createdAt = null, ?int $createdBefore = null, ?int $limit = null, ?string $sort = null, ?int $updatedAfter = null, ?int $updatedAt = null, ?int $updatedBefore = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\CollectionResponsePaymentLinkResponseForwardPaging
     {
-        $response = $this->transport->request('GET', '/commerce/payment-links/2026-09/payment-links', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\CollectionResponsePaymentLinkResponseForwardPaging::fromArray($response->json());
+        return $this->requests->listPaymentLinks(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -53,9 +61,7 @@ final class PaymentLinksApi
      */
     public function createPaymentLink(\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse
     {
-        $response = $this->transport->request('POST', '/commerce/payment-links/2026-09/payment-links', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse::fromArray($response->json());
+        return $this->requests->createPaymentLink(body: $body)->send();
     }
 
     /**
@@ -65,9 +71,7 @@ final class PaymentLinksApi
      */
     public function getPaymentLink(string $paymentLinkId, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse
     {
-        $response = $this->transport->request('GET', '/commerce/payment-links/2026-09/payment-links/' . rawurlencode((string) $paymentLinkId), ['archived' => $archived], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse::fromArray($response->json());
+        return $this->requests->getPaymentLink(paymentLinkId: $paymentLinkId, archived: $archived)->send();
     }
 
     /**
@@ -78,9 +82,7 @@ final class PaymentLinksApi
      */
     public function updatePaymentLink(string $paymentLinkId, \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse
     {
-        $response = $this->transport->request('PATCH', '/commerce/payment-links/2026-09/payment-links/' . rawurlencode((string) $paymentLinkId), [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\PaymentLinkResponse::fromArray($response->json());
+        return $this->requests->updatePaymentLink(paymentLinkId: $paymentLinkId, body: $body)->send();
     }
 
     /**
@@ -90,6 +92,6 @@ final class PaymentLinksApi
      */
     public function deletePaymentLink(string $paymentLinkId): void
     {
-        $this->transport->request('DELETE', '/commerce/payment-links/2026-09/payment-links/' . rawurlencode((string) $paymentLinkId), [], null);
+        $this->requests->deletePaymentLink(paymentLinkId: $paymentLinkId)->send();
     }
 }

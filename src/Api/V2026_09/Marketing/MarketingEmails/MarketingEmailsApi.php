@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class MarketingEmailsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly MarketingEmailsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new MarketingEmailsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): MarketingEmailsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -29,9 +39,7 @@ final class MarketingEmailsApi
      */
     public function list(?string $after = null, ?bool $archived = null, ?string $campaign = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?array $includedProperties = null, ?bool $includeStats = null, ?bool $isPublished = null, ?int $limit = null, ?bool $marketingCampaignNames = null, ?\DateTimeImmutable $publishedAfter = null, ?\DateTimeImmutable $publishedAt = null, ?\DateTimeImmutable $publishedBefore = null, ?array $sort = null, ?string $type = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null, ?bool $variantStats = null, ?bool $workflowNames = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09', ['after' => $after, 'archived' => $archived, 'campaign' => $campaign, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'includedProperties' => $includedProperties, 'includeStats' => $includeStats, 'isPublished' => $isPublished, 'limit' => $limit, 'marketingCampaignNames' => $marketingCampaignNames, 'publishedAfter' => $publishedAfter, 'publishedAt' => $publishedAt, 'publishedBefore' => $publishedBefore, 'sort' => $sort, 'type' => $type, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore, 'variantStats' => $variantStats, 'workflowNames' => $workflowNames], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail::fromArray($response->json());
+        return $this->requests->list(after: $after, archived: $archived, campaign: $campaign, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, includedProperties: $includedProperties, includeStats: $includeStats, isPublished: $isPublished, limit: $limit, marketingCampaignNames: $marketingCampaignNames, publishedAfter: $publishedAfter, publishedAt: $publishedAt, publishedBefore: $publishedBefore, sort: $sort, type: $type, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, variantStats: $variantStats, workflowNames: $workflowNames)->send();
     }
 
     /**
@@ -59,9 +67,7 @@ final class MarketingEmailsApi
      */
     public function create(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailCreateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('POST', '/marketing/emails/2026-09', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->create(body: $body)->send();
     }
 
     /**
@@ -72,9 +78,7 @@ final class MarketingEmailsApi
      */
     public function createAbTestVariation(\Sevj\HubSpot\Api\V2026_09\Model\AbTestCreateRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('POST', '/marketing/emails/2026-09/ab-test/create-variation', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->createAbTestVariation(body: $body)->send();
     }
 
     /**
@@ -85,9 +89,7 @@ final class MarketingEmailsApi
      */
     public function clone(\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('POST', '/marketing/emails/2026-09/clone', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->clone(body: $body)->send();
     }
 
     /**
@@ -99,9 +101,7 @@ final class MarketingEmailsApi
      */
     public function listStatisticsHistogram(?array $emailIds = null, ?\DateTimeImmutable $endTimestamp = null, ?string $interval = null, ?\DateTimeImmutable $startTimestamp = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalEmailStatisticInterval
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/statistics/histogram', ['emailIds' => $emailIds, 'endTimestamp' => $endTimestamp, 'interval' => $interval, 'startTimestamp' => $startTimestamp], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalEmailStatisticInterval::fromArray($response->json());
+        return $this->requests->listStatisticsHistogram(emailIds: $emailIds, endTimestamp: $endTimestamp, interval: $interval, startTimestamp: $startTimestamp)->send();
     }
 
     /**
@@ -112,9 +112,7 @@ final class MarketingEmailsApi
      */
     public function getStatisticsList(?array $emailIds = null, ?\DateTimeImmutable $endTimestamp = null, ?string $property = null, ?\DateTimeImmutable $startTimestamp = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\AggregateEmailStatistics
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/statistics/list', ['emailIds' => $emailIds, 'endTimestamp' => $endTimestamp, 'property' => $property, 'startTimestamp' => $startTimestamp], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\AggregateEmailStatistics::fromArray($response->json());
+        return $this->requests->getStatisticsList(emailIds: $emailIds, endTimestamp: $endTimestamp, property: $property, startTimestamp: $startTimestamp)->send();
     }
 
     /**
@@ -125,9 +123,7 @@ final class MarketingEmailsApi
      */
     public function get(string $emailId, ?bool $archived = null, ?array $includedProperties = null, ?bool $includeStats = null, ?bool $marketingCampaignNames = null, ?bool $variantStats = null, ?bool $workflowNames = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId), ['archived' => $archived, 'includedProperties' => $includedProperties, 'includeStats' => $includeStats, 'marketingCampaignNames' => $marketingCampaignNames, 'variantStats' => $variantStats, 'workflowNames' => $workflowNames], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->get(emailId: $emailId, archived: $archived, includedProperties: $includedProperties, includeStats: $includeStats, marketingCampaignNames: $marketingCampaignNames, variantStats: $variantStats, workflowNames: $workflowNames)->send();
     }
 
     /**
@@ -138,9 +134,7 @@ final class MarketingEmailsApi
      */
     public function update(string $emailId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailUpdateRequest|array $body, ?bool $archived = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('PATCH', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId), ['archived' => $archived], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->update(emailId: $emailId, body: $body, archived: $archived)->send();
     }
 
     /**
@@ -150,7 +144,7 @@ final class MarketingEmailsApi
      */
     public function delete(string $emailId, ?bool $archived = null): void
     {
-        $this->transport->request('DELETE', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId), ['archived' => $archived], null);
+        $this->requests->delete(emailId: $emailId, archived: $archived)->send();
     }
 
     /**
@@ -161,9 +155,7 @@ final class MarketingEmailsApi
      */
     public function getAbTestGetVariation(string $emailId, ?bool $archived = null, ?array $includedProperties = null, ?bool $includeStats = null, ?bool $marketingCampaignNames = null, ?bool $variantStats = null, ?bool $workflowNames = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/ab-test/get-variation', ['archived' => $archived, 'includedProperties' => $includedProperties, 'includeStats' => $includeStats, 'marketingCampaignNames' => $marketingCampaignNames, 'variantStats' => $variantStats, 'workflowNames' => $workflowNames], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->getAbTestGetVariation(emailId: $emailId, archived: $archived, includedProperties: $includedProperties, includeStats: $includeStats, marketingCampaignNames: $marketingCampaignNames, variantStats: $variantStats, workflowNames: $workflowNames)->send();
     }
 
     /**
@@ -173,9 +165,7 @@ final class MarketingEmailsApi
      */
     public function getDraft(string $emailId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->getDraft(emailId: $emailId)->send();
     }
 
     /**
@@ -186,9 +176,7 @@ final class MarketingEmailsApi
      */
     public function updateDraft(string $emailId, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\EmailUpdateRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('PATCH', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/draft', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->updateDraft(emailId: $emailId, body: $body)->send();
     }
 
     /**
@@ -198,7 +186,7 @@ final class MarketingEmailsApi
      */
     public function resetDraft(string $emailId): void
     {
-        $this->transport->request('POST', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/draft/reset', [], null);
+        $this->requests->resetDraft(emailId: $emailId)->send();
     }
 
     /**
@@ -208,7 +196,7 @@ final class MarketingEmailsApi
      */
     public function publish(string $emailId): void
     {
-        $this->transport->request('POST', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/publish', [], null);
+        $this->requests->publish(emailId: $emailId)->send();
     }
 
     /**
@@ -218,9 +206,7 @@ final class MarketingEmailsApi
      */
     public function listRevisions(string $emailId, ?string $after = null, ?string $before = null, ?int $limit = null): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/revisions', ['after' => $after, 'before' => $before, 'limit' => $limit], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion::fromArray($response->json());
+        return $this->requests->listRevisions(emailId: $emailId, after: $after, before: $before, limit: $limit)->send();
     }
 
     /**
@@ -244,9 +230,7 @@ final class MarketingEmailsApi
      */
     public function getRevision(string $emailId, string $revisionId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmailVersion
     {
-        $response = $this->transport->request('GET', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/revisions/' . rawurlencode((string) $revisionId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmailVersion::fromArray($response->json());
+        return $this->requests->getRevision(emailId: $emailId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -256,7 +240,7 @@ final class MarketingEmailsApi
      */
     public function restoreRevision(string $emailId, string $revisionId): void
     {
-        $this->transport->request('POST', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore', [], null);
+        $this->requests->restoreRevision(emailId: $emailId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -266,9 +250,7 @@ final class MarketingEmailsApi
      */
     public function restoreRevisionToDraft(string $emailId, int $revisionId): \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail
     {
-        $response = $this->transport->request('POST', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore-to-draft', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail::fromArray($response->json());
+        return $this->requests->restoreRevisionToDraft(emailId: $emailId, revisionId: $revisionId)->send();
     }
 
     /**
@@ -278,6 +260,6 @@ final class MarketingEmailsApi
      */
     public function unpublish(string $emailId): void
     {
-        $this->transport->request('POST', '/marketing/emails/2026-09/' . rawurlencode((string) $emailId) . '/unpublish', [], null);
+        $this->requests->unpublish(emailId: $emailId)->send();
     }
 }

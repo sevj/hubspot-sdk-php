@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Events\Events;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class EventsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly EventsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new EventsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): EventsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -31,9 +41,7 @@ final class EventsApi
      */
     public function list(?string $after = null, ?string $before = null, ?string $eventType = null, ?array $id = null, ?int $limit = null, ?int $objectId = null, ?array $objectPropertyPropname = null, ?string $objectType = null, ?\DateTimeImmutable $occurredAfter = null, ?\DateTimeImmutable $occurredBefore = null, ?array $properties = null, ?array $propertyPropname = null, ?array $sort = null): \Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent
     {
-        $response = $this->transport->request('GET', '/events/event-occurrences/2026-09', ['after' => $after, 'before' => $before, 'eventType' => $eventType, 'id' => $id, 'limit' => $limit, 'objectId' => $objectId, 'objectProperty.{propname}' => $objectPropertyPropname, 'objectType' => $objectType, 'occurredAfter' => $occurredAfter, 'occurredBefore' => $occurredBefore, 'properties' => $properties, 'property.{propname}' => $propertyPropname, 'sort' => $sort], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent::fromArray($response->json());
+        return $this->requests->list(after: $after, before: $before, eventType: $eventType, id: $id, limit: $limit, objectId: $objectId, objectPropertyPropname: $objectPropertyPropname, objectType: $objectType, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, properties: $properties, propertyPropname: $propertyPropname, sort: $sort)->send();
     }
 
     /**
@@ -62,8 +70,6 @@ final class EventsApi
      */
     public function getEventTypes(): \Sevj\HubSpot\Api\V2026_09\Events\Events\Model\VisibleExternalEventTypeNames
     {
-        $response = $this->transport->request('GET', '/events/event-occurrences/2026-09/event-types', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Events\Events\Model\VisibleExternalEventTypeNames::fromArray($response->json());
+        return $this->requests->getEventTypes()->send();
     }
 }

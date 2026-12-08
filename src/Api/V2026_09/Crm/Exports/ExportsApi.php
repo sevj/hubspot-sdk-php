@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Exports;
 
-use Sevj\HubSpot\Runtime\Body;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
 use Sevj\HubSpot\Runtime\Response;
@@ -15,8 +13,20 @@ use Sevj\HubSpot\Runtime\Transport;
 
 final class ExportsApi
 {
-    public function __construct(private readonly Transport $transport)
+    private readonly ExportsRequests $requests;
+
+    public function __construct(Transport $transport)
     {
+        $this->requests = new ExportsRequests($transport);
+    }
+
+    /**
+     * The same operations, built but not sent: send PendingRequest::$request with your own client
+     * (e.g. concurrently) and read the response with PendingRequest::parse().
+     */
+    public function prepare(): ExportsRequests
+    {
+        return $this->requests;
     }
 
     /**
@@ -26,9 +36,7 @@ final class ExportsApi
      */
     public function createAsync(mixed $body): \Sevj\HubSpot\Api\V2026_09\Model\TaskLocator
     {
-        $response = $this->transport->request('POST', '/crm/exports/2026-09/export/async', [], $body);
-
-        return \Sevj\HubSpot\Api\V2026_09\Model\TaskLocator::fromArray($response->json());
+        return $this->requests->createAsync(body: $body)->send();
     }
 
     /**
@@ -38,9 +46,7 @@ final class ExportsApi
      */
     public function getAsyncTaskStatus(int $taskId): \Sevj\HubSpot\Api\V2026_09\Crm\Exports\Model\ActionResponseWithSingleResultUri
     {
-        $response = $this->transport->request('GET', '/crm/exports/2026-09/export/async/tasks/' . rawurlencode((string) $taskId) . '/status', [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Exports\Model\ActionResponseWithSingleResultUri::fromArray($response->json());
+        return $this->requests->getAsyncTaskStatus(taskId: $taskId)->send();
     }
 
     /**
@@ -50,8 +56,6 @@ final class ExportsApi
      */
     public function get(int $exportId): \Sevj\HubSpot\Api\V2026_09\Crm\Exports\Model\PublicExportResponse
     {
-        $response = $this->transport->request('GET', '/crm/exports/2026-09/export/' . rawurlencode((string) $exportId), [], null);
-
-        return \Sevj\HubSpot\Api\V2026_09\Crm\Exports\Model\PublicExportResponse::fromArray($response->json());
+        return $this->requests->get(exportId: $exportId)->send();
     }
 }

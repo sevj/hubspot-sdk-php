@@ -39,11 +39,11 @@ final class BatchResponsePublicDefaultAssociation implements Model
         try {
             return new self(
                 completedAt: Hydrator::dateTime($data['completedAt'] ?? null),
-                errors: Hydrator::list($data['errors'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class)),
+                errors: Hydrator::models($data['errors'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\StandardError::class),
                 links: $data['links'] ?? null,
                 numErrors: $data['numErrors'] ?? null,
                 requestedAt: Hydrator::dateTime($data['requestedAt'] ?? null),
-                results: Hydrator::list($data['results'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Model\PublicDefaultAssociation::class)),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PublicDefaultAssociation::class),
                 startedAt: Hydrator::dateTime($data['startedAt'] ?? null),
                 status: $data['status'] ?? null,
             );

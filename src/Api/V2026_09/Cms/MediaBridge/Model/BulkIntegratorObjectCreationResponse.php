@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class BulkIntegratorObjectCreationResponse implements Model
 {
     /**
-     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse|null>|null $createdObjects
+     * @param array<string, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse>|null $createdObjects
      */
     public function __construct(
         public readonly ?array $createdObjects = null,
@@ -28,7 +28,7 @@ final class BulkIntegratorObjectCreationResponse implements Model
     {
         try {
             return new self(
-                createdObjects: Hydrator::map($data['createdObjects'] ?? null, static fn (mixed $v) => Hydrator::model($v, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse::class)),
+                createdObjects: Hydrator::modelMap($data['createdObjects'] ?? null, \Sevj\HubSpot\Api\V2026_09\Cms\MediaBridge\Model\IntegratorObjectCreationResponse::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
