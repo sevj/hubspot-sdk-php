@@ -106,3 +106,17 @@ vendor/bin/phpunit
 
 HubSpot's specs are not licensed for redistribution: they stay out of this repository, and generated code
 does not copy their descriptions.
+
+## Maintenance
+
+- **CI** (`.github/workflows/ci.yml`): PHPUnit on PHP 8.2–8.5 (plus lowest dependencies), PHPStan level 6, and a check
+  that `src/Api` is exactly what the generator produces from the specs pinned in `specs.lock.json`.
+- **Weekly specs update** (`.github/workflows/specs-update.yml`): re-fetches HubSpot's specs, adds new date versions,
+  regenerates and opens a pull request with the spec changes, oasdiff breaking changes and the PHP API diff with a
+  suggested release level. The PR is a draft when the generator needs new entries in `generator/overrides.php`.
+
+Repository setup for the weekly job: allow GitHub Actions to create pull requests (Settings → Actions → General), and
+add a `SPECS_UPDATE_TOKEN` secret (fine-grained token, contents + pull requests: write) so CI runs on the PRs it opens.
+
+Release levels: new HubSpot version or added methods → minor; renamed/removed methods or a dropped HubSpot version →
+major (keep old method names through `overrides.php` to avoid a major when a spec fix renames something).
