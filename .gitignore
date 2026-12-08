@@ -1,0 +1,5 @@
+/vendor/
+/specs-cache/
+/.phpunit.cache/
+composer.lock
+/.idea/

@@ -1,0 +1,28 @@
+{
+    "name": "sevj/hubspot-php-sdk",
+    "description": "Unofficial PHP SDK for HubSpot's date-versioned REST APIs. Not affiliated with or endorsed by HubSpot.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["hubspot", "crm", "api", "sdk", "unofficial"],
+    "require": {
+        "php": "^8.2",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0",
+        "php-http/discovery": "^1.19"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "nyholm/psr7": "^1.8",
+        "php-http/mock-client": "^1.6"
+    },
+    "autoload": {
+        "psr-4": { "Sevj\\HubSpot\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Sevj\\HubSpot\\Tests\\": "tests/", "Sevj\\HubSpot\\Generator\\": "generator/src/" }
+    },
+    "config": {
+        "allow-plugins": { "php-http/discovery": true }
+    }
+}

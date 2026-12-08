@@ -1,0 +1,10 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../../vendor/autoload.php';
+
+$version = $argv[1] ?? exit("usage: fetch-specs <version, e.g. 2026-09>\n");
+echo "Fetching HubSpot specs for {$version}\n";
+(new Sevj\HubSpot\Generator\SpecRepository(__DIR__ . '/../../specs-cache'))->fetch($version, static fn (string $l) => print($l . "\n"));

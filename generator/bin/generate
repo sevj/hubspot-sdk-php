@@ -1,0 +1,26 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../../vendor/autoload.php';
+
+use Sevj\HubSpot\Generator\Generator;
+use Sevj\HubSpot\Generator\SpecRepository;
+
+$version = $argv[1] ?? exit("usage: generate <version> [--only=slug,slug] [--config]\n");
+$only = null;
+foreach (array_slice($argv, 2) as $arg) {
+    if (str_starts_with($arg, '--only=')) {
+        $only = array_values(array_filter(explode(',', substr($arg, 7))));
+    } elseif ($arg === '--config') {
+        $only = (require __DIR__ . '/../config.php')['specs'][$version] ?? null;
+    }
+}
+
+$generator = new Generator(new SpecRepository(__DIR__ . '/../../specs-cache'), __DIR__ . '/../../src', require __DIR__ . '/../overrides.php');
+$result = $generator->generate($version, $only);
+printf("%s: %d APIs, %d operations, %d models, %d files\n", $version, $result['apis'], $result['operations'], $result['models'], $result['files']);
+foreach ($result['skipped'] as $s) {
+    echo "  skipped: {$s}\n";
+}
