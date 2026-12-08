@@ -10,6 +10,9 @@ namespace Sevj\HubSpot\Generator;
  */
 final class ApiPlanner
 {
+    /** @var array<string, string> slug => spec name */
+    private array $specNames = [];
+
     /** @param array<string, mixed> $overrides */
     public function __construct(
         private readonly string $version,
@@ -47,6 +50,7 @@ final class ApiPlanner
         // The canonical spec of a family goes first: its operations and summaries win the deduplication.
         $canonical = array_column($this->overrides['families'] ?? [], 'canonical');
         uasort($specs, static fn (SpecFile $a, SpecFile $b) => [!in_array($a->slug, $canonical, true), $a->slug] <=> [!in_array($b->slug, $canonical, true), $b->slug]);
+        [$owners, $homes] = $this->ownership($specs);
         foreach ($specs as $spec) {
             $family = $this->familyOf($spec);
             $ns = $this->apiNamespace($spec);
@@ -59,6 +63,9 @@ final class ApiPlanner
             $api = $apis[$fqcn];
 
             foreach ($spec->operations() as [$method, $path, $op]) {
+                if (!$this->isHome($spec, $method, $path, $owners, $homes)) {
+                    continue;
+                }
                 // Other specs repeat the generic /crm/objects/... endpoints: they belong to the family API.
                 $target = $api;
                 $targetFamily = $family ?? $this->familyOfPath($path);
@@ -84,7 +91,7 @@ final class ApiPlanner
             sort($api->objectTypes);
             $api->objectTypes = array_values(array_unique($api->objectTypes));
             try {
-                (new OperationNamer($this->version, $this->overrides['operations'] ?? []))->name($api);
+                (new OperationNamer($this->version, $this->overrides['operations'] ?? [], $this->overrides['ignoredSegments'] ?? []))->name($api);
             } catch (\RuntimeException $e) {
                 $errors[] = $e->getMessage();
             }
@@ -95,6 +102,63 @@ final class ApiPlanner
         ksort($apis);
 
         return $apis;
+    }
+
+    /**
+     * Some specs repeat another spec's endpoints (Webhooks repeats Webhooks Journal). Each spec's "home" is
+     * its most frequent path prefix before the version.
+     *
+     * @param array<string, SpecFile> $specs
+     * @return array{array<string, list<string>>, array<string, string>} [op key => slugs, slug => home prefix]
+     */
+    private function ownership(array $specs): array
+    {
+        $owners = [];
+        $homes = [];
+        foreach ($specs as $spec) {
+            $this->specNames[$spec->slug] = $spec->name;
+            $prefixes = [];
+            foreach ($spec->operations() as [$method, $path]) {
+                $owners[$method . ' ' . $path][] = $spec->slug;
+                $prefix = $this->prefixOf($path);
+                $prefixes[$prefix] = ($prefixes[$prefix] ?? 0) + 1;
+            }
+            arsort($prefixes);
+            $homes[$spec->slug] = (string) array_key_first($prefixes);
+        }
+
+        return [$owners, $homes];
+    }
+
+    /**
+     * A duplicated operation is kept only in the one spec it clearly belongs to; when unclear, in all of them.
+     *
+     * @param array<string, list<string>> $owners
+     * @param array<string, string> $homes
+     */
+    private function isHome(SpecFile $spec, string $method, string $path, array $owners, array $homes): bool
+    {
+        $slugs = $owners[$method . ' ' . $path] ?? [];
+        if (count($slugs) < 2 || $this->familyOfPath($path) !== null) {
+            return true;
+        }
+        $prefix = $this->prefixOf($path);
+        // First choice: the spec named like a segment of the path ("Webhooks Journal" for /webhooks-journal/...).
+        $segments = explode('/', $prefix);
+        $matching = array_values(array_filter($slugs, fn (string $slug) => in_array(implode('-', Names::words($this->specNames[$slug])), $segments, true)));
+        if (count($matching) !== 1) {
+            // Otherwise: the spec whose most frequent prefix is this one.
+            $matching = array_values(array_filter($slugs, static fn (string $slug) => $homes[$slug] === $prefix));
+        }
+
+        return count($matching) !== 1 || $matching[0] === $spec->slug;
+    }
+
+    private function prefixOf(string $path): string
+    {
+        $pos = strpos($path, '/' . $this->version);
+
+        return $pos === false ? $path : substr($path, 0, $pos);
     }
 
     private function familyOfPath(string $path): ?string

@@ -18,6 +18,7 @@ return [
         'crm-price-books-crm-reads-api' => 'PriceBooks',
         'crm-public-app-feature-flags-v3' => 'PublicAppFeatureFlags',
         'marketing-campaigns-public-api' => 'Campaigns',
+        'commerce-paymentsaccounts' => 'PaymentsAccounts',
     ],
 
     // Specs merged into one generic API bound to an object type.
@@ -30,6 +31,9 @@ return [
             'literalOps' => ['batch', 'search', 'merge', 'gdpr-delete'],
         ],
     ],
+
+    // Path segments that only group endpoints and are left out of method names.
+    'ignoredSegments' => ['multi-language'],
 
     // Schema name => corrections where the spec does not match what HubSpot accepts or returns.
     'schemas' => [
@@ -50,5 +54,36 @@ return [
         'POST /crm/associations/{version}/definitions/configurations/{fromObjectType}/{toObjectType}/batch/update' => 'batchUpdateDefinitionConfigurations',
         'POST /crm/associations/{version}/usage/high-usage-report/{userId}' => 'createHighUsageReport',
         'POST /crm/associations/{version}/{fromObjectType}/{toObjectType}/batch/associate/default' => 'batchAssociateDefault',
+
+        // Automation actions: functions by type vs by id
+        'GET /automation/actions/{version}/{appId}/{definitionId}/functions/{functionType}' => 'listFunctionsByType',
+        'PUT /automation/actions/{version}/{appId}/{definitionId}/functions/{functionType}' => 'createFunction',
+        'DELETE /automation/actions/{version}/{appId}/{definitionId}/functions/{functionType}' => 'deleteFunctionByType',
+
+        // Lists: GET /crm/lists fetches several lists by id
+        'GET /crm/lists/{version}' => 'getMany',
+
+        // Object library
+        'GET /crm/object-library/{version}/enablement' => 'listEnablements',
+
+        // Property validations
+        'GET /crm/property-validations/{version}/{objectTypeId}' => 'listForObjectType',
+        'GET /crm/property-validations/{version}/{objectTypeId}/{propertyName}' => 'listForProperty',
+
+        // Marketing events: HubSpot internal id vs external (app) ids
+        'GET /marketing/marketing-events/{version}/associations/{marketingEventId}/lists' => 'listAssociatedLists',
+        'PUT /marketing/marketing-events/{version}/associations/{marketingEventId}/lists/{listId}' => 'associateList',
+        'DELETE /marketing/marketing-events/{version}/associations/{marketingEventId}/lists/{listId}' => 'dissociateList',
+        'GET /marketing/marketing-events/{version}/associations/{externalAccountId}/{externalEventId}/lists' => 'listAssociatedListsByExternalId',
+        'PUT /marketing/marketing-events/{version}/associations/{externalAccountId}/{externalEventId}/lists/{listId}' => 'associateListByExternalId',
+        'DELETE /marketing/marketing-events/{version}/associations/{externalAccountId}/{externalEventId}/lists/{listId}' => 'dissociateListByExternalId',
+        'POST /marketing/marketing-events/{version}/{objectId}/attendance/{subscriberState}/create' => 'recordAttendance',
+        'POST /marketing/marketing-events/{version}/{objectId}/attendance/{subscriberState}/email-create' => 'recordAttendanceByEmail',
+        'POST /marketing/marketing-events/{version}/attendance/{externalEventId}/{subscriberState}/create' => 'recordAttendanceByExternalId',
+        'POST /marketing/marketing-events/{version}/attendance/{externalEventId}/{subscriberState}/email-create' => 'recordAttendanceByEmailAndExternalId',
+        'GET /marketing/marketing-events/{version}/participations/{marketingEventId}' => 'getParticipations',
+        'GET /marketing/marketing-events/{version}/participations/{marketingEventId}/breakdown' => 'listParticipationBreakdown',
+        'GET /marketing/marketing-events/{version}/participations/{externalAccountId}/{externalEventId}' => 'getParticipationsByExternalId',
+        'GET /marketing/marketing-events/{version}/participations/{externalAccountId}/{externalEventId}/breakdown' => 'listParticipationBreakdownByExternalId',
     ],
 ];

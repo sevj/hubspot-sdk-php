@@ -80,7 +80,7 @@ $hubspot = HubSpot::client($token, retry: RetryPolicy::safe());
 
 ```bash
 generator/bin/fetch-specs 2026-09        # downloads specs into specs-cache/ (git-ignored, never committed)
-generator/bin/generate 2026-09 --config  # regenerates src/Api/V2026_09
+generator/bin/generate 2026-09           # regenerates src/Api/V2026_09 (all specs)
 vendor/bin/phpunit
 ```
 

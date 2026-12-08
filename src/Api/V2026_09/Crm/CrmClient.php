@@ -14,9 +14,69 @@ final class CrmClient
     {
     }
 
+    public function appUninstalls(): \Sevj\HubSpot\Api\V2026_09\Crm\AppUninstalls\AppUninstallsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\AppUninstalls\AppUninstallsApi($this->transport);
+    }
+
     public function associations(): \Sevj\HubSpot\Api\V2026_09\Crm\Associations\AssociationsApi
     {
         return new \Sevj\HubSpot\Api\V2026_09\Crm\Associations\AssociationsApi($this->transport);
+    }
+
+    public function callingExtensions(): \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\CallingExtensionsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\CallingExtensions\CallingExtensionsApi($this->transport);
+    }
+
+    public function dealSplits(): \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\DealSplitsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\DealSplits\DealSplitsApi($this->transport);
+    }
+
+    public function exports(): \Sevj\HubSpot\Api\V2026_09\Crm\Exports\ExportsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Exports\ExportsApi($this->transport);
+    }
+
+    public function forecastSubmissions(): \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\ForecastSubmissionsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\ForecastSubmissionsApi($this->transport);
+    }
+
+    public function forecastTypes(): \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\ForecastTypesApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\ForecastTypes\ForecastTypesApi($this->transport);
+    }
+
+    public function imports(): \Sevj\HubSpot\Api\V2026_09\Crm\Imports\ImportsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Imports\ImportsApi($this->transport);
+    }
+
+    public function limitsTracking(): \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\LimitsTrackingApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\LimitsTracking\LimitsTrackingApi($this->transport);
+    }
+
+    public function lists(): \Sevj\HubSpot\Api\V2026_09\Crm\Lists\ListsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Lists\ListsApi($this->transport);
+    }
+
+    public function notetakerConversationRecap(): \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\NotetakerConversationRecapApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\NotetakerConversationRecap\NotetakerConversationRecapApi($this->transport);
+    }
+
+    public function objectLibrary(): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\ObjectLibraryApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\ObjectLibrary\ObjectLibraryApi($this->transport);
+    }
+
+    public function objectTags(): \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\ObjectTagsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\ObjectTags\ObjectTagsApi($this->transport);
     }
 
     public function objects(string $objectType): \Sevj\HubSpot\Api\V2026_09\Crm\Objects\ObjectsApi
@@ -227,6 +287,11 @@ final class CrmClient
         return new \Sevj\HubSpot\Api\V2026_09\Crm\Owners\OwnersApi($this->transport);
     }
 
+    public function pipelineGovernance(): \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\PipelineGovernanceApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\PipelineGovernance\PipelineGovernanceApi($this->transport);
+    }
+
     public function pipelines(): \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\PipelinesApi
     {
         return new \Sevj\HubSpot\Api\V2026_09\Crm\Pipelines\PipelinesApi($this->transport);
@@ -235,5 +300,45 @@ final class CrmClient
     public function properties(): \Sevj\HubSpot\Api\V2026_09\Crm\Properties\PropertiesApi
     {
         return new \Sevj\HubSpot\Api\V2026_09\Crm\Properties\PropertiesApi($this->transport);
+    }
+
+    public function propertyValidations(): \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\PropertyValidationsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\PropertyValidations\PropertyValidationsApi($this->transport);
+    }
+
+    public function publicAppCrmCards(): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\PublicAppCrmCardsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppCrmCards\PublicAppCrmCardsApi($this->transport);
+    }
+
+    public function publicAppFeatureFlags(): \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\PublicAppFeatureFlagsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\PublicAppFeatureFlags\PublicAppFeatureFlagsApi($this->transport);
+    }
+
+    public function schemas(): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\SchemasApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\SchemasApi($this->transport);
+    }
+
+    public function tasksSeries(): \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\TasksSeriesApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\TasksSeries\TasksSeriesApi($this->transport);
+    }
+
+    public function timeline(): \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\TimelineApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Timeline\TimelineApi($this->transport);
+    }
+
+    public function transcriptions(): \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\TranscriptionsApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\Transcriptions\TranscriptionsApi($this->transport);
+    }
+
+    public function videoConferencingExtension(): \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\VideoConferencingExtensionApi
+    {
+        return new \Sevj\HubSpot\Api\V2026_09\Crm\VideoConferencingExtension\VideoConferencingExtensionApi($this->transport);
     }
 }

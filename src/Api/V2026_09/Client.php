@@ -19,8 +19,93 @@ final class Client
     {
     }
 
+    public function account(): Account\AccountClient
+    {
+        return new Account\AccountClient($this->transport);
+    }
+
+    public function auth(): Auth\AuthClient
+    {
+        return new Auth\AuthClient($this->transport);
+    }
+
+    public function automation(): Automation\AutomationClient
+    {
+        return new Automation\AutomationClient($this->transport);
+    }
+
+    public function businessUnits(): BusinessUnits\BusinessUnitsClient
+    {
+        return new BusinessUnits\BusinessUnitsClient($this->transport);
+    }
+
+    public function cms(): Cms\CmsClient
+    {
+        return new Cms\CmsClient($this->transport);
+    }
+
+    public function commerce(): Commerce\CommerceClient
+    {
+        return new Commerce\CommerceClient($this->transport);
+    }
+
+    public function communicationPreferences(): CommunicationPreferences\CommunicationPreferencesClient
+    {
+        return new CommunicationPreferences\CommunicationPreferencesClient($this->transport);
+    }
+
+    public function conversations(): Conversations\ConversationsClient
+    {
+        return new Conversations\ConversationsClient($this->transport);
+    }
+
     public function crm(): Crm\CrmClient
     {
         return new Crm\CrmClient($this->transport);
+    }
+
+    public function dataStudio(): DataStudio\DataStudioClient
+    {
+        return new DataStudio\DataStudioClient($this->transport);
+    }
+
+    public function events(): Events\EventsClient
+    {
+        return new Events\EventsClient($this->transport);
+    }
+
+    public function files(): Files\FilesClient
+    {
+        return new Files\FilesClient($this->transport);
+    }
+
+    public function marketing(): Marketing\MarketingClient
+    {
+        return new Marketing\MarketingClient($this->transport);
+    }
+
+    public function meta(): Meta\MetaClient
+    {
+        return new Meta\MetaClient($this->transport);
+    }
+
+    public function scheduler(): Scheduler\SchedulerClient
+    {
+        return new Scheduler\SchedulerClient($this->transport);
+    }
+
+    public function settings(): Settings\SettingsClient
+    {
+        return new Settings\SettingsClient($this->transport);
+    }
+
+    public function webhooks(): Webhooks\WebhooksClient
+    {
+        return new Webhooks\WebhooksClient($this->transport);
+    }
+
+    public function webhooksJournal(): WebhooksJournal\WebhooksJournalClient
+    {
+        return new WebhooksJournal\WebhooksJournalClient($this->transport);
     }
 }

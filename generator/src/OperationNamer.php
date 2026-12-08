@@ -24,8 +24,17 @@ final class OperationNamer
         'enable', 'disable', 'activate', 'deactivate', 'rollback', 'push-live', 'reset-draft', 'trigger', 'submit',
     ];
 
-    /** @param array<string, string> $overrides "METHOD /path/{version}/..." => method name */
-    public function __construct(private readonly string $version, private readonly array $overrides)
+    /** First words that make a multi-word segment an action ("detach-from-lang-group"). */
+    private const VERBS = [
+        'create', 'update', 'delete', 'archive', 'attach', 'detach', 'set', 'add', 'remove', 'move', 'rename',
+        'reset', 'push', 'schedule', 'restore', 'publish', 'unpublish', 'clone', 'send', 'validate', 'cancel',
+    ];
+
+    /**
+     * @param array<string, string> $overrides "METHOD /path/{version}/..." => method name
+     * @param list<string> $ignoredSegments grouping segments left out of names (e.g. "multi-language")
+     */
+    public function __construct(private readonly string $version, private readonly array $overrides, private readonly array $ignoredSegments = [])
     {
     }
 
@@ -93,6 +102,15 @@ final class OperationNamer
             $rests[$i] = array_merge(array_slice($before, count($common ?? [])), $after);
         }
 
+        // A literal first segment shared by every operation is the API itself (/scheduler/{v}/meetings/...).
+        while (count($rests) > 1) {
+            $first = array_unique(array_map(static fn (array $r) => $r[0] ?? '', $rests));
+            if (count($first) !== 1 || $first[0] === '' || str_starts_with($first[0], '{') || in_array([], array_map(static fn (array $r) => array_slice($r, 1), $rests), true)) {
+                break;
+            }
+            $rests = array_map(static fn (array $r) => array_slice($r, 1), $rests);
+        }
+
         return $rests;
     }
 
@@ -103,12 +121,16 @@ final class OperationNamer
         $endsWithParam = $rest !== [] && $isParam(end($rest));
         $literals = array_values(array_filter($rest, static fn ($s) => !$isParam($s)));
 
-        if ($literals !== [] && !$endsWithParam && $this->isAction(end($literals))) {
+        if ($literals !== [] && !$endsWithParam && $this->isAction(end($literals), $getOnSamePath)) {
             $action = array_pop($literals);
             $nouns = $this->noun($rest, exclude: [$action, 'batch']);
-            $prefix = in_array('batch', $literals, true) ? 'batch' . Names::pascal($action) : Names::camel($action);
+            // "create-language-variation" => verb "create", complement "LanguageVariation" after the nouns.
+            $words = Names::words($action);
+            $verb = in_array($action, self::ACTIONS, true) ? Names::camel($action) : array_shift($words);
+            $complement = in_array($action, self::ACTIONS, true) ? '' : implode('', array_map('ucfirst', $words));
+            $prefix = in_array('batch', $literals, true) ? 'batch' . ucfirst($verb) : $verb;
 
-            return $prefix . $nouns;
+            return $prefix . $nouns . $complement;
         }
 
         $noun = $this->noun($rest);
@@ -133,7 +155,7 @@ final class OperationNamer
     {
         $out = '';
         foreach ($rest as $i => $segment) {
-            if (str_starts_with($segment, '{') || in_array($segment, $exclude, true)) {
+            if (str_starts_with($segment, '{') || in_array($segment, $exclude, true) || in_array($segment, $this->ignoredSegments, true)) {
                 continue;
             }
             $words = Names::words($segment);
@@ -157,11 +179,14 @@ final class OperationNamer
         return implode('', array_map('ucfirst', $words));
     }
 
-    private function isAction(string $segment): bool
+    /** A segment readable with GET is a resource, even when its name starts with a verb ("schedule-conversion"). */
+    private function isAction(string $segment, bool $readable): bool
     {
         $words = Names::words($segment);
 
-        return in_array($segment, self::ACTIONS, true) || in_array(end($words), self::ACTIONS, true);
+        return in_array($segment, self::ACTIONS, true)
+            || in_array(end($words), self::ACTIONS, true)
+            || (!$readable && count($words) > 1 && in_array($words[0], self::VERBS, true));
     }
 
     private function returnsCollection(Operation $op): bool
