@@ -19,7 +19,7 @@ concurrency:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    environment: test
+    environment: Test
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -31,5 +31,5 @@ jobs:
         env:
           HUBSPOT_TEST_TOKEN: ${{ secrets.HUBSPOT_TEST_TOKEN || vars.HUBSPOT_TEST_TOKEN }}
         run: |
-          if [ -z "$HUBSPOT_TEST_TOKEN" ]; then echo "::error::HUBSPOT_TEST_TOKEN is not set in the 'test' environment"; exit 1; fi
+          if [ -z "$HUBSPOT_TEST_TOKEN" ]; then echo "::error::HUBSPOT_TEST_TOKEN is not set in the 'Test' environment"; exit 1; fi
           vendor/bin/phpunit --testsuite integration --display-skipped
