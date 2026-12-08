@@ -2,6 +2,7 @@ name: HubSpot specs update
 
 # Weekly: re-fetch HubSpot's specs, add new date versions, regenerate, and open a pull request
 # with the spec changes, oasdiff breaking changes and the PHP API diff (suggested release level).
+# Can also be started by hand: Actions > HubSpot specs update > Run workflow.
 
 on:
   schedule:
