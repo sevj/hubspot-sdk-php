@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class ForecastSubmissionsApi
     public function listEventsAll(?int $limit = null, ?int $occurredAfter = null, ?int $occurredBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listEvents(after: $after, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore),
+            fn (?string $after) => $this->listEvents(limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\CollectionResponseForecastSubmissionEventForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\ForecastSubmissions\Model\CollectionResponseForecastSubmissionEventForwardPaging $page) => $page->paging?->next?->after,
         );

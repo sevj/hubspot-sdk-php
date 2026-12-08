@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Auth\Oauth;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -18,4 +19,38 @@ final class OauthApi
     {
     }
 
+    /**
+     * OAuth token endpoint
+     *
+     * POST /oauth/2026-09/token
+     * @param 'authorization_code'|'client_credentials'|'refresh_token'|'urn:ietf:params:oauth:grant-type:jwt-bearer'|null $grantType
+     */
+    public function createToken(?string $assertion = null, ?string $clientAssertion = null, ?string $clientAssertionType = null, ?string $clientId = null, ?string $clientSecret = null, ?string $code = null, ?string $codeVerifier = null, ?string $grantType = null, ?string $redirectUri = null, ?string $refreshToken = null, ?string $scope = null): mixed
+    {
+        $response = $this->transport->request('POST', '/oauth/2026-09/token', [], ['assertion' => $assertion, 'client_assertion' => $clientAssertion, 'client_assertion_type' => $clientAssertionType, 'client_id' => $clientId, 'client_secret' => $clientSecret, 'code' => $code, 'code_verifier' => $codeVerifier, 'grant_type' => $grantType, 'redirect_uri' => $redirectUri, 'refresh_token' => $refreshToken, 'scope' => $scope], Body::FORM);
+
+        return $response->decoded();
+    }
+
+    /**
+     * Token introspection endpoint
+     *
+     * POST /oauth/2026-09/token/introspect
+     */
+    public function introspectToken(?string $clientId = null, ?string $clientSecret = null, ?string $token = null, ?string $tokenTypeHint = null): mixed
+    {
+        $response = $this->transport->request('POST', '/oauth/2026-09/token/introspect', [], ['client_id' => $clientId, 'client_secret' => $clientSecret, 'token' => $token, 'token_type_hint' => $tokenTypeHint], Body::FORM);
+
+        return $response->decoded();
+    }
+
+    /**
+     * Token Revocation endpoint
+     *
+     * POST /oauth/2026-09/token/revoke
+     */
+    public function revokeToken(?string $clientId = null, ?string $clientSecret = null, ?string $token = null, ?string $tokenTypeHint = null): void
+    {
+        $this->transport->request('POST', '/oauth/2026-09/token/revoke', [], ['client_id' => $clientId, 'client_secret' => $clientSecret, 'token' => $token, 'token_type_hint' => $tokenTypeHint], Body::FORM);
+    }
 }

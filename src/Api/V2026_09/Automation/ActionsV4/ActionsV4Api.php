@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class ActionsV4Api
     public function listAll(int $appId, ?bool $archived = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list($appId, after: $after, archived: $archived, limit: $limit),
+            fn (?string $after) => $this->list(appId: $appId, archived: $archived, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionDefinitionForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -117,6 +118,18 @@ final class ActionsV4Api
     }
 
     /**
+     * Insert a function for a definition
+     *
+     * PUT /automation/actions/2026-09/{appId}/{definitionId}/functions/{functionType}
+     */
+    public function createFunction(int $appId, string $definitionId, string $functionType, string $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier
+    {
+        $response = $this->transport->request('PUT', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType), [], $body, Body::TEXT);
+
+        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::fromArray($response->json());
+    }
+
+    /**
      * Delete a function for a definition
      *
      * DELETE /automation/actions/2026-09/{appId}/{definitionId}/functions/{functionType}
@@ -136,6 +149,18 @@ final class ActionsV4Api
         $response = $this->transport->request('GET', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType) . '/' . rawurlencode((string) $functionId), [], null);
 
         return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunction::fromArray($response->json());
+    }
+
+    /**
+     * Update a function for a definition
+     *
+     * PUT /automation/actions/2026-09/{appId}/{definitionId}/functions/{functionType}/{functionId}
+     */
+    public function updateFunction(int $appId, string $definitionId, string $functionType, string $functionId, string $body): \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier
+    {
+        $response = $this->transport->request('PUT', '/automation/actions/2026-09/' . rawurlencode((string) $appId) . '/' . rawurlencode((string) $definitionId) . '/functions/' . rawurlencode((string) $functionType) . '/' . rawurlencode((string) $functionId), [], $body, Body::TEXT);
+
+        return \Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\PublicActionFunctionIdentifier::fromArray($response->json());
     }
 
     /**
@@ -191,7 +216,7 @@ final class ActionsV4Api
     public function listRevisionsAll(int $appId, string $definitionId, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listRevisions($appId, $definitionId, after: $after, limit: $limit),
+            fn (?string $after) => $this->listRevisions(appId: $appId, definitionId: $definitionId, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\ActionsV4\Model\CollectionResponsePublicActionRevisionForwardPaging $page) => $page->paging?->next?->after,
         );

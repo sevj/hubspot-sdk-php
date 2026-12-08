@@ -35,6 +35,14 @@ return [
     // Path segments that only group endpoints and are left out of method names.
     'ignoredSegments' => ['multi-language'],
 
+    // Multipart fields HubSpot declares as strings but expects to contain JSON: arrays are accepted and encoded.
+    'jsonFormFields' => ['options', 'importRequest', 'config', 'request'],
+
+    // Path parameters that hold a path with slashes (each segment is encoded, "/" kept), by spec slug.
+    'slashPathParams' => [
+        'cms-source-code' => ['path'],
+    ],
+
     // Schema name => corrections where the spec does not match what HubSpot accepts or returns.
     'schemas' => [
         // Creating an object without associations is allowed.
@@ -54,6 +62,10 @@ return [
         'POST /crm/associations/{version}/definitions/configurations/{fromObjectType}/{toObjectType}/batch/update' => 'batchUpdateDefinitionConfigurations',
         'POST /crm/associations/{version}/usage/high-usage-report/{userId}' => 'createHighUsageReport',
         'POST /crm/associations/{version}/{fromObjectType}/{toObjectType}/batch/associate/default' => 'batchAssociateDefault',
+
+        // Files and source code
+        'POST /files/{version}/files' => 'upload',
+        'POST /cms/source-code/{version}/{environment}/validate/{path}' => 'validateContent',
 
         // Automation actions: functions by type vs by id
         'GET /automation/actions/{version}/{appId}/{definitionId}/functions/{functionType}' => 'listFunctionsByType',

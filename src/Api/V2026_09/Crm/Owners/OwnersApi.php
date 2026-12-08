@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Owners;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class OwnersApi
     public function listAll(?bool $archived = null, ?string $email = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, archived: $archived, email: $email, limit: $limit),
+            fn (?string $after) => $this->list(archived: $archived, email: $email, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Owners\Model\CollectionResponsePublicOwnerForwardPaging $page) => $page->paging?->next?->after,
         );

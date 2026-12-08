@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -34,12 +35,13 @@ final class CampaignsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $properties
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign, \Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\PublicCampaign>
      */
     public function listAll(?int $limit = null, ?string $name = null, ?array $properties = null, ?string $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, limit: $limit, name: $name, properties: $properties, sort: $sort),
+            fn (?string $after) => $this->list(limit: $limit, name: $name, properties: $properties, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseWithTotalPublicCampaign $page) => $page->paging?->next?->after,
         );
@@ -226,7 +228,7 @@ final class CampaignsApi
     public function listAssetAll(string $campaignGuid, string $assetType, ?string $endDate = null, ?string $limit = null, ?string $startDate = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listAsset($campaignGuid, $assetType, after: $after, endDate: $endDate, limit: $limit, startDate: $startDate),
+            fn (?string $after) => $this->listAsset(campaignGuid: $campaignGuid, assetType: $assetType, endDate: $endDate, limit: $limit, startDate: $startDate, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponsePublicCampaignAssetForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -332,7 +334,7 @@ final class CampaignsApi
     public function listReportsContactAll(string $campaignGuid, string $contactType, ?string $endDate = null, ?int $limit = null, ?string $startDate = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listReportsContact($campaignGuid, $contactType, after: $after, endDate: $endDate, limit: $limit, startDate: $startDate),
+            fn (?string $after) => $this->listReportsContact(campaignGuid: $campaignGuid, contactType: $contactType, endDate: $endDate, limit: $limit, startDate: $startDate, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\Campaigns\Model\CollectionResponseContactReferenceForwardPaging $page) => $page->paging?->next?->after,
         );

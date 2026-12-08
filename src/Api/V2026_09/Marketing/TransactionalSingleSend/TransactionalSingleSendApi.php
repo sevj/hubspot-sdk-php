@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -51,7 +52,7 @@ final class TransactionalSingleSendApi
     public function listSmtpTokensAll(?string $campaignName = null, ?string $emailCampaignId = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listSmtpTokens(after: $after, campaignName: $campaignName, emailCampaignId: $emailCampaignId, limit: $limit),
+            fn (?string $after) => $this->listSmtpTokens(campaignName: $campaignName, emailCampaignId: $emailCampaignId, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\TransactionalSingleSend\Model\CollectionResponseSmtpApiTokenViewForwardPaging $page) => $page->paging?->next?->after,
         );

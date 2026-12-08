@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\Sequences;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class SequencesApi
     public function listAll(string $userId, ?int $limit = null, ?string $name = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list($userId, userId: $userId, after: $after, limit: $limit, name: $name),
+            fn (?string $after) => $this->list(userId: $userId, limit: $limit, name: $name, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->paging?->next?->after,
         );
@@ -102,7 +103,7 @@ final class SequencesApi
     public function listServiceaccountsSequencesAll(?int $limit = null, ?string $name = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listServiceaccountsSequences(after: $after, limit: $limit, name: $name),
+            fn (?string $after) => $this->listServiceaccountsSequences(limit: $limit, name: $name, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\Sequences\Model\CollectionResponseWithTotalPublicSequenceLiteResponse $page) => $page->paging?->next?->after,
         );

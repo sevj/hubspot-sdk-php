@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Posts;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -62,12 +63,13 @@ final class PostsApi
     /**
      * Same as listPosts(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost>
      */
     public function listPostsAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listPosts(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listPosts(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -359,7 +361,7 @@ final class PostsApi
     public function listPostRevisionsAll(string $objectId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listPostRevisions($objectId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listPostRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\CollectionResponseWithTotalBlogPostVersion $page) => $page->paging?->next?->after,
         );

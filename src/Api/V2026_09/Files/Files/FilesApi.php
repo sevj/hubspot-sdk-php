@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Files\Files;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -16,6 +17,20 @@ final class FilesApi
 {
     public function __construct(private readonly Transport $transport)
     {
+    }
+
+    /**
+     * Upload file
+     *
+     * POST /files/2026-09/files
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     * @param string|array<string, mixed>|null $options
+     */
+    public function upload(\Sevj\HubSpot\Runtime\File|array|null $file = null, ?string $charsetHunch = null, ?string $fileName = null, ?string $folderId = null, ?string $folderPath = null, string|array|null $options = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
+    {
+        $response = $this->transport->request('POST', '/files/2026-09/files', [], ['file' => $file, 'charsetHunch' => $charsetHunch, 'fileName' => $fileName, 'folderId' => $folderId, 'folderPath' => $folderPath, 'options' => $options], Body::MULTIPART);
+
+        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
     }
 
     /**
@@ -62,12 +77,16 @@ final class FilesApi
     /**
      * Same as searchFiles(), iterating over every page lazily.
      *
+     * @param list<int>|null $ids
+     * @param list<int>|null $parentFolderIds
+     * @param list<string>|null $properties
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File>
      */
     public function searchFilesAll(?bool $allowsAnonymousAccess = null, ?string $before = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdAtGte = null, ?\DateTimeImmutable $createdAtLte = null, ?string $encoding = null, ?\DateTimeImmutable $expiresAt = null, ?\DateTimeImmutable $expiresAtGte = null, ?\DateTimeImmutable $expiresAtLte = null, ?string $extension = null, ?string $fileMd5 = null, ?int $height = null, ?int $heightGte = null, ?int $heightLte = null, ?int $idGte = null, ?int $idLte = null, ?array $ids = null, ?bool $isUsableInContent = null, ?int $limit = null, ?string $name = null, ?array $parentFolderIds = null, ?string $path = null, ?array $properties = null, ?int $size = null, ?int $sizeGte = null, ?int $sizeLte = null, ?array $sort = null, ?string $type = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedAtGte = null, ?\DateTimeImmutable $updatedAtLte = null, ?string $url = null, ?int $width = null, ?int $widthGte = null, ?int $widthLte = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->searchFiles(after: $after, allowsAnonymousAccess: $allowsAnonymousAccess, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, encoding: $encoding, expiresAt: $expiresAt, expiresAtGte: $expiresAtGte, expiresAtLte: $expiresAtLte, extension: $extension, fileMd5: $fileMd5, height: $height, heightGte: $heightGte, heightLte: $heightLte, idGte: $idGte, idLte: $idLte, ids: $ids, isUsableInContent: $isUsableInContent, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, size: $size, sizeGte: $sizeGte, sizeLte: $sizeLte, sort: $sort, type: $type, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, url: $url, width: $width, widthGte: $widthGte, widthLte: $widthLte),
+            fn (?string $after) => $this->searchFiles(allowsAnonymousAccess: $allowsAnonymousAccess, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, encoding: $encoding, expiresAt: $expiresAt, expiresAtGte: $expiresAtGte, expiresAtLte: $expiresAtLte, extension: $extension, fileMd5: $fileMd5, height: $height, heightGte: $heightGte, heightLte: $heightLte, idGte: $idGte, idLte: $idLte, ids: $ids, isUsableInContent: $isUsableInContent, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, size: $size, sizeGte: $sizeGte, sizeLte: $sizeLte, sort: $sort, type: $type, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, url: $url, width: $width, widthGte: $widthGte, widthLte: $widthLte, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFile $page) => $page->paging?->next?->after,
         );
@@ -95,6 +114,20 @@ final class FilesApi
     public function getFile(string $fileId, ?array $properties = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
     {
         $response = $this->transport->request('GET', '/files/2026-09/files/' . rawurlencode((string) $fileId), ['properties' => $properties], null);
+
+        return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
+    }
+
+    /**
+     * Update file
+     *
+     * PUT /files/2026-09/files/{fileId}
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     * @param string|array<string, mixed>|null $options
+     */
+    public function replaceFile(string $fileId, \Sevj\HubSpot\Runtime\File|array|null $file = null, ?string $charsetHunch = null, string|array|null $options = null): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File
+    {
+        $response = $this->transport->request('PUT', '/files/2026-09/files/' . rawurlencode((string) $fileId), [], ['file' => $file, 'charsetHunch' => $charsetHunch, 'options' => $options], Body::MULTIPART);
 
         return \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\File::fromArray($response->json());
     }
@@ -187,12 +220,16 @@ final class FilesApi
     /**
      * Same as searchFolders(), iterating over every page lazily.
      *
+     * @param list<int>|null $ids
+     * @param list<int>|null $parentFolderIds
+     * @param list<string>|null $properties
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder, \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\Folder>
      */
     public function searchFoldersAll(?string $before = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdAtGte = null, ?\DateTimeImmutable $createdAtLte = null, ?int $idGte = null, ?int $idLte = null, ?array $ids = null, ?int $limit = null, ?string $name = null, ?array $parentFolderIds = null, ?string $path = null, ?array $properties = null, ?array $sort = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedAtGte = null, ?\DateTimeImmutable $updatedAtLte = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->searchFolders(after: $after, before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, idGte: $idGte, idLte: $idLte, ids: $ids, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, sort: $sort, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte),
+            fn (?string $after) => $this->searchFolders(before: $before, createdAt: $createdAt, createdAtGte: $createdAtGte, createdAtLte: $createdAtLte, idGte: $idGte, idLte: $idLte, ids: $ids, limit: $limit, name: $name, parentFolderIds: $parentFolderIds, path: $path, properties: $properties, sort: $sort, updatedAt: $updatedAt, updatedAtGte: $updatedAtGte, updatedAtLte: $updatedAtLte, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\CollectionResponseFolder $page) => $page->paging?->next?->after,
         );

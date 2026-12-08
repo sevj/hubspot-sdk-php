@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Conversations\Conversations;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -65,12 +66,15 @@ final class ConversationsApi
     /**
      * Same as listChannelAccounts(), iterating over every page lazily.
      *
+     * @param list<int>|null $channelId
+     * @param list<int>|null $inboxId
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount, \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount>
      */
     public function listChannelAccountsAll(?bool $archived = null, ?array $channelId = null, ?int $defaultPageLength = null, ?array $inboxId = null, ?int $limit = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listChannelAccounts(after: $after, archived: $archived, channelId: $channelId, defaultPageLength: $defaultPageLength, inboxId: $inboxId, limit: $limit, sort: $sort),
+            fn (?string $after) => $this->listChannelAccounts(archived: $archived, channelId: $channelId, defaultPageLength: $defaultPageLength, inboxId: $inboxId, limit: $limit, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->paging?->next?->after,
         );
@@ -104,12 +108,13 @@ final class ConversationsApi
     /**
      * Same as listChannels(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicChannel>
      */
     public function listChannelsAll(?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listChannels(after: $after, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort),
+            fn (?string $after) => $this->listChannels(defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicChannel $page) => $page->paging?->next?->after,
         );
@@ -143,12 +148,13 @@ final class ConversationsApi
     /**
      * Same as listInboxes(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicInbox>
      */
     public function listInboxesAll(?bool $archived = null, ?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listInboxes(after: $after, archived: $archived, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort),
+            fn (?string $after) => $this->listInboxes(archived: $archived, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponseWithTotalPublicInbox $page) => $page->paging?->next?->after,
         );
@@ -185,12 +191,16 @@ final class ConversationsApi
     /**
      * Same as listThreads(), iterating over every page lazily.
      *
+     * @param list<'TICKET'>|null $association
+     * @param list<int>|null $inboxId
+     * @param list<string>|null $sort
+     * @param 'CLOSED'|'OPEN'|null $threadStatus
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging, \Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\PublicThread>
      */
     public function listThreadsAll(?bool $archived = null, ?int $associatedContactId = null, ?int $associatedTicketId = null, ?array $association = null, ?array $inboxId = null, ?\DateTimeImmutable $latestMessageTimestampAfter = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?string $threadStatus = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listThreads(after: $after, archived: $archived, associatedContactId: $associatedContactId, associatedTicketId: $associatedTicketId, association: $association, inboxId: $inboxId, latestMessageTimestampAfter: $latestMessageTimestampAfter, limit: $limit, property: $property, sort: $sort, threadStatus: $threadStatus),
+            fn (?string $after) => $this->listThreads(archived: $archived, associatedContactId: $associatedContactId, associatedTicketId: $associatedTicketId, association: $association, inboxId: $inboxId, latestMessageTimestampAfter: $latestMessageTimestampAfter, limit: $limit, property: $property, sort: $sort, threadStatus: $threadStatus, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicThreadForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -271,12 +281,13 @@ final class ConversationsApi
     /**
      * Same as listThreadMessages(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging, mixed>
      */
     public function listThreadMessagesAll(int $threadId, ?bool $archived = null, ?int $limit = null, ?string $property = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listThreadMessages($threadId, after: $after, archived: $archived, limit: $limit, property: $property, sort: $sort),
+            fn (?string $after) => $this->listThreadMessages(threadId: $threadId, archived: $archived, limit: $limit, property: $property, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\Conversations\Model\CollectionResponsePublicMessageForwardPaging $page) => $page->paging?->next?->after,
         );

@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Account\AuditLogs;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -35,12 +36,14 @@ final class AuditLogsApi
     /**
      * Same as listAuditLogs(), iterating over every page lazily.
      *
+     * @param list<int>|null $actingUserId
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging, \Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\PublicApiUserActionEvent>
      */
     public function listAuditLogsAll(?array $actingUserId = null, ?bool $fillFinalTimestamp = null, ?int $limit = null, ?\DateTimeImmutable $occurredAfter = null, ?\DateTimeImmutable $occurredBefore = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listAuditLogs(actingUserId: $actingUserId, after: $after, fillFinalTimestamp: $fillFinalTimestamp, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, sort: $sort),
+            fn (?string $after) => $this->listAuditLogs(actingUserId: $actingUserId, fillFinalTimestamp: $fillFinalTimestamp, limit: $limit, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicApiUserActionEventForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -66,7 +69,7 @@ final class AuditLogsApi
     public function listLoginAll(?int $limit = null, ?int $userId = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listLogin(after: $after, limit: $limit, userId: $userId),
+            fn (?string $after) => $this->listLogin(limit: $limit, userId: $userId, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponsePublicLoginAuditForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -92,7 +95,7 @@ final class AuditLogsApi
     public function listSecurityAll(?int $fromTimestamp = null, ?int $limit = null, ?int $toTimestamp = null, ?int $userId = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listSecurity(after: $after, fromTimestamp: $fromTimestamp, limit: $limit, toTimestamp: $toTimestamp, userId: $userId),
+            fn (?string $after) => $this->listSecurity(fromTimestamp: $fromTimestamp, limit: $limit, toTimestamp: $toTimestamp, userId: $userId, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Account\AuditLogs\Model\CollectionResponseHydratedCriticalActionForwardPaging $page) => $page->paging?->next?->after,
         );

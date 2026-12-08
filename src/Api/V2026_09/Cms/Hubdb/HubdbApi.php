@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Hubdb;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -34,12 +35,13 @@ final class HubdbApi
     /**
      * Same as listTables(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3>
      */
     public function listTablesAll(?bool $archived = null, ?string $contentType = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?bool $isGetLocalizedSchema = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listTables(after: $after, archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listTables(archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->paging?->next?->after,
         );
@@ -74,12 +76,13 @@ final class HubdbApi
     /**
      * Same as listTablesDraft(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3, \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\HubDbTableV3>
      */
     public function listTablesDraftAll(?bool $archived = null, ?string $contentType = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?bool $isGetLocalizedSchema = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listTablesDraft(after: $after, archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listTablesDraft(archived: $archived, contentType: $contentType, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, isGetLocalizedSchema: $isGetLocalizedSchema, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\CollectionResponseWithTotalHubDbTableV3 $page) => $page->paging?->next?->after,
         );
@@ -153,6 +156,20 @@ final class HubdbApi
     public function exportTableDraft(string $tableIdOrName, ?string $format = null): void
     {
         $this->transport->request('GET', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/export', ['format' => $format], null);
+    }
+
+    /**
+     * Import data into draft table
+     *
+     * POST /cms/hubdb/2026-09/tables/{tableIdOrName}/draft/import
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     * @param string|array<string, mixed>|null $config
+     */
+    public function importTableDraft(string $tableIdOrName, \Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $config = null): \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ImportResult
+    {
+        $response = $this->transport->request('POST', '/cms/hubdb/2026-09/tables/' . rawurlencode((string) $tableIdOrName) . '/draft/import', [], ['file' => $file, 'config' => $config], Body::MULTIPART);
+
+        return \Sevj\HubSpot\Api\V2026_09\Cms\Hubdb\Model\ImportResult::fromArray($response->json());
     }
 
     /**

@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Tags;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -90,12 +91,13 @@ final class TagsApi
     /**
      * Same as listTags(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\CollectionResponseWithTotalTagForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\Tag>
      */
     public function listTagsAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listTags(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listTags(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\CollectionResponseWithTotalTagForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Tags\Model\CollectionResponseWithTotalTagForwardPaging $page) => $page->paging?->next?->after,
         );

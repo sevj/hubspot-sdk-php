@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\SourceCode;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -50,7 +51,35 @@ final class SourceCodeApi
      */
     public function getContent(string $environment, string $path): void
     {
-        $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . rawurlencode((string) $path), [], null);
+        $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], null);
+    }
+
+    /**
+     * Create a file
+     *
+     * POST /cms/source-code/2026-09/{environment}/content/{path}
+     *
+     * @deprecated deprecated by HubSpot
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     */
+    public function createContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
+    {
+        $response = $this->transport->request('POST', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
+
+        return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
+    }
+
+    /**
+     * Create or update a file
+     *
+     * PUT /cms/source-code/2026-09/{environment}/content/{path}
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     */
+    public function updateContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
+    {
+        $response = $this->transport->request('PUT', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
+
+        return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
     }
 
     /**
@@ -60,7 +89,7 @@ final class SourceCodeApi
      */
     public function deleteContent(string $environment, string $path): void
     {
-        $this->transport->request('DELETE', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . rawurlencode((string) $path), [], null);
+        $this->transport->request('DELETE', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/content/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], null);
     }
 
     /**
@@ -70,8 +99,19 @@ final class SourceCodeApi
      */
     public function getMetadata(string $environment, string $path, ?string $properties = null): \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata
     {
-        $response = $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/metadata/' . rawurlencode((string) $path), ['properties' => $properties], null);
+        $response = $this->transport->request('GET', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/metadata/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), ['properties' => $properties], null);
 
         return \Sevj\HubSpot\Api\V2026_09\Cms\SourceCode\Model\AssetFileMetadata::fromArray($response->json());
+    }
+
+    /**
+     * Validate the contents of a file
+     *
+     * POST /cms/source-code/2026-09/{environment}/validate/{path}
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     */
+    public function validateContent(string $environment, string $path, \Sevj\HubSpot\Runtime\File|array|null $file = null): void
+    {
+        $this->transport->request('POST', '/cms/source-code/2026-09/' . rawurlencode((string) $environment) . '/validate/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $path, '/')))), [], ['file' => $file], Body::MULTIPART);
     }
 }

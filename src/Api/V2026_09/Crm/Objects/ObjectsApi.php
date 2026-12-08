@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Objects;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -41,12 +42,15 @@ final class ObjectsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $associations
+     * @param list<string>|null $properties
+     * @param list<string>|null $propertiesWithHistory
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging, \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObjectWithAssociations>
      */
     public function listAll(?bool $archived = null, ?array $associations = null, ?int $limit = null, ?array $properties = null, ?array $propertiesWithHistory = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, archived: $archived, associations: $associations, limit: $limit, properties: $properties, propertiesWithHistory: $propertiesWithHistory),
+            fn (?string $after) => $this->list(archived: $archived, associations: $associations, limit: $limit, properties: $properties, propertiesWithHistory: $propertiesWithHistory, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseSimplePublicObjectWithAssociationsForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -184,6 +188,7 @@ final class ObjectsApi
     /**
      * Same as search(), iterating over every page lazily.
      *
+     * @param \Sevj\HubSpot\Api\V2026_09\Model\PublicObjectSearchRequest|array<string, mixed> $body
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject, \Sevj\HubSpot\Api\V2026_09\Model\SimplePublicObject>
      */
     public function searchAll(\Sevj\HubSpot\Api\V2026_09\Model\PublicObjectSearchRequest|array $body): Paginator
@@ -191,7 +196,7 @@ final class ObjectsApi
         $base = $body instanceof Model ? $body->toArray() : ($body ?? []);
 
         return new Paginator(
-            fn (?string $after) => $this->search($after === null ? $base : array_replace($base, ['after' => $after])),
+            fn (?string $after) => $this->search(body: $after === null ? $base : array_replace($base, ['after' => $after])),
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalSimplePublicObject $page) => $page->paging?->next?->after,
         );
@@ -255,7 +260,7 @@ final class ObjectsApi
     public function listAssociationsAll(string $objectId, string $toObjectType, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listAssociations($objectId, $toObjectType, after: $after, limit: $limit),
+            fn (?string $after) => $this->listAssociations(objectId: $objectId, toObjectType: $toObjectType, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseMultiAssociatedObjectWithLabelForwardPaging $page) => $page->paging?->next?->after,
         );

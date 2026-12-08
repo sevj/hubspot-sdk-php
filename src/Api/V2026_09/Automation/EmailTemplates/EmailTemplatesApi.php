@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class EmailTemplatesApi
     public function listAll(?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, limit: $limit),
+            fn (?string $after) => $this->list(limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicTemplateForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -77,7 +78,7 @@ final class EmailTemplatesApi
     public function listFoldersAll(?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listFolders(after: $after, limit: $limit),
+            fn (?string $after) => $this->listFolders(limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Automation\EmailTemplates\Model\CollectionResponsePublicFolderForwardPaging $page) => $page->paging?->next?->after,
         );

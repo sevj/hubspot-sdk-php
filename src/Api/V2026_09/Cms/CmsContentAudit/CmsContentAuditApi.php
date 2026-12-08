@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,12 +39,17 @@ final class CmsContentAuditApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $eventType
+     * @param list<string>|null $objectId
+     * @param list<string>|null $objectType
+     * @param list<string>|null $sort
+     * @param list<string>|null $userId
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog, \Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\PublicAuditLog>
      */
     public function listAll(?string $before = null, ?array $eventType = null, ?int $limit = null, ?array $objectId = null, ?array $objectType = null, ?array $sort = null, ?array $userId = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, before: $before, eventType: $eventType, limit: $limit, objectId: $objectId, objectType: $objectType, sort: $sort, userId: $userId),
+            fn (?string $after) => $this->list(before: $before, eventType: $eventType, limit: $limit, objectId: $objectId, objectType: $objectType, sort: $sort, userId: $userId, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\CmsContentAudit\Model\CollectionResponsePublicAuditLog $page) => $page->paging?->next?->after,
         );

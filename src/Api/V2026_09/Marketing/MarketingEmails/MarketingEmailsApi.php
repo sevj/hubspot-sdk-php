@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -36,12 +37,15 @@ final class MarketingEmailsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $includedProperties
+     * @param list<string>|null $sort
+     * @param 'AB_EMAIL'|'AUTOMATED_AB_EMAIL'|'AUTOMATED_EMAIL'|'BATCH_EMAIL'|'BLOG_EMAIL'|'BLOG_EMAIL_CHILD'|'FEEDBACK_CES_EMAIL'|'FEEDBACK_CUSTOM_EMAIL'|'FEEDBACK_CUSTOM_SURVEY_EMAIL'|'FEEDBACK_NPS_EMAIL'|'FOLLOWUP_EMAIL'|'LEADFLOW_EMAIL'|'LOCALTIME_EMAIL'|'MANAGE_PREFERENCES_EMAIL'|'MARKETING_SINGLE_SEND_API'|'MEMBERSHIP_EMAIL_VERIFICATION_EMAIL'|'MEMBERSHIP_FOLLOW_UP_EMAIL'|'MEMBERSHIP_OTP_LOGIN_EMAIL'|'MEMBERSHIP_PASSWORD_RESET_EMAIL'|'MEMBERSHIP_PASSWORD_SAVED_EMAIL'|'MEMBERSHIP_PASSWORDLESS_AUTH_EMAIL'|'MEMBERSHIP_REGISTRATION_EMAIL'|'MEMBERSHIP_REGISTRATION_FOLLOW_UP_EMAIL'|'MEMBERSHIP_VERIFICATION_EMAIL'|'OPTIN_EMAIL'|'OPTIN_FOLLOWUP_EMAIL'|'RESUBSCRIBE_EMAIL'|'RSS_EMAIL'|'RSS_EMAIL_CHILD'|'SINGLE_SEND_API'|'SMTP_TOKEN'|'TICKET_EMAIL'|null $type
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail, \Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\PublicEmail>
      */
     public function listAll(?bool $archived = null, ?string $campaign = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?array $includedProperties = null, ?bool $includeStats = null, ?bool $isPublished = null, ?int $limit = null, ?bool $marketingCampaignNames = null, ?\DateTimeImmutable $publishedAfter = null, ?\DateTimeImmutable $publishedAt = null, ?\DateTimeImmutable $publishedBefore = null, ?array $sort = null, ?string $type = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null, ?bool $variantStats = null, ?bool $workflowNames = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, archived: $archived, campaign: $campaign, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, includedProperties: $includedProperties, includeStats: $includeStats, isPublished: $isPublished, limit: $limit, marketingCampaignNames: $marketingCampaignNames, publishedAfter: $publishedAfter, publishedAt: $publishedAt, publishedBefore: $publishedBefore, sort: $sort, type: $type, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, variantStats: $variantStats, workflowNames: $workflowNames),
+            fn (?string $after) => $this->list(archived: $archived, campaign: $campaign, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, includedProperties: $includedProperties, includeStats: $includeStats, isPublished: $isPublished, limit: $limit, marketingCampaignNames: $marketingCampaignNames, publishedAfter: $publishedAfter, publishedAt: $publishedAt, publishedBefore: $publishedBefore, sort: $sort, type: $type, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, variantStats: $variantStats, workflowNames: $workflowNames, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmail $page) => $page->paging?->next?->after,
         );
@@ -227,7 +231,7 @@ final class MarketingEmailsApi
     public function listRevisionsAll(string $emailId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listRevisions($emailId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listRevisions(emailId: $emailId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEmails\Model\CollectionResponseWithTotalPublicEmailVersion $page) => $page->paging?->next?->after,
         );

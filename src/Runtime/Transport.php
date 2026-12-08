@@ -14,7 +14,6 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Sevj\HubSpot\Runtime\Auth\Authenticator;
 use Sevj\HubSpot\Runtime\Exception\ApiException;
 use Sevj\HubSpot\Runtime\Exception\TransportException;
-use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\RateLimit\RateLimitState;
 
 /**
@@ -57,9 +56,10 @@ final class Transport
 
     /**
      * @param array<string, mixed> $query null values are dropped
-     * @param mixed $body a Model, an array or null; sent as JSON
+     * @param mixed $body a Model, an array, a string (text/plain) or null
+     * @param string $contentType one of the Body::* content types
      */
-    public function request(string $method, string $path, array $query = [], mixed $body = null): Response
+    public function request(string $method, string $path, array $query = [], mixed $body = null, string $contentType = Body::JSON): Response
     {
         $request = $this->requestFactory
             ->createRequest($method, rtrim($this->baseUri, '/') . $path . Query::build($query))
@@ -67,11 +67,8 @@ final class Transport
             ->withHeader('User-Agent', $this->userAgent);
 
         if ($body !== null) {
-            $request = $request
-                ->withHeader('Content-Type', 'application/json')
-                ->withBody($this->streamFactory->createStream(
-                    json_encode(Hydrator::serialize($body), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION)
-                ));
+            [$stream, $type] = Body::encode($body, $contentType, $this->streamFactory);
+            $request = $request->withHeader('Content-Type', $type)->withBody($stream);
         }
 
         return $this->send($this->authenticator->authenticate($request));

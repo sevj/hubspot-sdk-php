@@ -23,6 +23,26 @@ foreach ($crm->deals()->listAll(limit: 100, properties: ['amount']) as $deal) {
 $crm->objects('2-1234567')->create(['properties' => ['name' => 'Custom object']]);
 ```
 
+### Files and imports
+
+```php
+use Sevj\HubSpot\Runtime\File;
+
+$hubspot->latest()->files()->files()->upload(
+    file: File::fromPath('/tmp/logo.png'),
+    folderPath: '/marketing',
+    options: ['access' => 'PUBLIC_INDEXABLE'],   // JSON fields accept arrays
+);
+
+$hubspot->latest()->crm()->imports()->create(
+    files: [File::fromPath('/tmp/contacts.csv', contentType: 'text/csv')],
+    importRequest: ['name' => 'Contacts import', /* ... */],
+);
+```
+
+Files are streamed into the request, never fully loaded in memory. OAuth token calls use `new NoAuth()` as
+authenticator.
+
 ## Versions
 
 Each HubSpot release (March / September) gets its own namespace: `v2026_09()`, later `v2027_03()`.

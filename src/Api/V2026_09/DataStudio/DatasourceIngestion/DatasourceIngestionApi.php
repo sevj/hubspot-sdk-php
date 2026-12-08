@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -16,6 +17,18 @@ final class DatasourceIngestionApi
 {
     public function __construct(private readonly Transport $transport)
     {
+    }
+
+    /**
+     * Creates a FILE datasource
+     *
+     * POST /data-studio/data-source/2026-09
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     * @param string|array<string, mixed>|null $request
+     */
+    public function create(\Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $request = null): void
+    {
+        $this->transport->request('POST', '/data-studio/data-source/2026-09', [], ['file' => $file, 'request' => $request], Body::MULTIPART);
     }
 
     /**
@@ -39,6 +52,20 @@ final class DatasourceIngestionApi
         $response = $this->transport->request('GET', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], null);
 
         return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceGetResponse::fromArray($response->json());
+    }
+
+    /**
+     * Update data source
+     *
+     * PUT /data-studio/data-source/2026-09/{datasourceId}
+     * @param \Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>|null $file
+     * @param string|array<string, mixed>|null $request
+     */
+    public function replace(int $datasourceId, \Sevj\HubSpot\Runtime\File|array|null $file = null, string|array|null $request = null): \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse
+    {
+        $response = $this->transport->request('PUT', '/data-studio/data-source/2026-09/' . rawurlencode((string) $datasourceId), [], ['file' => $file, 'request' => $request], Body::MULTIPART);
+
+        return \Sevj\HubSpot\Api\V2026_09\DataStudio\DatasourceIngestion\Model\DataSourceUpdateResponse::fromArray($response->json());
     }
 
     /**

@@ -22,6 +22,7 @@ final class OperationNamer
         'schedule', 'restore', 'purge', 'reset', 'validate', 'attach', 'detach', 'cancel', 'complete', 'send', 'import',
         'export', 'move', 'copy', 'replace', 'refresh', 'register', 'unregister', 'subscribe', 'unsubscribe', 'verify',
         'enable', 'disable', 'activate', 'deactivate', 'rollback', 'push-live', 'reset-draft', 'trigger', 'submit',
+        'introspect', 'revoke',
     ];
 
     /** First words that make a multi-word segment an action ("detach-from-lang-group"). */

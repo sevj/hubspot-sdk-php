@@ -9,7 +9,8 @@ final class ApiEmitter
     /** @var list<string> operations not generated, with the reason */
     public array $skipped = [];
 
-    public function __construct(private readonly TypeMapper $types, private readonly string $version)
+    /** @param array<string, mixed> $overrides */
+    public function __construct(private readonly TypeMapper $types, private readonly string $version, private readonly array $overrides = [])
     {
     }
 
@@ -40,6 +41,7 @@ final class ApiEmitter
 
             namespace {$api->namespace};
 
+            use Sevj\\HubSpot\\Runtime\\Body;
             use Sevj\\HubSpot\\Runtime\\Model\\Hydrator;
             use Sevj\\HubSpot\\Runtime\\Model\\Model;
             use Sevj\\HubSpot\\Runtime\\Pagination\\Paginator;
@@ -57,9 +59,9 @@ final class ApiEmitter
     private function method(Operation $op): ?string
     {
         $spec = $op->spec;
-        $signature = [];
-        $docs = [];
-        $usedNames = [];
+        /** @var list<array{php: string, decl: string, required: bool, kind: string, json: string, doc: ?string}> $params */
+        $params = [];
+        $usedNames = ['body' => true];
         $phpName = static function (string $name) use (&$usedNames): string {
             $php = Names::camel($name);
             while (isset($usedNames[$php])) {
@@ -68,6 +70,10 @@ final class ApiEmitter
             $usedNames[$php] = true;
 
             return $php;
+        };
+        $add = static function (string $kind, string $json, string $php, string $native, bool $required, ?string $doc = null) use (&$params): void {
+            $decl = $required || $native === 'mixed' ? "{$native} \${$php}" : (str_contains($native, '|') ? "{$native}|null \${$php}" : "?{$native} \${$php}");
+            $params[] = ['php' => $php, 'decl' => $decl . ($required ? '' : ' = null'), 'required' => $required, 'kind' => $kind, 'json' => $json, 'doc' => $doc === null ? null : $doc . ($required ? '' : '|null')];
         };
 
         // Path parameters, in path order.
@@ -78,82 +84,127 @@ final class ApiEmitter
                 $pathVars[$name] = "\$this->{$name}";
                 continue;
             }
-            $param = $this->param($op, $name, 'path');
-            $type = $this->types->map($param['schema'] ?? ['type' => 'string'], $spec);
+            $type = $this->types->map($this->param($op, $name, 'path')['schema'] ?? ['type' => 'string'], $spec);
             $php = $phpName($name);
-            $native = in_array($type->php, ['int', 'string'], true) ? $type->php : 'string';
-            $signature[] = "{$native} \${$php}";
-            $pathVars[$name] = "\${$php}";
+            $add('path', $name, $php, $type->php === 'int' ? 'int' : 'string', true);
+            $pathVars[$name] = in_array($name, $this->overrides['slashPathParams'][$spec->slug] ?? [], true)
+                ? "/*slashes*/\${$php}"
+                : "\${$php}";
         }
-        $pathExpr = $this->pathExpression($op->path, $pathVars);
 
         // Body.
         $bodyArg = 'null';
         $bodySchema = null;
+        $resolvedRef = null;
+        $contentType = null;
         if (isset($op->op['requestBody'])) {
             $content = $op->op['requestBody']['content'] ?? [];
-            if (!isset($content['application/json'])) {
+            $required = !empty($op->op['requestBody']['required']);
+            $contentType = $this->pickContentType(array_keys($content));
+            if ($contentType === null) {
                 $this->skipped[] = $op->key($this->version) . ' (body ' . implode(', ', array_keys($content)) . ')';
 
                 return null;
             }
-            $bodySchema = $content['application/json']['schema'] ?? [];
-            $type = $this->types->map($bodySchema, $spec);
-            $required = !empty($op->op['requestBody']['required']);
-            $native = $type->model !== null ? "{$type->php}|array" : ($type->php === 'mixed' ? 'mixed' : 'array');
-            $signature[] = $required || $native === 'mixed' ? "{$native} \$body" : "{$native}|null \$body = null";
-            if ($type->model === null && $type->doc !== $type->php) {
-                $docs[] = "@param {$type->doc}" . ($required ? '' : '|null') . ' $body';
-            } elseif ($type->model !== null) {
-                $docs[] = "@param {$type->php}|array<string, mixed>" . ($required ? '' : '|null') . ' $body';
+            $bodySchema = $content[$contentType]['schema'] ?? [];
+            if (isset($bodySchema['$ref'])) {
+                $bodySchema = $spec->schema(SchemaRegistry::refName($bodySchema['$ref'])) ?? [];
+                $resolvedRef = $content[$contentType]['schema'];
             }
-            $usedNames['body'] = true;
-            $bodyArg = '$body';
+
+
+            if ($contentType === 'text/plain') {
+                $add('body', 'body', 'body', 'string', $required);
+                $bodyArg = '$body';
+            } elseif (in_array($contentType, ['multipart/form-data', 'application/x-www-form-urlencoded'], true) && !empty($bodySchema['properties'])) {
+                // Form fields become named parameters: upload(file: File::fromPath(...), folderPath: '/docs'). Files first.
+                $fields = [];
+                $properties = $bodySchema['properties'];
+                uksort($properties, static fn ($a, $b) => [($properties[$b]['format'] ?? null) === 'binary', $a] <=> [($properties[$a]['format'] ?? null) === 'binary', $b]);
+                foreach ($properties as $field => $fieldSchema) {
+                    $php = $phpName((string) $field);
+                    $fieldRequired = in_array($field, $bodySchema['required'] ?? [], true);
+                    if (($fieldSchema['format'] ?? null) === 'binary') {
+                        $add('field', (string) $field, $php, '\Sevj\HubSpot\Runtime\File|array', $fieldRequired, '\Sevj\HubSpot\Runtime\File|list<\Sevj\HubSpot\Runtime\File>');
+                    } elseif ($contentType === 'multipart/form-data' && in_array($field, $this->overrides['jsonFormFields'] ?? [], true)) {
+                        // HubSpot declares JSON fields ("options", "importRequest") as strings: arrays are JSON-encoded.
+                        $add('field', (string) $field, $php, 'string|array', $fieldRequired, 'string|array<string, mixed>');
+                    } else {
+                        $type = $this->types->map($fieldSchema, $spec);
+                        $add('field', (string) $field, $php, $type->model !== null ? 'array' : $type->php, $fieldRequired, $type->doc !== $type->php ? $type->doc : null);
+                    }
+                    $fields[] = Names::export((string) $field) . " => \${$php}";
+                }
+                $bodyArg = '[' . implode(', ', $fields) . ']';
+            } else {
+                $type = $this->types->map($resolvedRef ?? $content[$contentType]['schema'] ?? [], $spec);
+                $native = $type->model !== null ? "{$type->php}|array" : ($type->php === 'mixed' ? 'mixed' : 'array');
+                $doc = $type->model !== null ? "{$type->php}|array<string, mixed>" : ($type->doc !== $type->php ? $type->doc : null);
+                $add('body', 'body', 'body', $native, $required || $native === 'mixed', $doc);
+                $bodyArg = '$body';
+            }
         }
 
-        // Query parameters: required first, then optional.
+        // Query parameters.
         $query = [];
-        $queryParams = array_values(array_filter($op->op['parameters'], static fn ($p) => ($p['in'] ?? '') === 'query'));
-        usort($queryParams, static fn ($a, $b) => !empty($b['required']) <=> !empty($a['required']));
-        $queryPhp = [];
-        foreach ($queryParams as $param) {
+        foreach ($op->op['parameters'] as $param) {
+            if (($param['in'] ?? '') !== 'query') {
+                continue;
+            }
             $type = $this->types->map($param['schema'] ?? ['type' => 'string'], $spec);
             $php = $phpName($param['name']);
-            $queryPhp[$param['name']] = $php;
-            $required = !empty($param['required']);
-            $native = $type->model !== null ? 'array' : $type->php;
-            $signature[] = $required ? "{$native} \${$php}" : ($native === 'mixed' ? "mixed \${$php} = null" : "?{$native} \${$php} = null");
-            if ($type->doc !== $type->php && $type->doc !== ltrim($type->php, '\\')) {
-                $docs[] = "@param {$type->doc}" . ($required ? '' : '|null') . " \${$php}";
-            }
+            $add('query', $param['name'], $php, $type->model !== null ? 'array' : $type->php, !empty($param['required']), $type->doc !== $type->php && $type->doc !== ltrim($type->php, '\\') ? $type->doc : null);
             $query[] = Names::export($param['name']) . " => \${$php}";
         }
+
+        // Required parameters first (PHP deprecates optional-before-required); usort is stable.
+        usort($params, static fn (array $a, array $b) => $b['required'] <=> $a['required']);
 
         // Responses.
         [$returnType, $returnCode, $returnDoc, $single] = $this->responses($op);
 
         $summary = trim(str_replace('*/', '', (string) ($op->op['summary'] ?? '')));
         $doc = "    /**\n     * " . ($summary !== '' ? $summary : $op->method . ' ' . $op->path) . "\n     *\n";
-        $doc .= "     * {$op->method} " . preg_replace('#/' . preg_quote($this->version, '#') . '(?=/|$)#', '/' . $this->version, $op->path) . "\n";
+        $doc .= "     * {$op->method} {$op->path}\n";
         if (!empty($op->op['deprecated'])) {
             $doc .= "     *\n     * @deprecated deprecated by HubSpot\n";
         }
-        foreach ($docs as $d) {
-            $doc .= "     * {$d}\n";
+        foreach ($params as $p) {
+            if ($p['doc'] !== null) {
+                $doc .= "     * @param {$p['doc']} \${$p['php']}\n";
+            }
         }
         if ($returnDoc !== null) {
             $doc .= "     * @return {$returnDoc}\n";
         }
         $doc .= "     */\n";
 
-        $args = implode(', ', $signature);
+        $args = implode(', ', array_column($params, 'decl'));
         $queryArg = $query === [] ? '[]' : '[' . implode(', ', $query) . ']';
-        $call = "\$this->transport->request(" . Names::export($op->method) . ", {$pathExpr}, {$queryArg}, {$bodyArg})";
+        $typeArg = match ($contentType) {
+            'multipart/form-data' => ', Body::MULTIPART',
+            'application/x-www-form-urlencoded' => ', Body::FORM',
+            'text/plain' => ', Body::TEXT',
+            default => '',
+        };
+        $call = "\$this->transport->request(" . Names::export($op->method) . ', ' . $this->pathExpression($op->path, $pathVars) . ", {$queryArg}, {$bodyArg}{$typeArg})";
         $body = $returnType === 'void' ? "        {$call};\n" : "        \$response = {$call};\n\n{$returnCode}";
 
         $code = "{$doc}    public function {$op->name}({$args}): {$returnType}\n    {\n{$body}    }\n";
 
-        return $code . $this->paginated($op, $signature, $queryPhp, $single, $bodySchema);
+        return $code . $this->paginated($op, $params, $single, $contentType === 'application/json' || $contentType === '*/*' ? $bodySchema : null);
+    }
+
+    /** @param list<string> $types */
+    private function pickContentType(array $types): ?string
+    {
+        foreach (['application/json', '*/*', 'multipart/form-data', 'application/x-www-form-urlencoded', 'text/plain'] as $preferred) {
+            if (in_array($preferred, $types, true)) {
+                return $preferred;
+            }
+        }
+
+        return null;
     }
 
     /** @return array{string, string, ?string, ?Type} native return type, code, phpdoc, single model type */
@@ -223,60 +274,50 @@ final class ApiEmitter
 
     /**
      * Adds "{name}All()" returning a lazy Paginator when the operation is cursor-paginated:
-     * GET with an "after" query parameter, or POST whose body has an "after" field (search).
+     * GET with an "after" query parameter, or POST whose JSON body has an "after" field (search).
      *
-     * @param list<string> $signature
-     * @param array<string, string> $queryPhp
+     * @param list<array{php: string, decl: string, required: bool, kind: string, json: string, doc: ?string}> $params
      */
-    private function paginated(Operation $op, array $signature, array $queryPhp, ?Type $single, ?array $bodySchema): string
+    private function paginated(Operation $op, array $params, ?Type $single, ?array $bodySchema): string
     {
         if ($single?->model === null || !$this->isPage($single->model)) {
             return '';
         }
 
-        $pathArgs = [];
-        foreach ($signature as $s) {
-            if (preg_match('/^(?:int|string) \$(\w+)$/', $s, $mm)) {
-                $pathArgs[] = "\${$mm[1]}";
-            }
-        }
-
-        if ($op->method === 'GET' && isset($queryPhp['after'])) {
-            $sig = array_values(array_filter($signature, static fn ($s) => !str_contains($s, "\${$queryPhp['after']} ")));
-            $named = [];
-            foreach ($queryPhp as $json => $php) {
-                $named[] = $json === 'after' ? "{$php}: \$after" : "{$php}: \${$php}";
-            }
-            $call = "\$this->{$op->name}(" . implode(', ', array_merge($pathArgs, $named)) . ')';
-        } elseif ($op->method === 'POST' && $bodySchema !== null && $this->bodyHasAfter($op, $bodySchema)) {
-            $sig = $signature;
-            $call = "\$this->{$op->name}(" . implode(', ', array_merge($pathArgs, ["\$after === null ? \$base : array_replace(\$base, ['after' => \$after])"])) . ')';
+        $afterQuery = array_values(array_filter($params, static fn (array $p) => $p['kind'] === 'query' && $p['json'] === 'after'));
+        if ($op->method === 'GET' && $afterQuery !== []) {
+            $after = $afterQuery[0]['php'];
+            $kept = array_values(array_filter($params, static fn (array $p) => $p['php'] !== $after));
+            $named = array_map(static fn (array $p) => "{$p['php']}: \${$p['php']}", $kept);
+            $named[] = "{$after}: \$after";
+            $baseLine = '';
+        } elseif ($op->method === 'POST' && $bodySchema !== null && isset($bodySchema['properties']['after'])) {
+            $kept = $params;
+            $named = array_map(static fn (array $p) => $p['php'] === 'body'
+                ? "body: \$after === null ? \$base : array_replace(\$base, ['after' => \$after])"
+                : "{$p['php']}: \${$p['php']}", $kept);
+            $baseLine = "        \$base = \$body instanceof Model ? \$body->toArray() : (\$body ?? []);\n\n";
         } else {
             return '';
         }
 
-        $baseLine = $op->method === 'POST' ? "        \$base = \$body instanceof Model ? \$body->toArray() : (\$body ?? []);\n\n" : '';
+        $docs = '';
+        foreach ($kept as $p) {
+            if ($p['doc'] !== null) {
+                $docs .= "     * @param {$p['doc']} \${$p['php']}\n";
+            }
+        }
+        $sig = implode(', ', array_column($kept, 'decl'));
+        $call = "\$this->{$op->name}(" . implode(', ', $named) . ')';
         $itemDoc = $this->resultsItemDoc($single->model);
 
-        return <<<PHP
-
-                /**
-                 * Same as {$op->name}(), iterating over every page lazily.
-                 *
-                 * @return Paginator<{$single->php}, {$itemDoc}>
-                 */
-                public function {$op->name}All(
-            PHP . implode(', ', $sig) . <<<PHP
-            ): Paginator
-                {
-            {$baseLine}        return new Paginator(
-                        fn (?string \$after) => {$call},
-                        static fn ({$single->php} \$page) => \$page->results ?? [],
-                        static fn ({$single->php} \$page) => \$page->paging?->next?->after,
-                    );
-                }
-
-            PHP;
+        return "\n    /**\n     * Same as {$op->name}(), iterating over every page lazily.\n     *\n{$docs}     * @return Paginator<{$single->php}, {$itemDoc}>\n     */\n"
+            . "    public function {$op->name}All({$sig}): Paginator\n    {\n{$baseLine}"
+            . "        return new Paginator(\n"
+            . "            fn (?string \$after) => {$call},\n"
+            . "            static fn ({$single->php} \$page) => \$page->results ?? [],\n"
+            . "            static fn ({$single->php} \$page) => \$page->paging?->next?->after,\n"
+            . "        );\n    }\n";
     }
 
     private function isPage(string $fqcn): bool
@@ -298,15 +339,6 @@ final class ApiEmitter
         $doc = $this->types->map($spec->schema($name)['properties']['results'], $spec)->doc;
 
         return preg_match('/^list<(.+)>$/', $doc, $m) ? $m[1] : 'mixed';
-    }
-
-    private function bodyHasAfter(Operation $op, array $schema): bool
-    {
-        if (isset($schema['$ref'])) {
-            $schema = $op->spec->schema(SchemaRegistry::refName($schema['$ref'])) ?? [];
-        }
-
-        return isset($schema['properties']['after']);
     }
 
     /** @return array{SpecFile, string} */
@@ -333,7 +365,10 @@ final class ApiEmitter
         $exprs = [];
         foreach ($parts as $part) {
             if (preg_match('/^\{(.+)\}$/', $part, $m)) {
-                $exprs[] = 'rawurlencode((string) ' . $vars[$m[1]] . ')';
+                $var = $vars[$m[1]];
+                $exprs[] = str_starts_with($var, '/*slashes*/')
+                    ? "implode('/', array_map('rawurlencode', explode('/', ltrim((string) " . substr($var, 11) . ", '/'))))"
+                    : 'rawurlencode((string) ' . $var . ')';
             } else {
                 $exprs[] = Names::export($part);
             }

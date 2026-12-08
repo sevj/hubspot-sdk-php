@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Events\Events;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,12 +39,17 @@ final class EventsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $id
+     * @param array<string, mixed>|null $objectPropertyPropname
+     * @param list<string>|null $properties
+     * @param array<string, mixed>|null $propertyPropname
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent, \Sevj\HubSpot\Api\V2026_09\Events\Events\Model\ExternalUnifiedEvent>
      */
     public function listAll(?string $before = null, ?string $eventType = null, ?array $id = null, ?int $limit = null, ?int $objectId = null, ?array $objectPropertyPropname = null, ?string $objectType = null, ?\DateTimeImmutable $occurredAfter = null, ?\DateTimeImmutable $occurredBefore = null, ?array $properties = null, ?array $propertyPropname = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, before: $before, eventType: $eventType, id: $id, limit: $limit, objectId: $objectId, objectPropertyPropname: $objectPropertyPropname, objectType: $objectType, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, properties: $properties, propertyPropname: $propertyPropname, sort: $sort),
+            fn (?string $after) => $this->list(before: $before, eventType: $eventType, id: $id, limit: $limit, objectId: $objectId, objectPropertyPropname: $objectPropertyPropname, objectType: $objectType, occurredAfter: $occurredAfter, occurredBefore: $occurredBefore, properties: $properties, propertyPropname: $propertyPropname, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\Events\Model\CollectionResponseExternalUnifiedEvent $page) => $page->paging?->next?->after,
         );

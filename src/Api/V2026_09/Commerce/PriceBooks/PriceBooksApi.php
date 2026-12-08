@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class PriceBooksApi
     public function listPriceBooksAll(?bool $archived = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listPriceBooks(after: $after, archived: $archived, limit: $limit),
+            fn (?string $after) => $this->listPriceBooks(archived: $archived, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookResponseForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -132,12 +133,13 @@ final class PriceBooksApi
     /**
      * Same as listPriceBookItems(), iterating over every page lazily.
      *
+     * @param list<string>|null $properties
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceBookItemResponse>
      */
     public function listPriceBookItemsAll(int $priceBookId, ?int $limit = null, ?array $properties = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listPriceBookItems($priceBookId, after: $after, limit: $limit, properties: $properties),
+            fn (?string $after) => $this->listPriceBookItems(priceBookId: $priceBookId, limit: $limit, properties: $properties, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\CollectionResponsePriceBookItemResponseForwardPaging $page) => $page->paging?->next?->after,
         );

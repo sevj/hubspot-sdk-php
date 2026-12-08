@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -34,12 +35,13 @@ final class CustomChannelsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel, \Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\PublicChannelIntegrationChannel>
      */
     public function listAll(?int $defaultPageLength = null, ?int $limit = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort),
+            fn (?string $after) => $this->list(defaultPageLength: $defaultPageLength, limit: $limit, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Conversations\CustomChannels\Model\CollectionResponseWithTotalPublicChannelIntegrationChannel $page) => $page->paging?->next?->after,
         );
@@ -124,12 +126,15 @@ final class CustomChannelsApi
     /**
      * Same as listChannelAccounts(), iterating over every page lazily.
      *
+     * @param list<'HS_EMAIL_ADDRESS'|'HS_PHONE_NUMBER'|'HS_SHORT_CODE'|'CHANNEL_SPECIFIC_OPAQUE_ID'>|null $deliveryIdentifierType
+     * @param list<string>|null $deliveryIdentifierValue
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount, \Sevj\HubSpot\Api\V2026_09\Model\PublicChannelAccount>
      */
     public function listChannelAccountsAll(int $channelId, ?bool $archived = null, ?int $defaultPageLength = null, ?array $deliveryIdentifierType = null, ?array $deliveryIdentifierValue = null, ?int $limit = null, ?array $sort = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listChannelAccounts($channelId, after: $after, archived: $archived, defaultPageLength: $defaultPageLength, deliveryIdentifierType: $deliveryIdentifierType, deliveryIdentifierValue: $deliveryIdentifierValue, limit: $limit, sort: $sort),
+            fn (?string $after) => $this->listChannelAccounts(channelId: $channelId, archived: $archived, defaultPageLength: $defaultPageLength, deliveryIdentifierType: $deliveryIdentifierType, deliveryIdentifierValue: $deliveryIdentifierValue, limit: $limit, sort: $sort, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Model\CollectionResponseWithTotalPublicChannelAccount $page) => $page->paging?->next?->after,
         );

@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class ManageEventDefinitionsApi
     public function listEventDefinitionsAll(?bool $includeProperties = null, ?int $limit = null, ?string $searchString = null, ?string $sortOrder = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listEventDefinitions(after: $after, includeProperties: $includeProperties, limit: $limit, searchString: $searchString, sortOrder: $sortOrder),
+            fn (?string $after) => $this->listEventDefinitions(includeProperties: $includeProperties, limit: $limit, searchString: $searchString, sortOrder: $sortOrder, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Events\ManageEventDefinitions\Model\CollectionResponseWithTotalExternalBehavioralEventTypeDefinition $page) => $page->paging?->next?->after,
         );

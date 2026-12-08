@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\Pages;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -34,12 +35,13 @@ final class PagesApi
     /**
      * Same as listLandingPages(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page>
      */
     public function listLandingPagesAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listLandingPages(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listLandingPages(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -186,12 +188,13 @@ final class PagesApi
     /**
      * Same as listLandingPagesFolders(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\ContentFolder>
      */
     public function listLandingPagesFoldersAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listLandingPagesFolders(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listLandingPagesFolders(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -329,7 +332,7 @@ final class PagesApi
     public function listLandingPagesFolderRevisionsAll(string $objectId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listLandingPagesFolderRevisions($objectId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listLandingPagesFolderRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalContentFolderVersion $page) => $page->paging?->next?->after,
         );
@@ -527,7 +530,7 @@ final class PagesApi
     public function listLandingPageRevisionsAll(string $objectId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listLandingPageRevisions($objectId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listLandingPageRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->paging?->next?->after,
         );
@@ -585,12 +588,13 @@ final class PagesApi
     /**
      * Same as listSitePages(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\Page>
      */
     public function listSitePagesAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listSitePages(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listSitePages(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -889,7 +893,7 @@ final class PagesApi
     public function listSitePageRevisionsAll(string $objectId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listSitePageRevisions($objectId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listSitePageRevisions(objectId: $objectId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\Pages\Model\CollectionResponseWithTotalPageVersion $page) => $page->paging?->next?->after,
         );

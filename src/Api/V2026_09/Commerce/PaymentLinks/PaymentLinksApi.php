@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class PaymentLinksApi
     public function listPaymentLinksAll(?bool $archived = null, ?int $createdAfter = null, ?int $createdAt = null, ?int $createdBefore = null, ?int $limit = null, ?string $sort = null, ?int $updatedAfter = null, ?int $updatedAt = null, ?int $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listPaymentLinks(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->listPaymentLinks(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\CollectionResponsePaymentLinkResponseForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Commerce\PaymentLinks\Model\CollectionResponsePaymentLinkResponseForwardPaging $page) => $page->paging?->next?->after,
         );

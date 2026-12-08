@@ -34,7 +34,7 @@ final class Generator
         $apis = $planner->plan($selected);
 
         $files = [];
-        $apiEmitter = new ApiEmitter($types, $version);
+        $apiEmitter = new ApiEmitter($types, $version, $this->overrides);
         $operations = 0;
         foreach ($apis as $fqcn => $api) {
             $files[$fqcn] = $apiEmitter->emit($api);

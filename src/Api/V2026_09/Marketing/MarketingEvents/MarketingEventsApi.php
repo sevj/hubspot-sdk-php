@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class MarketingEventsApi
     public function listAll(?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, limit: $limit),
+            fn (?string $after) => $this->list(limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseMarketingEventPublicReadResponseV2ForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -326,7 +327,7 @@ final class MarketingEventsApi
     public function listParticipationsContactBreakdownAll(string $contactIdentifier, ?int $limit = null, ?string $state = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listParticipationsContactBreakdown($contactIdentifier, after: $after, limit: $limit, state: $state),
+            fn (?string $after) => $this->listParticipationsContactBreakdown(contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );
@@ -364,7 +365,7 @@ final class MarketingEventsApi
     public function listParticipationBreakdownByExternalIdAll(string $externalAccountId, string $externalEventId, ?string $contactIdentifier = null, ?int $limit = null, ?string $state = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listParticipationBreakdownByExternalId($externalAccountId, $externalEventId, after: $after, contactIdentifier: $contactIdentifier, limit: $limit, state: $state),
+            fn (?string $after) => $this->listParticipationBreakdownByExternalId(externalAccountId: $externalAccountId, externalEventId: $externalEventId, contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );
@@ -402,7 +403,7 @@ final class MarketingEventsApi
     public function listParticipationBreakdownAll(int $marketingEventId, ?string $contactIdentifier = null, ?int $limit = null, ?string $state = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listParticipationBreakdown($marketingEventId, after: $after, contactIdentifier: $contactIdentifier, limit: $limit, state: $state),
+            fn (?string $after) => $this->listParticipationBreakdown(marketingEventId: $marketingEventId, contactIdentifier: $contactIdentifier, limit: $limit, state: $state, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Marketing\MarketingEvents\Model\CollectionResponseWithTotalParticipationBreakdown $page) => $page->paging?->next?->after,
         );

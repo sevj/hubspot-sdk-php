@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Crm\Lists;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -235,7 +236,7 @@ final class ListsApi
     public function listMembershipsAll(string $listId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listMemberships($listId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listMemberships(listId: $listId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->paging?->next?->after,
         );
@@ -307,7 +308,7 @@ final class ListsApi
     public function listMembershipsJoinOrderAll(string $listId, ?string $before = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listMembershipsJoinOrder($listId, after: $after, before: $before, limit: $limit),
+            fn (?string $after) => $this->listMembershipsJoinOrder(listId: $listId, before: $before, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Crm\Lists\Model\ApiCollectionResponseJoinTimeAndRecordId $page) => $page->paging?->next?->after,
         );

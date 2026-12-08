@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\TaxRates;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class TaxRatesApi
     public function listTaxRatesAll(?bool $active = null, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listTaxRates(active: $active, after: $after, limit: $limit),
+            fn (?string $after) => $this->listTaxRates(active: $active, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\TaxRates\Model\CollectionResponsePublicTaxRateGroupForwardPaging $page) => $page->paging?->next?->after,
         );

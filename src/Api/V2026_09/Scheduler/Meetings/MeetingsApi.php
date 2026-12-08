@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -47,12 +48,13 @@ final class MeetingsApi
     /**
      * Same as listMeetingLinks(), iterating over every page lazily.
      *
+     * @param 'GROUP_CALENDAR'|'PERSONAL_LINK'|'ROUND_ROBIN_CALENDAR'|null $type
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata, \Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\ExternalLinkMetadata>
      */
     public function listMeetingLinksAll(?int $limit = null, ?string $name = null, ?string $organizerUserId = null, ?string $type = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listMeetingLinks(after: $after, limit: $limit, name: $name, organizerUserId: $organizerUserId, type: $type),
+            fn (?string $after) => $this->listMeetingLinks(limit: $limit, name: $name, organizerUserId: $organizerUserId, type: $type, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Scheduler\Meetings\Model\CollectionResponseWithTotalExternalLinkMetadata $page) => $page->paging?->next?->after,
         );

@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -34,12 +35,13 @@ final class UrlRedirectsApi
     /**
      * Same as list(), iterating over every page lazily.
      *
+     * @param list<string>|null $sort
      * @return Paginator<\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging, \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping>
      */
     public function listAll(?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore),
+            fn (?string $after) => $this->list(archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\CollectionResponseWithTotalUrlMappingForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -68,6 +70,17 @@ final class UrlRedirectsApi
         $response = $this->transport->request('GET', '/cms/url-redirects/2026-09/url-mappings', [], null);
 
         return $response;
+    }
+
+    /**
+     * Create URL Mapping
+     *
+     * POST /cms/url-redirects/2026-09/url-mappings
+     * @param \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array<string, mixed> $body
+     */
+    public function createUrlMapping(\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array $body): void
+    {
+        $this->transport->request('POST', '/cms/url-redirects/2026-09/url-mappings', [], $body);
     }
 
     /**

@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Sevj\HubSpot\Api\V2026_09\Settings\Teams;
 
+use Sevj\HubSpot\Runtime\Body;
 use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 use Sevj\HubSpot\Runtime\Pagination\Paginator;
@@ -38,7 +39,7 @@ final class TeamsApi
     public function listAll(?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->list(after: $after, limit: $limit),
+            fn (?string $after) => $this->list(limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamResponseForwardPaging $page) => $page->paging?->next?->after,
         );
@@ -112,7 +113,7 @@ final class TeamsApi
     public function listMembersAll(string $teamId, ?int $limit = null): Paginator
     {
         return new Paginator(
-            fn (?string $after) => $this->listMembers($teamId, after: $after, limit: $limit),
+            fn (?string $after) => $this->listMembers(teamId: $teamId, limit: $limit, after: $after),
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging $page) => $page->results ?? [],
             static fn (\Sevj\HubSpot\Api\V2026_09\Settings\Teams\Model\CollectionResponseTeamMemberResponseForwardPaging $page) => $page->paging?->next?->after,
         );
