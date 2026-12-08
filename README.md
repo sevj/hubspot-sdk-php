@@ -7,6 +7,11 @@ Not affiliated with, endorsed or supported by HubSpot. "HubSpot" is a trademark 
 composer require sevj/hubspot-php-sdk
 ```
 
+The SDK talks HTTP through any PSR-18 client (Guzzle, Symfony HttpClient...). If your project has none,
+`php-http/discovery` offers to install one.
+
+Authenticate with a service key, a private app access token or an OAuth access token: all are bearer tokens.
+
 ```php
 use Sevj\HubSpot\HubSpot;
 
