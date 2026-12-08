@@ -48,6 +48,40 @@ $hubspot->latest()->crm()->imports()->create(
 Files are streamed into the request, never fully loaded in memory. OAuth token calls use `new NoAuth()` as
 authenticator.
 
+### OAuth apps
+
+```php
+use Sevj\HubSpot\Runtime\Auth\TokenStore;
+
+// 1. Install callback: trade the ?code= for tokens, saved in your TokenStore (one per HubSpot account).
+HubSpot::exchangeAuthorizationCode($_GET['code'], $redirectUri, $clientId, $clientSecret, $store);
+
+// 2. Afterwards: the access token is refreshed shortly before it expires and saved back in the store.
+$hubspot = HubSpot::oauth($clientId, $clientSecret, $store);
+```
+
+Implement `TokenStore` (`load()` / `save()`) on top of your database or cache. Token calls go through the
+date-versioned OAuth endpoint (`/oauth/v1` is deprecated by HubSpot on 2027-02-16).
+
+### Webhook signatures
+
+```php
+use Sevj\HubSpot\Runtime\Webhook\InvalidSignatureException;
+use Sevj\HubSpot\Runtime\Webhook\SignatureVerifier;
+
+$verifier = new SignatureVerifier($clientSecret);
+try {
+    $verifier->verify($psrServerRequest);                                   // PSR-7
+    // or: $verifier->verifyRaw($method, $fullUrl, $rawBody, $headers);     // any framework
+} catch (InvalidSignatureException) {
+    http_response_code(401);
+    exit;
+}
+```
+
+Signature v3 is checked whenever HubSpot sends it (with replay protection: 5 minutes), v1/v2 otherwise.
+Behind a proxy or load balancer, pass the public URL HubSpot called: `verify($request, 'https://...')`.
+
 ## Versions
 
 Each HubSpot release (March / September) gets its own namespace: `v2026_09()`, later `v2027_03()`.
