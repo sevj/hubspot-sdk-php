@@ -15,7 +15,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class PricingUpdateRequest implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceUpdateEntry> $prices
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Model\PriceUpdateEntry> $prices
      */
     public function __construct(
         public readonly array $prices,
@@ -26,7 +26,7 @@ final class PricingUpdateRequest implements Model
     {
         try {
             return new self(
-                prices: Hydrator::models($data['prices'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PriceUpdateEntry::class),
+                prices: Hydrator::models($data['prices'] ?? null, \Sevj\HubSpot\Api\V2026_09\Model\PriceUpdateEntry::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -67,47 +67,6 @@ final class UrlRedirectsApi
     }
 
     /**
-     * List URL Mappings
-     *
-     * GET /cms/url-redirects/2026-09/url-mappings
-     */
-    public function getUrlMappings(): Response
-    {
-        return $this->requests->getUrlMappings()->send();
-    }
-
-    /**
-     * Create URL Mapping
-     *
-     * POST /cms/url-redirects/2026-09/url-mappings
-     * @param \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array<string, mixed> $body
-     */
-    public function createUrlMapping(\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array $body): void
-    {
-        $this->requests->createUrlMapping(body: $body)->send();
-    }
-
-    /**
-     * Retrieve URL Mapping
-     *
-     * GET /cms/url-redirects/2026-09/url-mappings/{id}
-     */
-    public function getUrlMapping(int $id): Response
-    {
-        return $this->requests->getUrlMapping(id: $id)->send();
-    }
-
-    /**
-     * Delete
-     *
-     * DELETE /cms/url-redirects/2026-09/url-mappings/{id}
-     */
-    public function deleteUrlMapping(int $id): void
-    {
-        $this->requests->deleteUrlMapping(id: $id)->send();
-    }
-
-    /**
      * Get details for a redirect
      *
      * GET /cms/url-redirects/2026-09/{urlRedirectId}

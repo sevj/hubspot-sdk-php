@@ -34,7 +34,7 @@ final class SchemasApi
      *
      * GET /crm-object-schemas/2026-09/schemas
      */
-    public function listSchemas(?bool $archived = null, ?bool $includeAssociationDefinitions = null, ?bool $includeAuditMetadata = null, ?bool $includePropertyDefinitions = null): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging
+    public function listSchemas(?bool $archived = null, ?bool $includeAssociationDefinitions = null, ?bool $includeAuditMetadata = null, ?bool $includePropertyDefinitions = null): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging
     {
         return $this->requests->listSchemas(archived: $archived, includeAssociationDefinitions: $includeAssociationDefinitions, includeAuditMetadata: $includeAuditMetadata, includePropertyDefinitions: $includePropertyDefinitions)->send();
     }
@@ -56,7 +56,7 @@ final class SchemasApi
      * POST /crm-object-schemas/2026-09/schemas/batch/read
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array<string, mixed> $body
      */
-    public function batchReadSchemas(\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging
+    public function batchReadSchemas(\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array $body): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging
     {
         return $this->requests->batchReadSchemas(body: $body)->send();
     }

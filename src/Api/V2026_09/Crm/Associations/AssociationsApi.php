@@ -67,7 +67,7 @@ final class AssociationsApi
      * POST /crm/associations/2026-09/definitions/configurations/{fromObjectType}/{toObjectType}/batch/purge
      * @param \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array<string, mixed> $body
      */
-    public function batchPurgeDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
+    public function batchPurgeDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors
     {
         return $this->requests->batchPurgeDefinitionConfigurations(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
@@ -100,7 +100,7 @@ final class AssociationsApi
      * POST /crm/associations/2026-09/{fromObjectType}/{toObjectType}/batch/archive
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array<string, mixed> $body
      */
-    public function batchArchive(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
+    public function batchArchive(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors
     {
         return $this->requests->batchArchive(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }
@@ -134,7 +134,7 @@ final class AssociationsApi
      * POST /crm/associations/2026-09/{fromObjectType}/{toObjectType}/batch/labels/archive
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array<string, mixed> $body
      */
-    public function batchArchiveLabels(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse
+    public function batchArchiveLabels(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array $body): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors
     {
         return $this->requests->batchArchiveLabels(fromObjectType: $fromObjectType, toObjectType: $toObjectType, body: $body)->send();
     }

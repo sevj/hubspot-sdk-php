@@ -15,8 +15,8 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class TeamUpdateRequest implements Model
 {
     public function __construct(
-        public readonly string $name,
-        public readonly string $parentTeamId,
+        public readonly ?string $name = null,
+        public readonly ?string $parentTeamId = null,
     ) {
     }
 

@@ -28,7 +28,7 @@ final class Property implements Model
      * @param 'NONE'|'NOT_ANALYZED_TEXT'|null $searchTextAnalysisMode
      * @param list<string>|null $sensitiveDataCategories
      * @param 'domain_name'|'email'|'ip_address'|'multi_line'|'phone_number'|'physical_address'|'postal_code'|'unformatted_single_line'|null $textDisplayHint
-     * @param 'bool'|'currency_number'|'date'|'datetime'|'enumeration'|'json'|'number'|'object_coordinates'|'phone_number'|'string'|'time_range'|null $type
+     * @param 'bool'|'currency_number'|'date'|'datetime'|'enumeration'|'json'|'lookup'|'number'|'object_coordinates'|'phone_number'|'string'|'time_range'|null $type
      */
     public function __construct(
         public readonly ?array $allowedObjectTypes = null,

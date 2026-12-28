@@ -15,17 +15,17 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class PriceBookItemUpdateRequest implements Model
 {
     /**
-     * @param 'ANNUALLY'|'BIWEEKLY'|'MONTHLY'|'PER_FIVE_YEARS'|'PER_FOUR_YEARS'|'PER_SIX_MONTHS'|'PER_THREE_YEARS'|'PER_TWO_YEARS'|'QUARTERLY'|'WEEKLY' $billingFrequency
      * @param array<string, string|null> $customProperties
-     * @param 'active'|'inactive' $status
+     * @param 'ANNUALLY'|'BIWEEKLY'|'MONTHLY'|'PER_FIVE_YEARS'|'PER_FOUR_YEARS'|'PER_SIX_MONTHS'|'PER_THREE_YEARS'|'PER_TWO_YEARS'|'QUARTERLY'|'WEEKLY'|null $billingFrequency
+     * @param 'active'|'inactive'|null $status
      */
     public function __construct(
-        public readonly string $billingFrequency,
-        public readonly string $billingPeriod,
         public readonly array $customProperties,
-        public readonly string $status,
         public readonly ?bool $archived = null,
+        public readonly ?string $billingFrequency = null,
+        public readonly ?string $billingPeriod = null,
         public readonly ?\Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PricingUpdateRequest $pricing = null,
+        public readonly ?string $status = null,
     ) {
     }
 
@@ -33,12 +33,12 @@ final class PriceBookItemUpdateRequest implements Model
     {
         try {
             return new self(
+                customProperties: $data['customProperties'] ?? null,
+                archived: $data['archived'] ?? null,
                 billingFrequency: $data['billingFrequency'] ?? null,
                 billingPeriod: $data['billingPeriod'] ?? null,
-                customProperties: $data['customProperties'] ?? null,
-                status: $data['status'] ?? null,
-                archived: $data['archived'] ?? null,
                 pricing: Hydrator::model($data['pricing'] ?? null, \Sevj\HubSpot\Api\V2026_09\Commerce\PriceBooks\Model\PricingUpdateRequest::class),
+                status: $data['status'] ?? null,
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);
@@ -48,12 +48,12 @@ final class PriceBookItemUpdateRequest implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'customProperties' => $this->customProperties,
+            'archived' => $this->archived,
             'billingFrequency' => $this->billingFrequency,
             'billingPeriod' => $this->billingPeriod,
-            'customProperties' => $this->customProperties,
-            'status' => $this->status,
-            'archived' => $this->archived,
             'pricing' => $this->pricing,
+            'status' => $this->status,
         ]);
     }
 

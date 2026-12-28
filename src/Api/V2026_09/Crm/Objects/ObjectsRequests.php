@@ -129,7 +129,7 @@ final class ObjectsRequests
     }
 
     /**
-     * Create or update a batch of objects
+     * Upsert objects
      *
      * POST /crm/objects/2026-09/{objectType}/batch/upsert
      * @param \Sevj\HubSpot\Api\V2026_09\Model\BatchInputSimplePublicObjectBatchInputUpsert|array<string, mixed> $body
@@ -245,6 +245,21 @@ final class ObjectsRequests
     }
 
     /**
+     * Create Association
+     *
+     * PUT /crm/objects/2026-09/{objectType}/{objectId}/associations/default/{toObjectType}/{toObjectId}
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation>
+     */
+    public function associateDefault(string $objectId, string $toObjectType, string $toObjectId): PendingRequest
+    {
+        return new PendingRequest(
+            $this->transport->build('PUT', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/default/' . rawurlencode((string) $toObjectType) . '/' . rawurlencode((string) $toObjectId), [], null),
+            $this->transport,
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation::fromArray($response->json()),
+        );
+    }
+
+    /**
      * List associations
      *
      * GET /crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}
@@ -261,21 +276,6 @@ final class ObjectsRequests
 
     /**
      * Create Association
-     *
-     * PUT /crm/objects/2026-09/{objectType}/{objectId}/associations/default/{toObjectType}/{toObjectId}
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation>
-     */
-    public function associateDefault(string $objectId, string $toObjectType, string $toObjectId): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('PUT', '/crm/objects/2026-09/' . rawurlencode((string) $this->objectType) . '/' . rawurlencode((string) $objectId) . '/associations/default/' . rawurlencode((string) $toObjectType) . '/' . rawurlencode((string) $toObjectId), [], null),
-            $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponsePublicDefaultAssociation::fromArray($response->json()),
-        );
-    }
-
-    /**
-     * Create
      *
      * PUT /crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\AssociationSpec> $body

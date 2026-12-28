@@ -18,7 +18,7 @@ final class SubscriptionResponse implements Model
 {
     /**
      * @param array<string, \Sevj\HubSpot\Api\V2026_09\Model\ActionOverrideRequest>|null $actionOverrides
-     * @param list<'CREATE'|'UPDATE'|'DELETE'|'MERGE'|'RESTORE'|'ASSOCIATION_ADDED'|'ASSOCIATION_REMOVED'|'SNAPSHOT'|'APP_INSTALL'|'APP_UNINSTALL'|'ADDED_TO_LIST'|'REMOVED_FROM_LIST'|'GDPR_DELETE'>|null $actions
+     * @param list<'CREATE'|'UPDATE'|'DELETE'|'MERGE'|'RESTORE'|'MERGE_REVERT'|'ASSOCIATION_ADDED'|'ASSOCIATION_REMOVED'|'SNAPSHOT'|'APP_INSTALL'|'APP_UNINSTALL'|'ADDED_TO_LIST'|'REMOVED_FROM_LIST'|'GDPR_DELETE'|'OCCURRED'>|null $actions
      * @param list<string>|null $associatedObjectTypeIds
      * @param list<int>|null $listIds
      * @param list<int>|null $objectIds

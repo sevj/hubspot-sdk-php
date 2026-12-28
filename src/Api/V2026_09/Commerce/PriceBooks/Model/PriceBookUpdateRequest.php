@@ -20,8 +20,8 @@ final class PriceBookUpdateRequest implements Model
      */
     public function __construct(
         public readonly array $customProperties,
-        public readonly string $description,
-        public readonly string $name,
+        public readonly ?string $description = null,
+        public readonly ?string $name = null,
         public readonly ?array $supportedCurrencies = null,
     ) {
     }

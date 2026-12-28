@@ -25,14 +25,14 @@ final class SchemasRequests
      * Retrieve all custom object schemas.
      *
      * GET /crm-object-schemas/2026-09/schemas
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging>
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging>
      */
     public function listSchemas(?bool $archived = null, ?bool $includeAssociationDefinitions = null, ?bool $includeAuditMetadata = null, ?bool $includePropertyDefinitions = null): PendingRequest
     {
         return new PendingRequest(
             $this->transport->build('GET', '/crm-object-schemas/2026-09/schemas', ['archived' => $archived, 'includeAssociationDefinitions' => $includeAssociationDefinitions, 'includeAuditMetadata' => $includeAuditMetadata, 'includePropertyDefinitions' => $includePropertyDefinitions], null),
             $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging => \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging::fromArray($response->json()),
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging => \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging::fromArray($response->json()),
         );
     }
 
@@ -57,14 +57,14 @@ final class SchemasRequests
      *
      * POST /crm-object-schemas/2026-09/schemas/batch/read
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array<string, mixed> $body
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging>
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging>
      */
     public function batchReadSchemas(\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaBatchReadRequest|array $body): PendingRequest
     {
         return new PendingRequest(
             $this->transport->build('POST', '/crm-object-schemas/2026-09/schemas/batch/read', [], $body),
             $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging => \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaNoPaging::fromArray($response->json()),
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging => \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\CollectionResponseObjectSchemaMarch2027NoPaging::fromArray($response->json()),
         );
     }
 

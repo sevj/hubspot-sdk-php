@@ -75,14 +75,14 @@ final class AssociationsRequests
      *
      * POST /crm/associations/2026-09/definitions/configurations/{fromObjectType}/{toObjectType}/batch/purge
      * @param \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array<string, mixed> $body
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponse>
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors>
      */
     public function batchPurgeDefinitionConfigurations(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Model\BatchInputPublicAssociationSpec|array $body): PendingRequest
     {
         return new PendingRequest(
             $this->transport->build('POST', '/crm/associations/2026-09/definitions/configurations/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/purge', [], $body),
             $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json()),
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors::fromArray($response->json()),
         );
     }
 
@@ -125,14 +125,14 @@ final class AssociationsRequests
      *
      * POST /crm/associations/2026-09/{fromObjectType}/{toObjectType}/batch/archive
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array<string, mixed> $body
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponse>
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors>
      */
     public function batchArchive(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiArchive|array $body): PendingRequest
     {
         return new PendingRequest(
             $this->transport->build('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/archive', [], $body),
             $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json()),
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors::fromArray($response->json()),
         );
     }
 
@@ -176,14 +176,14 @@ final class AssociationsRequests
      *
      * POST /crm/associations/2026-09/{fromObjectType}/{toObjectType}/batch/labels/archive
      * @param \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array<string, mixed> $body
-     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponse>
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors>
      */
     public function batchArchiveLabels(string $fromObjectType, string $toObjectType, \Sevj\HubSpot\Api\V2026_09\Crm\Associations\Model\BatchInputPublicAssociationMultiPost|array $body): PendingRequest
     {
         return new PendingRequest(
             $this->transport->build('POST', '/crm/associations/2026-09/' . rawurlencode((string) $fromObjectType) . '/' . rawurlencode((string) $toObjectType) . '/batch/labels/archive', [], $body),
             $this->transport,
-            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponse::fromArray($response->json()),
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors => \Sevj\HubSpot\Api\V2026_09\Model\BatchResponseWithErrors::fromArray($response->json()),
         );
     }
 

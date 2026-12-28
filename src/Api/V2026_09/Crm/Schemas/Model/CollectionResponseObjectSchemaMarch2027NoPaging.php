@@ -10,14 +10,14 @@ use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
- * HubSpot schema CollectionResponseObjectSchemaNoPaging.
+ * HubSpot schema CollectionResponseObjectSchemaMarch2027NoPaging.
  *
  * Required by HubSpot's spec but typed nullable, since responses may omit them: results.
  */
-final class CollectionResponseObjectSchemaNoPaging implements Model
+final class CollectionResponseObjectSchemaMarch2027NoPaging implements Model
 {
     /**
-     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema>|null $results
+     * @param list<\Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaMarch2027>|null $results
      */
     public function __construct(
         public readonly ?array $results = null,
@@ -28,7 +28,7 @@ final class CollectionResponseObjectSchemaNoPaging implements Model
     {
         try {
             return new self(
-                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchema::class),
+                results: Hydrator::models($data['results'] ?? null, \Sevj\HubSpot\Api\V2026_09\Crm\Schemas\Model\ObjectSchemaMarch2027::class),
             );
         } catch (\TypeError $e) {
             throw new HydrationException(self::class, $data, $e);

@@ -17,7 +17,7 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class LineItem implements Model
 {
     /**
-     * @param 'HS_BILLING_START_DELAY_DAYS'|'HS_BILLING_START_DELAY_MONTHS'|'HS_RECURRING_BILLING_START_DATE'|null $billingStartDelayType
+     * @param 'HS_BILLING_START_DELAY_DAYS'|'HS_BILLING_START_DELAY_MONTHS'|'HS_RECURRING_BILLING_START_DATE'|'MILESTONE_BASED'|null $billingStartDelayType
      * @param 'FLAT'|'GRADUATED'|'STAIRSTEP'|'VOLUME'|null $pricingModel
      * @param 'ANNUALLY'|'BIWEEKLY'|'MONTHLY'|'PER_FIVE_YEARS'|'PER_FOUR_YEARS'|'PER_SIX_MONTHS'|'PER_THREE_YEARS'|'PER_TWO_YEARS'|'QUARTERLY'|'WEEKLY'|null $recurringBillingFrequency
      * @param 'AUTOMATICALLY_RENEW'|'FIXED'|null $recurringBillingTerms

@@ -30,30 +30,6 @@ final class PostsApi
     }
 
     /**
-     * List Authors
-     *
-     * GET /cms/blogs/2026-09/authors/cursor
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getAuthorsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getAuthorsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
-    }
-
-    /**
-     * Query authors
-     *
-     * GET /cms/blogs/2026-09/authors/cursor/query
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getAuthorsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getAuthorsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
-    }
-
-    /**
      * Get all posts
      *
      * GET /cms/blogs/2026-09/posts
@@ -146,30 +122,6 @@ final class PostsApi
     public function clonePosts(\Sevj\HubSpot\Api\V2026_09\Model\ContentCloneRequestVnext|array $body): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
         return $this->requests->clonePosts(body: $body)->send();
-    }
-
-    /**
-     * List posts
-     *
-     * GET /cms/blogs/2026-09/posts/cursor
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getPostsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getPostsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
-    }
-
-    /**
-     * Query Posts
-     *
-     * GET /cms/blogs/2026-09/posts/cursor/query
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getPostsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getPostsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 
     /**
@@ -362,29 +314,5 @@ final class PostsApi
     public function restorePostRevisionToDraft(string $objectId, int $revisionId): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost
     {
         return $this->requests->restorePostRevisionToDraft(objectId: $objectId, revisionId: $revisionId)->send();
-    }
-
-    /**
-     * List tags
-     *
-     * GET /cms/blogs/2026-09/tags/cursor
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getTagsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getTagsCursor(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
-    }
-
-    /**
-     * Query Tags
-     *
-     * GET /cms/blogs/2026-09/tags/cursor/query
-     * @param list<string>|null $sort
-     * @return array<string, mixed>
-     */
-    public function getTagsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): array
-    {
-        return $this->requests->getTagsCursorQuery(after: $after, archived: $archived, createdAfter: $createdAfter, createdAt: $createdAt, createdBefore: $createdBefore, limit: $limit, property: $property, sort: $sort, updatedAfter: $updatedAfter, updatedAt: $updatedAt, updatedBefore: $updatedBefore)->send();
     }
 }

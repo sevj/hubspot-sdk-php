@@ -22,38 +22,6 @@ final class PostsRequests
     }
 
     /**
-     * List Authors
-     *
-     * GET /cms/blogs/2026-09/authors/cursor
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getAuthorsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/authors/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
-        );
-    }
-
-    /**
-     * Query authors
-     *
-     * GET /cms/blogs/2026-09/authors/cursor/query
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getAuthorsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/authors/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
-        );
-    }
-
-    /**
      * Get all posts
      *
      * GET /cms/blogs/2026-09/posts
@@ -171,38 +139,6 @@ final class PostsRequests
             $this->transport->build('POST', '/cms/blogs/2026-09/posts/clone', [], $body),
             $this->transport,
             static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json()),
-        );
-    }
-
-    /**
-     * List posts
-     *
-     * GET /cms/blogs/2026-09/posts/cursor
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getPostsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/posts/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
-        );
-    }
-
-    /**
-     * Query Posts
-     *
-     * GET /cms/blogs/2026-09/posts/cursor/query
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getPostsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/posts/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
         );
     }
 
@@ -466,38 +402,6 @@ final class PostsRequests
             $this->transport->build('POST', '/cms/blogs/2026-09/posts/' . rawurlencode((string) $objectId) . '/revisions/' . rawurlencode((string) $revisionId) . '/restore-to-draft', [], null),
             $this->transport,
             static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost => \Sevj\HubSpot\Api\V2026_09\Cms\Posts\Model\BlogPost::fromArray($response->json()),
-        );
-    }
-
-    /**
-     * List tags
-     *
-     * GET /cms/blogs/2026-09/tags/cursor
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getTagsCursor(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/tags/cursor', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
-        );
-    }
-
-    /**
-     * Query Tags
-     *
-     * GET /cms/blogs/2026-09/tags/cursor/query
-     * @param list<string>|null $sort
-     * @return PendingRequest<array<string, mixed>>
-     */
-    public function getTagsCursorQuery(?string $after = null, ?bool $archived = null, ?\DateTimeImmutable $createdAfter = null, ?\DateTimeImmutable $createdAt = null, ?\DateTimeImmutable $createdBefore = null, ?int $limit = null, ?string $property = null, ?array $sort = null, ?\DateTimeImmutable $updatedAfter = null, ?\DateTimeImmutable $updatedAt = null, ?\DateTimeImmutable $updatedBefore = null): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/blogs/2026-09/tags/cursor/query', ['after' => $after, 'archived' => $archived, 'createdAfter' => $createdAfter, 'createdAt' => $createdAt, 'createdBefore' => $createdBefore, 'limit' => $limit, 'property' => $property, 'sort' => $sort, 'updatedAfter' => $updatedAfter, 'updatedAt' => $updatedAt, 'updatedBefore' => $updatedBefore], null),
-            $this->transport,
-            static fn (Response $response): array => $response->object(),
         );
     }
 }

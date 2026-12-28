@@ -15,14 +15,14 @@ use Sevj\HubSpot\Runtime\Model\Model;
 final class PatchPublicCrmObjectTagRequest implements Model
 {
     /**
-     * @param list<string> $filterPipelineIds
+     * @param list<string>|null $filterPipelineIds
      */
     public function __construct(
-        public readonly string $color,
-        public readonly string $description,
         public readonly mixed $filterBranch,
-        public readonly array $filterPipelineIds,
-        public readonly string $name,
+        public readonly ?string $color = null,
+        public readonly ?string $description = null,
+        public readonly ?array $filterPipelineIds = null,
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -30,9 +30,9 @@ final class PatchPublicCrmObjectTagRequest implements Model
     {
         try {
             return new self(
+                filterBranch: $data['filterBranch'] ?? null,
                 color: $data['color'] ?? null,
                 description: $data['description'] ?? null,
-                filterBranch: $data['filterBranch'] ?? null,
                 filterPipelineIds: $data['filterPipelineIds'] ?? null,
                 name: $data['name'] ?? null,
             );
@@ -44,9 +44,9 @@ final class PatchPublicCrmObjectTagRequest implements Model
     public function toArray(): array
     {
         return Hydrator::withoutNulls([
+            'filterBranch' => $this->filterBranch,
             'color' => $this->color,
             'description' => $this->description,
-            'filterBranch' => $this->filterBranch,
             'filterPipelineIds' => $this->filterPipelineIds,
             'name' => $this->name,
         ]);

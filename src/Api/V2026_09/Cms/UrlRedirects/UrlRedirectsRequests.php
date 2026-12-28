@@ -54,67 +54,6 @@ final class UrlRedirectsRequests
     }
 
     /**
-     * List URL Mappings
-     *
-     * GET /cms/url-redirects/2026-09/url-mappings
-     * @return PendingRequest<Response>
-     */
-    public function getUrlMappings(): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/url-redirects/2026-09/url-mappings', [], null),
-            $this->transport,
-            static fn (Response $response): Response => $response,
-        );
-    }
-
-    /**
-     * Create URL Mapping
-     *
-     * POST /cms/url-redirects/2026-09/url-mappings
-     * @param \Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array<string, mixed> $body
-     * @return PendingRequest<null>
-     */
-    public function createUrlMapping(\Sevj\HubSpot\Api\V2026_09\Cms\UrlRedirects\Model\UrlMapping|array $body): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('POST', '/cms/url-redirects/2026-09/url-mappings', [], $body),
-            $this->transport,
-            static fn (Response $response): null => null,
-        );
-    }
-
-    /**
-     * Retrieve URL Mapping
-     *
-     * GET /cms/url-redirects/2026-09/url-mappings/{id}
-     * @return PendingRequest<Response>
-     */
-    public function getUrlMapping(int $id): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('GET', '/cms/url-redirects/2026-09/url-mappings/' . rawurlencode((string) $id), [], null),
-            $this->transport,
-            static fn (Response $response): Response => $response,
-        );
-    }
-
-    /**
-     * Delete
-     *
-     * DELETE /cms/url-redirects/2026-09/url-mappings/{id}
-     * @return PendingRequest<null>
-     */
-    public function deleteUrlMapping(int $id): PendingRequest
-    {
-        return new PendingRequest(
-            $this->transport->build('DELETE', '/cms/url-redirects/2026-09/url-mappings/' . rawurlencode((string) $id), [], null),
-            $this->transport,
-            static fn (Response $response): null => null,
-        );
-    }
-
-    /**
      * Get details for a redirect
      *
      * GET /cms/url-redirects/2026-09/{urlRedirectId}

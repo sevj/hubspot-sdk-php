@@ -224,6 +224,16 @@ final class FilesApi
     }
 
     /**
+     * Retrieve async folder status
+     *
+     * GET /files/2026-09/folders/update/async/tasks/{taskId}/status
+     */
+    public function getFoldersUpdateAsyncTaskStatus(string $taskId): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderActionResponse
+    {
+        return $this->requests->getFoldersUpdateAsyncTaskStatus(taskId: $taskId)->send();
+    }
+
+    /**
      * Retrieve folder
      *
      * GET /files/2026-09/folders/{folderId}

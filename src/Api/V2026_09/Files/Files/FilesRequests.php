@@ -250,6 +250,21 @@ final class FilesRequests
     }
 
     /**
+     * Retrieve async folder status
+     *
+     * GET /files/2026-09/folders/update/async/tasks/{taskId}/status
+     * @return PendingRequest<\Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderActionResponse>
+     */
+    public function getFoldersUpdateAsyncTaskStatus(string $taskId): PendingRequest
+    {
+        return new PendingRequest(
+            $this->transport->build('GET', '/files/2026-09/folders/update/async/tasks/' . rawurlencode((string) $taskId) . '/status', [], null),
+            $this->transport,
+            static fn (Response $response): \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderActionResponse => \Sevj\HubSpot\Api\V2026_09\Files\Files\Model\FolderActionResponse::fromArray($response->json()),
+        );
+    }
+
+    /**
      * Retrieve folder
      *
      * GET /files/2026-09/folders/{folderId}

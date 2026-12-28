@@ -10,11 +10,11 @@ use Sevj\HubSpot\Runtime\Model\Hydrator;
 use Sevj\HubSpot\Runtime\Model\Model;
 
 /**
- * HubSpot schema BatchResponse.
+ * HubSpot schema BatchResponseWithErrors.
  *
  * Required by HubSpot's spec but typed nullable, since responses may omit them: completedAt, results, startedAt, status.
  */
-final class BatchResponse implements Model
+final class BatchResponseWithErrors implements Model
 {
     /**
      * @param list<\Sevj\HubSpot\Api\V2026_09\Model\StandardError>|null $errors
